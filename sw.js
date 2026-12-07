@@ -1,5 +1,5 @@
-/* Apostila Interativa: versão a8fdc032f641 */
-const CACHE = "apostila-a8fdc032f641", FONTS = "apostila-fonts";
+/* Apostila Interativa: versão e94a29056e37 */
+const CACHE = "apostila-e94a29056e37", FONTS = "apostila-fonts";
 const CORE = ["./", "index.html", "manifest.webmanifest", "favicon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

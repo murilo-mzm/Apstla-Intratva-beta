@@ -782,6 +782,18 @@ body {
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .subj[data-s="go"] { --sc: #F48FB8; --sc-ink: #3A0A1F; --sc-soft: #3A1A28; } }
 :root[data-theme="dark"] .subj[data-s="go"] { --sc: #F48FB8; --sc-ink: #3A0A1F; --sc-soft: #3A1A28; }
 
+/* trecho grifado: pulo, brilho, anel e faíscas ao terminar de aparecer (kpLand em feat.js) */
+mark.kp-land:not(.hl) { animation: kpLandPop .5s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes kpLandPop { 0% { filter: none; } 35% { filter: brightness(1.12) saturate(1.3); box-shadow: 0 0 0 2px color-mix(in srgb, var(--marker) 80%, transparent), 0 4px 14px color-mix(in srgb, var(--marker) 70%, transparent); } 100% { filter: none; box-shadow: none; } }
+.kp-fx { position: absolute; z-index: 40; pointer-events: none; border-radius: 6px; overflow: visible; animation: kpRing .8s ease-out both; }
+.kp-fx .shine { position: absolute; inset: 0; border-radius: 6px; overflow: hidden; background: linear-gradient(105deg, transparent 0 35%, rgba(255, 255, 255, .85) 48%, transparent 62%) no-repeat; background-size: 250% 100%; background-position: 150% 0; mix-blend-mode: soft-light; animation: kpShine .7s ease-out both; }
+.kp-fx .spark { position: absolute; right: -2px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--stamp); box-shadow: 0 0 6px var(--marker); opacity: 0; animation: kpSpark .65s ease-out both; }
+.kp-fx .spark:nth-child(odd) { background: var(--gold); width: 5px; height: 5px; }
+@keyframes kpRing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--marker) 90%, transparent); } 60% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--marker) 25%, transparent); } 100% { box-shadow: 0 0 0 11px transparent; } }
+@keyframes kpShine { from { background-position: 150% 0; } to { background-position: -60% 0; } }
+@keyframes kpSpark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { mark.kp-land:not(.hl), .kp-fx, .kp-fx .shine { animation: none; } .kp-fx { box-shadow: 0 0 0 3px color-mix(in srgb, var(--marker) 60%, transparent); } }
+
 /* ---------- Treino para a Residência ---------- */
 :root { --a-CM: #2563EB; --a-CIR: #DC2626; --a-PED: #059669; --a-GO: #DB2777; --a-PREV: #B7791F; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a-CM: #7FA8FF; --a-CIR: #FF8A80; --a-PED: #4FD6A4; --a-GO: #FF8CC6; --a-PREV: #F2C14E; } }
@@ -1291,6 +1303,192 @@ mark.jg-shown { animation: jg-flash .6s ease-out; }
 @keyframes jg-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
 @keyframes jg-wiggle { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(-3deg); } 93% { transform: rotate(3deg); } 96% { transform: rotate(-2deg); } }
 
+/* ---------- interface de jogo: 4 abas que deslizam + barra de baixo (só entra com JOGO_UI = True) ---------- */
+:root { --gm-navh: 68px; }
+html.gm-on, html.gm-on body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.gm-on #app { padding: 0; max-width: none; }
+.gm { position: fixed; left: 0; right: 0; top: var(--gm-top, 62px); bottom: 0; display: flex; flex-direction: column; z-index: 1; }
+.gm-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.gm-track::-webkit-scrollbar { display: none; }
+.gm-pane { flex: 0 0 100%; width: 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; padding: 16px max(14px, env(safe-area-inset-right, 0px)) calc(var(--gm-navh) + 28px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); }
+.gm-in { max-width: 1080px; margin: 0 auto; display: grid; gap: 14px; align-content: start; }
+.gm-in > * { margin-top: 0; margin-bottom: 0; min-width: 0; }
+
+/* barra de abas (estilo jogo de celular: escura, a aba ativa sobe e brilha) */
+.gm-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom, 0px); background: linear-gradient(180deg, #2a2d6e 0%, #1a1c4a 55%, #121338 100%); border-top: 2px solid #4a4fa8; box-shadow: 0 -6px 22px rgba(14, 15, 45, .28); }
+.gm-nav-in { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); height: var(--gm-navh); max-width: 640px; margin: 0 auto; }
+.gm-ind { position: absolute; left: 0; top: -10px; bottom: 0; width: calc(100% / var(--n)); transform: translateX(calc(var(--i, 0) * 100%)); padding: 0 4px; pointer-events: none; }
+.gm-ind::before { content: ""; position: absolute; inset: 0 4px; border-radius: 16px 16px 0 0; background: linear-gradient(180deg, #7378ff 0%, #4d52d6 45%, #383cae 100%); border: 2px solid #8f94ff; border-bottom: 0; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 -4px 16px rgba(115, 120, 255, .45); }
+.gm-tab { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: #a9aee8; cursor: pointer; padding: 6px 2px 4px; font: 700 11.5px/1.1 var(--f-display); -webkit-tap-highlight-color: transparent; }
+.gm-tab + .gm-tab::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 1px; background: rgba(169, 174, 232, .18); }
+.gm-ico { display: block; transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), color .2s; }
+.gm-ico svg { width: 26px; height: 26px; display: block; }
+.gm-lab { transition: color .2s, transform .2s; }
+.gm-tab.on { color: #fff; }
+.gm-tab.on .gm-ico { color: #ffd54a; transform: translateY(-7px) scale(1.3); filter: drop-shadow(0 3px 0 rgba(20, 20, 70, .55)); }
+.gm-tab.on .gm-lab { transform: translateY(-3px); text-shadow: 0 1px 0 rgba(20, 20, 70, .6); }
+.gm-tab:focus-visible { outline: 3px solid #ffd54a; outline-offset: -4px; border-radius: 12px; }
+.gm-badge { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #ff3b5c; color: #fff; font: 800 11.5px/20px var(--f-display); text-align: center; border: 2px solid #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.gm-tab.on .gm-badge { top: -6px; }
+@media (min-width: 900px) {
+  :root { --gm-navh: 72px; }
+  .gm-nav { left: 50%; right: auto; bottom: 14px; width: 560px; transform: translateX(-50%); border-radius: 22px; border: 2px solid #4a4fa8; padding-bottom: 0; }
+  .gm-nav-in { border-radius: 20px; }
+  .gm-ind::before { border-radius: 16px; border-bottom: 2px solid #8f94ff; inset: 0 4px 6px; }
+  .gm-pane { padding-bottom: calc(var(--gm-navh) + 44px); padding-top: 22px; }
+}
+
+/* coisas fixas que ficam por cima: sobem acima da barra */
+html.gm-on .note-fab, html.gm-on .jg-fever-pill { bottom: calc(var(--gm-navh) + 14px + env(safe-area-inset-bottom, 0px)); }
+html.gm-on #toast { bottom: calc(var(--gm-navh) + 70px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 900px) { html.gm-on .note-fab, html.gm-on .jg-fever-pill { bottom: 24px; } }
+@media (max-width: 560px) { html.gm-on .brand div { display: none; } }
+
+/* títulos das abas */
+.gm-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 2px 4px 0; }
+.gm-title h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.gm-title span { color: var(--muted); font-size: 13.5px; }
+
+/* palco do Início: a "arena" da matéria com o patinho e o botão Jogar */
+.gm-stage { --scd: var(--sc); --st0: color-mix(in srgb, var(--scd) 78%, #ffffff); --st1: color-mix(in srgb, var(--scd) 70%, #0d0f33); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 16px 18px; border-radius: 26px; color: #fff; text-align: center;
+  background: radial-gradient(120% 80% at 50% 38%, var(--st0) 0%, var(--scd) 42%, var(--st1) 100%); border: 3px solid var(--st1); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 6px 0 color-mix(in srgb, var(--st1) 80%, #000), 0 14px 30px rgba(20, 20, 60, .18); }
+:root[data-theme="dark"] .gm-stage { --scd: color-mix(in srgb, var(--sc) 58%, #0d0f33); --st0: color-mix(in srgb, var(--sc) 80%, #0d0f33); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gm-stage { --scd: color-mix(in srgb, var(--sc) 58%, #0d0f33); --st0: color-mix(in srgb, var(--sc) 80%, #0d0f33); } }
+.gm-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .05) 0 14px, transparent 14px 28px); }
+.gm-stage > * { position: relative; z-index: 1; }
+.gm-pick { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.gm-dot { width: 46px; height: 46px; padding: 0; display: grid; place-items: center; overflow: visible; flex-direction: row; border-radius: 14px; border: 2px solid rgba(255, 255, 255, .45); background: color-mix(in srgb, var(--sc) 65%, #0d0f33); color: #fff; font: 800 12px var(--f-display); cursor: pointer; box-shadow: 0 3px 0 rgba(0, 0, 0, .25); transition: transform .15s; }
+.gm-dot.on { background: #fff; color: color-mix(in srgb, var(--sc) 80%, #000); border-color: #fff; transform: translateY(-2px) scale(1.08); box-shadow: 0 4px 0 rgba(0, 0, 0, .3), 0 0 0 3px rgba(255, 255, 255, .35); }
+.gm-arname b { display: block; font: 800 clamp(24px, 6.4vw, 32px)/1.05 var(--f-display); letter-spacing: -.01em; text-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.gm-arname small { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 99px; background: rgba(0, 0, 0, .22); font-size: 12.5px; font-weight: 650; }
+.gm-podium { position: relative; width: 210px; height: 168px; display: grid; place-items: center; margin: -2px 0; }
+.gm-rays { position: absolute; width: 260px; height: 260px; left: 50%; top: 46%; margin: -130px 0 0 -130px; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 255, 255, .16) 0 10deg, transparent 10deg 24deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%); mask: radial-gradient(circle, #000 18%, transparent 68%); animation: gmSpin 26s linear infinite; }
+.gm-plat { position: absolute; left: 50%; bottom: 8px; width: 170px; height: 40px; margin-left: -85px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .5), rgba(255, 255, 255, .12) 70%, transparent); box-shadow: 0 6px 0 rgba(0, 0, 0, .12); }
+.gm-duck { position: relative; width: 136px; height: 136px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .28)); animation: duckBob 4.5s ease-in-out infinite; cursor: pointer; -webkit-user-drag: none; user-select: none; }
+.gm-next { display: grid; gap: 2px; max-width: 520px; }
+.gm-next small { font: 700 12px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.gm-next b { font: 700 17px/1.3 var(--f-display); text-shadow: 0 1px 0 rgba(0, 0, 0, .2); }
+.gm-pbar { position: relative; width: 100%; max-width: 420px; height: 18px; border-radius: 99px; background: rgba(0, 0, 0, .28); border: 2px solid rgba(255, 255, 255, .35); overflow: hidden; }
+.gm-pbar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(180deg, #ffe680, #ffbf1f); box-shadow: inset 0 -3px 0 rgba(160, 90, 0, .35); }
+.gm-pbar span { position: absolute; inset: 0; display: grid; place-items: center; font: 800 11.5px var(--f-display); color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, .6); }
+.gm-play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 420px; min-height: 64px; padding: 10px 20px; border: 0; border-radius: 20px; cursor: pointer; color: #4a2700; font: 800 25px/1 var(--f-display); text-transform: uppercase; letter-spacing: .03em;
+  background: linear-gradient(180deg, #ffe97a 0%, #ffcc33 45%, #ffad14 100%); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .65), inset 0 -4px 0 rgba(200, 110, 0, .35), 0 6px 0 #b86a05, 0 12px 20px rgba(0, 0, 0, .25); transition: transform .08s, box-shadow .08s; -webkit-tap-highlight-color: transparent; }
+.gm-play:active { transform: translateY(4px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .65), inset 0 -4px 0 rgba(200, 110, 0, .35), 0 2px 0 #b86a05, 0 5px 10px rgba(0, 0, 0, .2); }
+.gm-play-ic svg { width: 26px; height: 26px; display: block; }
+.gm-play:not(.sm) { animation: gmGlow 2.6s ease-in-out infinite; }
+.gm-play.sm { min-height: 50px; font-size: 18px; border-radius: 16px; width: auto; flex: 1; }
+.gm-play.sm .gm-play-ic svg { width: 20px; height: 20px; }
+.gm-sublink { display: inline-flex; align-items: center; gap: 2px; border: 0; background: none; color: #fff; font: 650 14px var(--f-display); cursor: pointer; padding: 8px 10px; min-height: 40px; opacity: .92; text-decoration: underline; text-underline-offset: 3px; }
+.gm-sublink span svg { width: 16px; height: 16px; display: block; }
+
+/* blocos (tiles) */
+.gm-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gm-tiles.g1 { grid-template-columns: minmax(0, 1fr); }
+.gm-tile { position: relative; display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 12px 14px; text-align: left; cursor: pointer; color: var(--ink); background: var(--page); border: 2px solid var(--rule); border-radius: 18px; box-shadow: 0 4px 0 var(--rule); transition: transform .08s, box-shadow .08s, border-color .15s; -webkit-tap-highlight-color: transparent; }
+.gm-tile:hover { border-color: color-mix(in srgb, var(--cover) 45%, var(--rule)); }
+.gm-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--rule); }
+.gm-tile-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #7b6cf6, #4b46c6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 3px 0 rgba(0, 0, 0, .18); }
+.gm-tile-ic svg { width: 25px; height: 25px; display: block; }
+.gm-tile-tx { display: grid; gap: 2px; min-width: 0; }
+.gm-tile-tx b { font: 750 15.5px/1.2 var(--f-display); }
+.gm-tile-tx small { color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.gm-tile .gm-badge { top: -8px; left: auto; right: -6px; }
+.gm-tiles:not(.g1) .gm-tile { flex-direction: column; align-items: flex-start; gap: 10px; min-height: 124px; }
+.t-sr .gm-tile-ic { background: linear-gradient(135deg, #b18cff, #6a4ad6); }
+.t-dg .gm-tile-ic { background: linear-gradient(135deg, #4f8dff, #1f5fd6); }
+.t-pl .gm-tile-ic { background: linear-gradient(135deg, #ff7a18, #e0245e); }
+.t-tl .gm-tile-ic { background: linear-gradient(135deg, #f2c230, #b8790a); }
+.t-cd .gm-tile-ic { background: linear-gradient(135deg, #3fd9da, #0a7d8b); }
+.t-nt .gm-tile-ic { background: linear-gradient(135deg, #ffd84d, #e29a0c); }
+.t-bk .gm-tile-ic { background: linear-gradient(135deg, #8a93b8, #4c5578); }
+@media (min-width: 900px) { .gm-tiles.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Início no computador: palco à esquerda, o dia à direita */
+@media (min-width: 900px) {
+  .gm-inicio { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+  .gm-inicio > .gm-stage { grid-row: span 3; }
+  .gm-inicio > .inst-slot:empty { display: none; }
+}
+.gm .jg-today { grid-template-columns: minmax(0, 1fr); padding: 18px; border-radius: 22px; border-width: 2px; box-shadow: 0 4px 0 var(--rule); }
+.gm .jg-week { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 14px; }
+.gm .jg-miss li { grid-template-columns: 22px minmax(0, 1fr) auto; }
+.gm .jg-miss .bar { grid-column: 2 / -1; }
+
+/* Matérias */
+.gm-subjs { display: grid; gap: 14px; }
+@media (min-width: 760px) { .gm-subjs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gm-subj { display: block; padding: 0; overflow: hidden; background: var(--page); border: 2px solid var(--rule); border-left: 8px solid var(--sc); border-radius: 20px; box-shadow: 0 4px 0 var(--rule); }
+.gm-subj-main { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 12px 10px 14px; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gm-subj-main:active { background: var(--sunk); }
+.gm-ring { --p: 0; flex: none; position: relative; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--sc) calc(var(--p) * 1%), color-mix(in srgb, var(--sc) 16%, var(--sunk)) 0); }
+.gm-ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--page); }
+.gm-ring b { position: relative; font: 800 13px var(--f-display); color: var(--sc); }
+.gm-ring.sm { width: 42px; height: 42px; }
+.gm-ring.sm::before { inset: 5px; }
+.gm-ring.sm b { font-size: 10.5px; }
+.gm-subj-tx { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.gm-subj-tx b { font: 800 19px/1.15 var(--f-display); }
+.gm-subj-tx small { color: var(--muted); font-size: 13px; line-height: 1.3; }
+.gm-subj-tx .nx { color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gm-chev { flex: none; color: var(--muted); }
+.gm-chev svg { width: 22px; height: 22px; display: block; }
+.gm-subj-act { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 14px 88px; }
+.gm-chip { min-height: 34px; padding: 4px 11px; border-radius: 99px; border: 1.5px solid color-mix(in srgb, var(--sc) 35%, var(--rule)); background: color-mix(in srgb, var(--sc) 8%, var(--page)); color: var(--ink); font: 650 12.5px var(--f-display); cursor: pointer; }
+.gm-chip:hover { border-color: var(--sc); }
+@media (max-width: 420px) { .gm-subj-act { padding-left: 14px; } }
+
+/* Arena: destaque do Treino */
+.gm-feat { display: grid; gap: 14px; padding: 18px; border-radius: 24px; color: #fff; background: radial-gradient(120% 120% at 0% 0%, #1fa59a 0%, #0f6e6e 50%, #0a3f4d 100%); border: 3px solid #0a4b52; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), 0 6px 0 #073840, 0 14px 26px rgba(10, 60, 70, .2); }
+.gm-feat-top { display: flex; align-items: center; gap: 12px; }
+.gm-feat-top .gm-tile-ic { width: 52px; height: 52px; background: rgba(255, 255, 255, .16); }
+.gm-feat-top b { display: block; font: 800 21px/1.15 var(--f-display); }
+.gm-feat-top small { opacity: .85; font-size: 13px; }
+.gm-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gm-kpis > div { padding: 8px 6px; border-radius: 14px; background: rgba(0, 0, 0, .2); text-align: center; font-size: 12px; opacity: .95; }
+.gm-kpis b { display: block; font: 800 20px/1.15 var(--f-display); }
+.gm-feat-act { display: flex; gap: 10px; flex-wrap: wrap; }
+.gm-ghost { min-height: 50px; padding: 8px 16px; border-radius: 16px; border: 2px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .1); color: #fff; font: 750 15px var(--f-display); cursor: pointer; }
+
+/* Perfil */
+.gm-me { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px; color: #fff; background: radial-gradient(120% 120% at 0% 0%, #7b74ff 0%, #4b46c6 50%, #2c2a85 100%); border: 3px solid #2c2a85; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3), 0 6px 0 #1f1d66; }
+.gm-me-duck { flex: none; width: 74px; height: 74px; filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .3)); }
+.gm-me-tx { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.gm-me-tx small { font: 700 12px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.gm-me-tx b { font: 800 20px/1.15 var(--f-display); }
+.gm-me .gm-pbar { max-width: none; }
+.gm-flame { flex: none; display: grid; justify-items: center; color: rgba(255, 255, 255, .55); }
+.gm-flame span svg { width: 34px; height: 34px; display: block; }
+.gm-flame b { font: 800 20px/1 var(--f-display); color: #fff; }
+.gm-flame small { font-size: 11px; opacity: .85; }
+.gm-flame.on span { color: #ffb21e; filter: drop-shadow(0 0 8px rgba(255, 160, 30, .7)); }
+.gm-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 760px) { .gm-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.gm-stat { padding: 12px 14px; border-radius: 16px; background: var(--page); border: 2px solid var(--rule); box-shadow: 0 3px 0 var(--rule); }
+.gm-stat b { display: block; font: 800 22px/1.1 var(--f-display); }
+.gm-stat small { color: var(--muted); font-size: 12.5px; }
+.gm-foot { text-align: center; font-size: 13px; }
+
+/* página da matéria: faixa de cima com voltar */
+.gm-head { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px)); overflow: visible; flex-direction: row; background: linear-gradient(90deg, color-mix(in srgb, var(--sc) 18%, var(--page)), var(--page)); border-bottom: 2px solid color-mix(in srgb, var(--sc) 30%, var(--rule)); }
+.gm-back { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; border: 2px solid color-mix(in srgb, var(--sc) 40%, var(--rule)); background: var(--page); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 color-mix(in srgb, var(--sc) 30%, var(--rule)); }
+.gm-back:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--rule); }
+.gm-back svg { width: 22px; height: 22px; display: block; }
+.gm-head-tx { flex: 1; min-width: 0; display: grid; }
+.gm-head-tx b { font: 800 19px/1.15 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-head-tx small { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-licoes > .card-head { margin-top: 10px; }
+.gm-licoes > .card-head:first-of-type { margin-top: 4px; }
+.gm-licoes > .next { gap: 8px; }
+.gm-trilha .tl-mod { border-radius: 24px; border-width: 2px; box-shadow: 0 4px 0 var(--rule); }
+.gm-minis .minis { margin: 0; }
+@media (max-width: 640px) { .gm .extras { grid-template-columns: minmax(0, 1fr); } .gm .sheet { padding: 18px; } .gm .sheet.mod { padding: 0; } }
+
+@keyframes gmSpin { to { transform: rotate(360deg); } }
+@keyframes gmGlow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } }
+@media (prefers-reduced-motion: reduce) { .gm-rays, .gm-duck, .gm-play:not(.sm) { animation: none; } .gm-ico, .gm-lab { transition: none; } }
+.gm-duck.hero-duck, .gm-me-duck.hero-duck { float: none; margin: 0; shape-outside: none; }
+.gm-me-duck.hero-duck { animation: none; }
+
 </style>
 </head>
 <body>
@@ -1455,7 +1653,7 @@ addEventListener("hashchange", route);
 document.getElementById("brand").addEventListener("click", goMenu);
 
 /* ---------- MENU DE MATÉRIAS ---------- */
-function menu() {
+function menu_v1() {
   const cards = ORDER.map(id => {
     const S = SUBS[id], p = loadP(id);
     const done = S.sheets.filter(s => p.les[s.n] && p.les[s.n].done).length;
@@ -1671,7 +1869,7 @@ function backupPage() {
 }
 
 /* ---------- HOME ---------- */
-function home() {
+function home_v1() {
   const done = SH.filter(s => isDone(s.n)).length;
   const stars = SH.reduce((a, s) => a + (P.les[s.n] ? P.les[s.n].stars || 0 : 0), 0);
   const nx = nextLesson();
@@ -1794,7 +1992,7 @@ function makeBar() {
     enable(v) { btn.disabled = !v; },
     feedback(kind, head, html) {
       bar.className = "actionbar" + (kind ? " " + kind : "");
-      jgBuzz(kind); if (kind === "ok") SFX.play(/seguidas/.test(head || "") ? "combo" : "ok"); else if (kind === "no") SFX.play("no");
+      hapt(kind); if (kind === "ok") SFX.play(/seguidas/.test(head || "") ? "combo" : "ok"); else if (kind === "no") SFX.play("no");
       fb.replaceChildren(); if (head || html) fb.append(h("b", { class: "h" }, head || ""), html ? h("span", { html }) : null);
     },
     clear() { bar.className = "actionbar"; fb.replaceChildren(); },
@@ -3293,7 +3491,7 @@ function twType(orig, onEnd) {
     while (shown < want && ci < nodes.length) {
       const x = nodes[ci];
       if (x.mark !== curMark) {
-        if (curMark) SFX.play("kp");
+        if (curMark) kpLand(curMark);
         curMark = x.mark;
         if (curMark) curMark.classList.add("kp-on");
       }
@@ -3304,9 +3502,9 @@ function twType(orig, onEnd) {
     if (now - lastSnd > 42 && shown < total) {
       lastSnd = now;
       const x = nodes[Math.min(ci, nodes.length - 1)];
-      if (x && x.t.charAt(k) !== " ") SFX.play(x.mark ? "keyhi" : "key");
+      if (x && x.t.charAt(k) !== " ") SFX.play("key");
     }
-    if (shown >= total) { if (curMark) SFX.play("kp"); finish(); }
+    if (shown >= total) { if (curMark) kpLand(curMark); finish(); }
     else raf = setTimeout(tick, 16);
   }
   const tick = () => frame(performance.now());
@@ -3374,6 +3572,7 @@ function twReading(container, api, cont, extra) {
     if (!container.isConnected) { detach(); return; }
     if (e.target.closest && e.target.closest(skipSel)) return;
     const sel = getSelection(); if (sel && !sel.isCollapsed && String(sel).trim()) return;
+    if (e.isTrusted) hapt("tap");
     step();
   }
   function onKey(e) {
@@ -3737,6 +3936,61 @@ function rBanner() {
         h("div", null, h("b", null, n ? `${Math.round(ok / n * 100)}%` : "—"), "de acerto"),
         h("div", null, h("b", null, String(L.filter(q => qst(q.id).ok >= 2).length)), "acertadas 2× ou mais")),
       h("div", { class: "row-btns" }, h("button", { class: "btn pri", onclick: () => go("residencia") }, "Treinar residência"))));
+}
+
+/* ---------- VIBRAÇÃO NO CELULAR ----------
+   hapt("tap") em todo toque em algo clicável; "ok" (dois toques leves, o segundo mais firme) no acerto;
+   "no" (dois pulsos longos e fortes) no erro; "win" (sequência) em conquistas. Só em telas de toque.
+   Android: navigator.vibrate. iPhone (iOS 18+): o "clique" háptico de um interruptor nativo escondido. */
+const HAPT_TOUCH = matchMedia("(pointer: coarse)").matches;
+const HAPT_PAT = { tap: 8, ok: [14, 45, 26], no: [55, 40, 80], win: [18, 50, 18, 50, 40] };
+let HAPT_SW = null;
+function haptIOS(times) {
+  try {
+    if (!HAPT_SW) {
+      HAPT_SW = document.createElement("label");
+      HAPT_SW.setAttribute("aria-hidden", "true");
+      HAPT_SW.style.cssText = "position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden";
+      const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.tabIndex = -1;
+      HAPT_SW.append(i); document.body.append(HAPT_SW);
+      HAPT_SW.addEventListener("click", e => e.stopPropagation());
+    }
+    HAPT_SW.click();
+    if (times > 1) setTimeout(() => { try { HAPT_SW.click(); } catch (e) {} }, 110);
+  } catch (e) {}
+}
+function hapt(kind) {
+  if (!HAPT_TOUCH) return;
+  const p = HAPT_PAT[kind] || HAPT_PAT.tap;
+  if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} }
+  else haptIOS(kind === "no" || kind === "win" ? 2 : 1);
+}
+const HAPT_SEL = "button, a[href], [role=button], [role=radio], [role=tab], summary, label, select, input[type=checkbox], input[type=radio], .opt, .tile, .word, .slot, .tl-node";
+document.addEventListener("click", e => {
+  if (!HAPT_TOUCH || !e.isTrusted) return;
+  const t = e.target.closest && e.target.closest(HAPT_SEL);
+  if (!t || t === HAPT_SW || t.disabled || t.getAttribute("aria-disabled") === "true") return;
+  hapt("tap");
+}, true);
+
+/* ---------- TRECHO GRIFADO NA LEITURA: efeito visual ao terminar de aparecer (sem som próprio) ----------
+   Um brilho atravessa o grifo, um anel se abre em volta e faíscas saem do fim dele. O efeito é desenhado
+   numa camada à parte, então não se perde quando o trecho troca de nó no fim da digitação. */
+function kpLand(mark) {
+  if (!mark || !mark.isConnected) return;
+  mark.classList.remove("kp-land"); void mark.offsetWidth; mark.classList.add("kp-land");
+  const rects = [...mark.getClientRects()].filter(r => r.width > 4);
+  if (!rects.length) return;
+  rects.forEach((r, i) => {
+    const fx = h("span", { class: "kp-fx", "aria-hidden": "true", style: { left: (r.left + scrollX - 3) + "px", top: (r.top + scrollY - 2) + "px", width: (r.width + 6) + "px", height: (r.height + 4) + "px", animationDelay: (i * 70) + "ms" } },
+      h("span", { class: "shine", style: { animationDelay: (i * 70) + "ms" } }));
+    if (i === rects.length - 1 && !REDUCED) for (let k = 0; k < 7; k++) {
+      const a = (-80 + k * 27) * Math.PI / 180, d = 16 + (k % 3) * 7;
+      fx.append(h("i", { class: "spark", style: { "--dx": Math.round(Math.cos(a) * d) + "px", "--dy": Math.round(Math.sin(a) * d) + "px", animationDelay: (40 + k * 18) + "ms" } }));
+    }
+    document.body.append(fx);
+    setTimeout(() => fx.remove(), 1200);
+  });
 }
 
 /* ---------- TREINO PARA A RESIDÊNCIA ----------
@@ -4603,10 +4857,7 @@ function jgFeverPaint() {
 }
 
 /* ----- vibração curta no celular ----- */
-function jgBuzz(kind) {
-  if (REDUCED || !navigator.vibrate) return;
-  try { navigator.vibrate(kind === "ok" ? 18 : kind === "no" ? [30, 40, 30] : 10); } catch (e) {}
-}
+function jgBuzz(kind) { hapt(kind); }   /* a vibração mora no núcleo (feat.js: hapt) */
 
 /* ----- missões diárias e primeira semana ----- */
 const MISS = {
@@ -4761,7 +5012,7 @@ document.addEventListener("click", e => {
   if (!m) return;
   e.stopPropagation(); e.preventDefault();
   m.classList.remove("jg-veil"); m.classList.add("jg-shown"); m.removeAttribute("role"); m.removeAttribute("tabindex");
-  SFX.play("reveal"); if (SUB) addXP(1, m);
+  SFX.play("reveal"); kpLand(m); if (SUB) addXP(1, m);
 }, true);
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("mark.jg-veil")) { e.preventDefault(); e.stopPropagation(); e.target.click(); } }, true);
 
@@ -5317,7 +5568,7 @@ function trilhaLink() {
     h("div", null, h("b", null, "Ver como trilha"), h("small", null, "As lições como um caminho, com baús no meio e o chefe no fim de cada tema.")),
     h("button", { class: "btn pri", onclick: () => go("trilha") }, "Abrir a trilha"));
 }
-function trilha() {
+function trilha_v1() {
   const j = j3(), nx = nextLesson();
   const wrap = h("div", { class: "tl" });
   let idx = 0;
@@ -5357,6 +5608,288 @@ function trilha() {
       h("h1", null, "Siga o caminho, abra os baús e derrote os chefes.")),
     wrap);
   const nn = document.querySelector(".tl-node.next"); if (nn) setTimeout(() => nn.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }), 80);
+}
+
+/* ---------- INTERFACE DE JOGO (só entra com JOGO_UI = True no refactor_multimateria.py) ----------
+   O menu principal e a página de cada matéria viram telas de jogo com 4 abas, que se alternam
+   deslizando para os lados ou tocando nos ícones da barra de baixo (no computador, a barra flutua embaixo).
+   Menu: Início (botão Jogar + o que há para hoje), Matérias, Arena (modos de jogo) e Perfil.
+   Matéria: Trilha, Lições, Questões e Progresso.
+   As versões antigas continuam no arquivo como menu_v1, home_v1 e trilha_v1. */
+const GMI = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg>',
+  books: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M9 7.5h6"/></svg>',
+  swords: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5"/><path d="m11 19-6-6M8 16l-4 4M5 21l-2-2"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19h8.4a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.4"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h6a3.5 3.5 0 0 1 3.5 3.5v12.5a2.6 2.6 0 0 0-2.6-2.6H2.5zM21.5 4.5h-6A3.5 3.5 0 0 0 12 8v12.5a2.6 2.6 0 0 1 2.6-2.6h6.9z"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5v17h17"/><path d="m7.5 15 4-4.5 3 3 5-6"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z" fill="currentColor"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.8 3.6 5.5 5.4 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.3-5 .1 2 1 3.2 2.2 3.4-.4-3.2.1-6 1-8.9z" fill="currentColor"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.8-4.8M8.5 11h5M11 8.5v5"/></svg>',
+  pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8l4.2 3.6L12 5l4.3 6.6L20.5 8l-1.8 10H5.3z" fill="currentColor"/></svg>',
+  cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h4"/></svg>',
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg>'
+};
+const GM_SHORT = { go: "G/O", ped: "PED", psq: "PSQ", ger: "GER" };
+const gmShort = id => GM_SHORT[id] || id.toUpperCase();
+
+/* aba aberta em cada tela (menu, cada matéria): fica na sessão, para voltar ao mesmo lugar */
+const GM_SS = "apostila.gm";
+let GM = null;
+function gmMem() { if (!GM) { try { GM = JSON.parse(sessionStorage.getItem(GM_SS)) || {}; } catch (e) { GM = {}; } } return GM; }
+function gmSet(key, i) { gmMem()[key] = i; try { sessionStorage.setItem(GM_SS, JSON.stringify(GM)); } catch (e) {} }
+
+/* ----- a moldura: trilho de 4 painéis que desliza + barra de abas embaixo ----- */
+function gmShell(key, tabs, head) {
+  const root = document.documentElement, topEl = document.querySelector("header.top");
+  let cur = Math.min(tabs.length - 1, Math.max(0, +gmMem()[key] || 0)), byClick = 0;
+  const panes = tabs.map(t => h("section", { class: "gm-pane", id: "gm-p-" + t.id, role: "tabpanel", "aria-labelledby": "gm-t-" + t.id },
+    h("div", { class: "gm-in gm-" + t.id }, t.build())));
+  const track = h("div", { class: "gm-track" }, panes);
+  const btns = tabs.map((t, i) => {
+    const b = typeof t.badge === "function" ? t.badge() : 0;
+    return h("button", { class: "gm-tab", id: "gm-t-" + t.id, type: "button", role: "tab", "aria-controls": "gm-p-" + t.id, onclick: () => goTo(i) },
+      h("span", { class: "gm-ico", html: t.ico }),
+      h("span", { class: "gm-lab" }, t.label),
+      b ? h("span", { class: "gm-badge", "aria-label": typeof b === "number" ? `${b} novidade${b > 1 ? "s" : ""}` : "novidade" }, typeof b === "number" ? String(Math.min(b, 99)) : "!") : null);
+  });
+  const nav = h("nav", { class: "gm-nav", role: "tablist", "aria-label": "Seções", style: { "--n": tabs.length } },
+    h("div", { class: "gm-nav-in" }, h("span", { class: "gm-ind", "aria-hidden": "true" }), btns));
+  const shell = h("div", { class: "gm" }, head || null, track, nav);
+  function paint() {
+    btns.forEach((b, i) => { const on = i === cur; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+    panes.forEach((p, i) => p.setAttribute("aria-hidden", String(i !== cur)));
+  }
+  function goTo(i, smooth = true) {
+    if (i === cur && smooth) { panes[i].scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); return; }
+    cur = i; gmSet(key, i); paint();
+    byClick = Date.now();
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !REDUCED ? "smooth" : "auto" });
+    nav.style.setProperty("--i", i);
+  }
+  let raf = 0;
+  track.addEventListener("scroll", () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const f = track.scrollLeft / (track.clientWidth || 1), i = Math.max(0, Math.min(tabs.length - 1, Math.round(f)));
+      nav.style.setProperty("--i", f.toFixed(3));
+      if (i !== cur && Date.now() - byClick > 700) { cur = i; gmSet(key, i); paint(); hapt("tap"); SFX.play("swish", .35); }
+    });
+  }, { passive: true });
+  nav.addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault(); const i = (cur + d + tabs.length) % tabs.length; goTo(i); btns[i].focus();
+  });
+  root.classList.add("gm-on");
+  const setTop = () => root.style.setProperty("--gm-top", Math.round(topEl ? topEl.getBoundingClientRect().bottom : 0) + "px");
+  const ro = new ResizeObserver(() => { setTop(); track.scrollLeft = cur * track.clientWidth; });
+  mount(shell);
+  setTop(); paint(); nav.style.setProperty("--i", cur);
+  track.scrollLeft = cur * track.clientWidth;
+  ro.observe(track); if (topEl) ro.observe(topEl);
+  tabs.forEach((t, i) => { if (t.after) t.after(panes[i]); });
+  CLEAN.push(() => { ro.disconnect(); root.classList.remove("gm-on"); });
+  return { shell, panes, goTo };
+}
+
+/* ----- peças comuns ----- */
+function gmTitle(t, sub) { return h("div", { class: "gm-title" }, h("h2", null, t), sub ? h("span", null, sub) : null); }
+function gmTile(o) {
+  return h("button", { class: "gm-tile " + (o.cls || ""), type: "button", onclick: o.on },
+    h("span", { class: "gm-tile-ic", html: o.ico }),
+    h("span", { class: "gm-tile-tx" }, h("b", null, o.title), h("small", null, o.sub)),
+    o.badge ? h("span", { class: "gm-badge" }, typeof o.badge === "number" ? String(Math.min(o.badge, 99)) : "!") : null);
+}
+const gmSubStats = id => {
+  const S = SUBS[id], p = loadP(id), done = S.sheets.filter(s => p.les[s.n] && p.les[s.n].done).length;
+  return { S, p, done, pct: Math.round(done / S.sheets.length * 100), nx: S.sheets.find(s => !(p.les[s.n] && p.les[s.n].done)) || null, lv: S.levels[lvlIn(S.levels, p.xp)][1] };
+};
+function gmTarget() { const s = typeof jg === "function" ? jg().last : gmMem().target; return SUBS[s] ? s : ORDER[0]; }
+function gmSetTarget(s) { if (typeof jg === "function") { const j = jg(); j.last = s; jgSave(); } else gmSet("target", s); }
+
+/* ----- MENU PRINCIPAL ----- */
+function menu() {
+  gmShell("menu", [
+    { id: "inicio", label: "Início", ico: GMI.home, build: gmInicio, badge: gmBadgeHoje },
+    { id: "materias", label: "Matérias", ico: GMI.books, build: gmMaterias },
+    { id: "arena", label: "Arena", ico: GMI.swords, build: gmArena, badge: () => typeof j3 === "function" && !j3().diag[today()] ? true : 0 },
+    { id: "perfil", label: "Perfil", ico: GMI.user, build: gmPerfil }]);
+}
+function gmBadgeHoje() {
+  let n = 0;
+  if (typeof srToday === "function") { const d = srToday(); n += Math.max(0, d.keys.length - d.k); }
+  return n;
+}
+
+/* Início: a "arena" da matéria escolhida com o botão Jogar, e o que há para hoje */
+function gmStage() {
+  const sid = gmTarget(), { S, done, pct, nx, lv } = gmSubStats(sid);
+  const el = h("section", { class: "gm-stage subj", "data-s": sid },
+    h("div", { class: "gm-pick", role: "radiogroup", "aria-label": "Matéria do botão Jogar" },
+      ORDER.map(id => h("button", { class: "gm-dot subj" + (id === sid ? " on" : ""), "data-s": id, type: "button", role: "radio", "aria-checked": String(id === sid), "aria-label": SUBS[id].name, onclick: () => { if (id === sid) return; gmSetTarget(id); el.replaceWith(gmStage()); } }, gmShort(id)))),
+    h("div", { class: "gm-arname" }, h("b", null, S.name), h("small", null, lv)),
+    h("div", { class: "gm-podium" }, h("span", { class: "gm-rays", "aria-hidden": "true" }), h("span", { class: "gm-plat", "aria-hidden": "true" }), duckEl("gm-duck hero-duck")),
+    h("div", { class: "gm-next" },
+      nx ? [h("small", null, `Lição ${nx.n} de ${S.sheets.length}`), h("b", null, title(nx))] : [h("small", null, `${S.sheets.length} de ${S.sheets.length} lições`), h("b", null, "Matéria concluída!")]),
+    h("div", { class: "gm-pbar", role: "progressbar", "aria-label": `Lições concluídas em ${S.name}`, "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100 }, h("i", { style: { width: pct + "%" } }), h("span", null, `${done}/${S.sheets.length}`)),
+    h("button", { class: "gm-play", type: "button", onclick: () => nx ? goSub(sid, `l${nx.n}/p0`) : (gmSet("sub:" + sid, 0), goSub(sid)) },
+      h("span", { class: "gm-play-ic", html: GMI.play }), nx ? (done ? "Jogar" : "Começar") : "Ver a trilha"),
+    h("button", { class: "gm-sublink", type: "button", onclick: () => { gmSet("sub:" + sid, 0); goSub(sid); } }, `Abrir ${S.name}`, h("span", { html: GMI.chev })));
+  return el;
+}
+function gmInicio() {
+  const tiles = [];
+  if (typeof srToday === "function") {
+    const d = srToday(), left = d.keys.length - d.k;
+    tiles.push(gmTile({ cls: "t-sr", ico: GMI.cards, title: "Revisão do dia", sub: left > 0 ? `${left} cart${left > 1 ? "ões" : "ão"} para hoje` : Object.keys(sr().it).length ? "Feita! Volte amanhã" : "Começa com o que você responder", badge: left > 0 ? left : 0, on: () => { location.hash = "revisao"; } }));
+  }
+  if (typeof j3 === "function") {
+    const d = j3().diag[today()];
+    tiles.push(gmTile({ cls: "t-dg", ico: GMI.search, title: "Diagnóstico do dia", sub: d ? (d.ok ? `Resolvido com ${d.clues} pista${d.clues > 1 ? "s" : ""}` : "Hoje não deu. Volte amanhã") : "Caso novo esperando", badge: d ? 0 : true, on: () => { location.hash = "diagnostico"; } }));
+  }
+  return [gmStage(), tiles.length ? h("div", { class: "gm-tiles" }, tiles) : null, typeof jgToday === "function" ? jgToday() : null];
+}
+
+/* Matérias: um cartão por matéria */
+function gmMaterias() {
+  return [gmTitle("Matérias", "Escolha um caderno"),
+    h("div", { class: "gm-subjs" }, ORDER.map(id => {
+      const { S, p, pct, nx, lv } = gmSubStats(id);
+      return h("article", { class: "gm-subj subj", "data-s": id },
+        h("button", { class: "gm-subj-main", type: "button", onclick: () => { gmSet("sub:" + id, 0); goSub(id); } },
+          h("span", { class: "gm-ring", style: { "--p": pct }, "aria-hidden": "true" }, h("b", null, gmShort(id))),
+          h("span", { class: "gm-subj-tx" },
+            h("b", null, S.name),
+            h("small", null, `${lv} · ${p.xp} XP · ${pct}%`),
+            h("small", { class: "nx" }, nx ? `Próxima: ${title(nx)}` : "Todas as lições concluídas")),
+          h("span", { class: "gm-chev", html: GMI.chev })),
+        h("div", { class: "gm-subj-act" },
+          h("button", { class: "gm-chip", type: "button", onclick: () => { gmSet("sub:" + id, 1); goSub(id); } }, `${S.sheets.length} lições`),
+          h("button", { class: "gm-chip", type: "button", onclick: () => goSub(id, "questoes") }, `${S.qs.length} questões oficiais`),
+          S.rqs && S.rqs.length ? h("button", { class: "gm-chip", type: "button", onclick: () => goSub(id, "residencia") }, `${S.rqs.length} de residência`) : null));
+    }))];
+}
+
+/* Arena: os modos de jogo */
+function gmArena() {
+  const out = [gmTitle("Arena", "Modos de jogo e treino")];
+  if (typeof TB !== "undefined" && TB.length) {
+    const g = trAgg(), solved = Object.keys(trGet().q).filter(id => TBI[id] != null).length, p = pctOf(g);
+    out.push(h("section", { class: "gm-feat" },
+      h("div", { class: "gm-feat-top" },
+        h("span", { class: "gm-tile-ic", html: GMI.cap }),
+        h("div", null, h("b", null, "Treino para a Residência"), h("small", null, `${fmtN(TB.length)} questões de ${TINSTS.length} instituições`))),
+      h("div", { class: "gm-kpis" },
+        h("div", null, h("b", null, fmtN(solved)), "resolvidas"),
+        h("div", null, h("b", null, p == null ? "—" : p + "%"), "acerto"),
+        h("div", null, h("b", null, g.n ? fmtDur(g.ms / g.n) : "—"), "por questão")),
+      h("div", { class: "gm-feat-act" },
+        h("button", { class: "gm-play sm", type: "button", onclick: () => { location.hash = "treino"; } }, h("span", { class: "gm-play-ic", html: GMI.play }), "Treinar"),
+        h("button", { class: "gm-ghost", type: "button", onclick: () => { location.hash = "treino/stats"; } }, "Estatísticas"))));
+  }
+  const tiles = [];
+  if (typeof j3 === "function") {
+    const j = j3(), best = Math.max(0, ...Object.values(j.pl)), d = j.diag[today()], tg = gmTarget();
+    tiles.push(gmTile({ cls: "t-pl", ico: GMI.pulse, title: "Plantão", sub: best ? `Recorde: ${best} de 12` : "12 pacientes, 3 vidas", on: () => { location.hash = "plantao"; } }));
+    tiles.push(gmTile({ cls: "t-dg", ico: GMI.search, title: "Diagnóstico do dia", sub: d ? (d.ok ? "Resolvido hoje" : "Volte amanhã") : "Um caso por dia", badge: d ? 0 : true, on: () => { location.hash = "diagnostico"; } }));
+    tiles.push(gmTile({ cls: "t-tl", ico: GMI.crown, title: "Trilha e chefes", sub: SUBS[tg].name, on: () => { gmSet("sub:" + tg, 0); goSub(tg); } }));
+  }
+  if (typeof srToday === "function") {
+    const d = srToday(), left = d.keys.length - d.k;
+    tiles.push(gmTile({ cls: "t-sr", ico: GMI.cards, title: "Revisão do dia", sub: left > 0 ? `${left} para hoje` : "Em dia", badge: left > 0 ? left : 0, on: () => { location.hash = "revisao"; } }));
+  }
+  if (tiles.length) out.push(h("div", { class: "gm-tiles g4" }, tiles));
+  return out;
+}
+
+/* Perfil: o jogador, as estatísticas e as opções */
+function gmPerfil() {
+  const ps = ORDER.map(id => [id, loadP(id)]);
+  const xp = ps.reduce((a, [, p]) => a + p.xp, 0), li = lvlIn(LVG, xp), lo = LVG[li][0], hi = LVG[li + 1] ? LVG[li + 1][0] : lo;
+  const les = ps.reduce((a, [id, p]) => a + SUBS[id].sheets.filter(s => p.les[s.n] && p.les[s.n].done).length, 0);
+  const lesT = ORDER.reduce((a, id) => a + SUBS[id].sheets.length, 0);
+  const stars = ps.reduce((a, [, p]) => a + Object.values(p.les).reduce((b, l) => b + (l.done ? l.stars || 0 : 0), 0), 0);
+  let qn = 0, qok = 0, qs = 0;
+  ps.forEach(([, p]) => Object.values(p.q).forEach(v => { if (v.n) { qs++; qn += v.n; qok += v.ok; } }));
+  const streak = Math.max(0, ...ps.map(([, p]) => streakNow(p)));
+  const stat = (v, l) => h("div", { class: "gm-stat" }, h("b", null, v), h("small", null, l));
+  const acc = (n, ok) => n ? ` · ${Math.round(ok / n * 100)}% de acerto` : "";
+  const stats = [stat(`${les}/${lesT}`, "lições concluídas"), stat(String(stars), "estrelas"), stat(fmtN(qs), "questões das matérias" + acc(qn, qok))];
+  if (typeof TB !== "undefined" && TB.length) { const g = trAgg(); stats.push(stat(fmtN(Object.keys(trGet().q).filter(id => TBI[id] != null).length), "questões no Treino" + acc(g.n, g.ok))); }
+  if (typeof jg === "function") stats.push(stat(String(jg().fz), "congelamentos de ofensiva"));
+  if (typeof j3 === "function") stats.push(stat(`${Math.max(0, ...Object.values(j3().pl))}/12`, "recorde no Plantão"));
+  const card = h("section", { class: "gm-me" },
+    duckEl("gm-me-duck hero-duck"),
+    h("div", { class: "gm-me-tx" },
+      h("small", null, "Nível " + (li + 1)),
+      h("b", null, LVG[li][1]),
+      h("div", { class: "gm-pbar", role: "progressbar", "aria-label": "Progresso até o próximo nível", "aria-valuenow": Math.round(hi > lo ? (xp - lo) / (hi - lo) * 100 : 100), "aria-valuemin": 0, "aria-valuemax": 100 },
+        h("i", { style: { width: (hi > lo ? Math.min(100, (xp - lo) / (hi - lo) * 100) : 100) + "%" } }), h("span", null, hi > lo ? `${xp}/${hi} XP` : `${xp} XP`))),
+    h("div", { class: "gm-flame" + (streak ? " on" : "") }, h("span", { html: GMI.flame }), h("b", null, String(streak)), h("small", null, streak === 1 ? "dia" : "dias")));
+  const rows = [];
+  if (typeof CARDS === "function") { const own = Object.keys(sr().cards).length; rows.push(gmTile({ cls: "t-cd", ico: GMI.cards, title: "Coleção de cartas", sub: `${own} de ${CARDS().length} cartas`, on: () => { location.hash = "colecao"; } })); }
+  rows.push(gmTile({ cls: "t-nt", ico: GMI.note, title: "Notas favoritas", sub: "As notas adesivas que você marcou", on: () => { location.hash = "notas"; } }));
+  rows.push(gmTile({ cls: "t-bk", ico: GMI.save, title: "Backup do progresso", sub: lastBackupText(), on: () => { location.hash = "backup"; } }));
+  return [gmTitle("Perfil", "XP somado de todas as matérias"), card, h("div", { class: "gm-stats" }, stats), h("div", { class: "gm-tiles g1" }, rows), installSlot(),
+    h("p", { class: "gm-foot muted" }, h("span", { class: "sync-line" }, syncText()))];
+}
+
+/* ----- PÁGINA DA MATÉRIA: Trilha, Lições, Questões, Progresso ----- */
+function home() {
+  home_v1();                                   // monta a página antiga e reaproveita as peças nas abas
+  const old = [...app.children], pick = sel => old.filter(e => e.matches(sel));
+  const hero = pick(".hero")[0], next = hero && hero.querySelector(".next"), minis = hero && hero.querySelector(".minis");
+  const done = SH.filter(s => isDone(s.n)).length;
+  const head = h("div", { class: "gm-head subj", "data-s": SID },
+    h("button", { class: "gm-back", type: "button", "aria-label": "Voltar às matérias", onclick: () => { gmSet("menu", 1); goMenu(); }, html: GMI.back }),
+    h("div", { class: "gm-head-tx" }, h("b", null, SUB.name), h("small", null, `${done}/${SH.length} lições · ${LV[lvl(P.xp)][1]}`)),
+    h("span", { class: "gm-ring sm", style: { "--p": Math.round(done / SH.length * 100) }, "aria-hidden": "true" }, h("b", null, gmShort(SID))));
+  gmShell("sub:" + SID, [
+    { id: "trilha", label: "Trilha", ico: GMI.route, build: () => [gmTrail()], after: pane => { const nn = pane.querySelector(".tl-node.next"); if (nn) pane.scrollTop += nn.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 2 + 40; } },
+    { id: "licoes", label: "Lições", ico: GMI.book, build: () => [next, ...pick(".card-head, .sheet.mod")] },
+    { id: "questoes", label: "Questões", ico: GMI.target, build: () => [gmTitle("Questões", SUB.name), ...pick(".qbanner")] },
+    { id: "progresso", label: "Progresso", ico: GMI.chart, build: () => [gmTitle("Progresso", SUB.name), minis ? h("section", { class: "sheet gm-minis" }, minis) : null, ...pick(".curve, .extras")] }], head);
+}
+function trilha() { gmSet("sub:" + SID, 0); home(); }
+function gmTrail() {
+  const j = typeof j3 === "function" ? j3() : { tch: {} }, nx = nextLesson();
+  const wrap = h("div", { class: "tl" });
+  let idx = 0;
+  MODS.forEach((m, mi) => {
+    const dn = m.items.filter(s => isDone(s.n)).length, half = Math.max(1, Math.ceil(m.items.length / 2));
+    const unlocked = dn >= half, best = P.mods[mi] || 0, won = best >= 80;
+    const sec = h("section", { class: "tl-mod", style: { "--mc": m.color } },
+      h("div", { class: "tl-head" }, h("span", { class: "sw" }), h("h3", null, m.name.replace(/^\d+\.\s*/, "")), h("span", { class: "muted mono" }, `${dn}/${m.items.length}`)));
+    const path = h("div", { class: "tl-path" });
+    const row = (...kids) => { const off = Math.round(Math.sin(idx * 0.9) * 90); idx++; return h("div", { class: "tl-row", style: { "--x": off + "px" } }, ...kids); };
+    m.items.forEach((s, i) => {
+      const st = P.les[s.n], dn1 = st && st.done, isNext = nx && nx.n === s.n;
+      path.append(row(
+        h("button", { class: "tl-node" + (dn1 ? " done" : "") + (isNext ? " next" : ""), onclick: () => go("l" + s.n), "aria-label": `Lição ${s.n}: ${title(s)}${dn1 ? `, ${st.stars} estrelas` : ""}` },
+          h("span", { class: "nn" }, String(s.n)), dn1 ? h("span", { class: "st" }, "★".repeat(st.stars) + "☆".repeat(3 - st.stars)) : null),
+        h("span", { class: "tl-lab" + (isNext ? " next" : "") }, isNext ? h("b", { class: "go" }, "Começar aqui") : null, title(s))));
+      if (i === half - 1 && m.items.length > 2 && typeof jgChest === "function" && typeof j3 === "function") {
+        const key = SID + ":" + mi, open = !!j.tch[key], can = dn >= half && !open;
+        const node = h("button", { class: "tl-chest" + (open ? " open" : can ? " ready" : ""), disabled: !can || null, "aria-label": open ? "Baú do tema já aberto" : can ? "Abrir o baú do tema" : "Baú do tema: conclua metade das lições", html: ICO_BOX });
+        node.addEventListener("click", () => { if (!can) return; node.replaceWith(jgChest(2, "Baú do tema", () => { j.tch[key] = 1; j3Save(); })); });
+        path.append(row(node, h("span", { class: "tl-lab" }, open ? "Baú aberto" : can ? "Baú do tema: abra!" : `Baú: conclua ${half} lições`)));
+      }
+    });
+    path.append(row(
+      h("button", { class: "tl-boss" + (won ? " won" : unlocked ? " ready" : ""), disabled: !unlocked || null, onclick: () => go("prova" + mi), html: GMI.crown, "aria-label": `Chefe do tema ${m.name}` }),
+      h("span", { class: "tl-lab" }, won ? h("b", null, `Chefe derrotado · ${best}%`) : unlocked ? h("b", null, "Enfrentar o chefe") : `Chefe: conclua ${half} lições`)));
+    sec.append(path); wrap.append(sec);
+  });
+  return wrap;
 }
 
 /* ---------- início ---------- */
