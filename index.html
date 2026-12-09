@@ -1685,6 +1685,10 @@ html.gm-on .kb-sel { scroll-margin: 20px 0 110px; }
 .cfg-seg-b:hover { color: var(--ink); }
 .cfg-seg-b[aria-checked="true"] { background: var(--page); color: var(--cover); box-shadow: 0 1px 4px rgba(20, 22, 60, .16), 0 0 0 1.5px var(--cover) inset; }
 
+.cfg-seg-b b { display: block; font-weight: 700; }
+.cfg-seg-b small { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; opacity: .7; }
+.cfg-seg-tap .cfg-seg-b { padding: 6px 2px; font-size: 13px; }
+
 /* slider */
 .cfg-slide { display: flex; align-items: center; gap: 14px; }
 .cfg-range { --p: 50%; flex: 1; height: 34px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
@@ -4193,9 +4197,10 @@ function haptIOS(times) {
 function hapt(kind) {
   if (!HAPT_TOUCH) return;
   const hk = window.HAPT_K == null ? 1 : window.HAPT_K; if (hk <= 0) return;
-  let p = HAPT_PAT[kind] || HAPT_PAT.tap;
+  const isTap = kind === "tap" || !HAPT_PAT[kind];
+  let p = isTap ? (window.HAPT_TAP || HAPT_PAT.tap) : HAPT_PAT[kind];
   const hs = v => Math.min(160, Math.max(2, Math.round(v * hk)));
-  if (hk !== 1) p = Array.isArray(p) ? p.map((v, i) => i % 2 ? v : hs(v)) : hs(p);
+  if (!isTap && hk !== 1) p = Array.isArray(p) ? p.map((v, i) => i % 2 ? v : hs(v)) : hs(p);
   if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} }
   else haptIOS(kind === "no" || kind === "win" ? 2 : 1);
 }
@@ -4203,7 +4208,7 @@ const HAPT_SEL = "button, a[href], [role=button], [role=radio], [role=tab], summ
 document.addEventListener("click", e => {
   if (!HAPT_TOUCH || !e.isTrusted) return;
   const t = e.target.closest && e.target.closest(HAPT_SEL);
-  if (!t || t === HAPT_SW || t.disabled || t.getAttribute("aria-disabled") === "true") return;
+  if (!t || t === HAPT_SW || t.closest("[data-nohapt]") || t.disabled || t.getAttribute("aria-disabled") === "true") return;
   hapt("tap");
 }, true);
 
@@ -6758,12 +6763,14 @@ addEventListener("hashchange", () => kbSet(null));
    Tela #config, aberta pelo Perfil. Fica em localStorage "apostila.cfg" (só neste aparelho, como o tema).
    O que cada opção mexe (os ganchos são postos pelo refactor com rep()):
    volume → ganho geral do SFX (window.SFX_VOL; 70 = o volume de antes) · cliques/digitação → window.SFX_MUTE
-   vibração → window.HAPT_K (multiplica a duração dos pulsos; 50 = o de antes; 0 = desligada)
+   vibração → window.HAPT_K (multiplica a duração dos pulsos de acerto/erro/conquista; 50 = o de antes; 0 = desliga tudo)
+   estilo do toque → window.HAPT_TAP (o pulso de cada toque em botão, fixo e curto: 3/5/8/12 ms ou um tique duplo)
    reduzir animações → REDUCED + classe "rm" no <html> · animar abas ao tocar → window.GM_TABANIM
    velocidade do texto → TW_CPS · tamanho do texto → --fsz (zoom no conteúdo da lição) · meta diária → GOAL
    atalhos → window.KB_KEYS / window.KB_ARROWS (lidos por teclado.js); o liga/desliga é o mesmo do botão do topo. */
 const CFG_KEY = "apostila.cfg";
-const CFG_DEF = { vol: 70, clickSnd: true, typeSnd: true, hapt: 50, motion: false, tabAnim: false, tw: "normal", fs: 100, goal: 60, arrows: false,
+const CFG_TAP = { t3: 3, t5: 5, t8: 8, t12: 12, dbl: [4, 30, 4] };
+const CFG_DEF = { vol: 70, clickSnd: true, typeSnd: true, hapt: 50, tapStyle: "t8", motion: false, tabAnim: false, tw: "normal", fs: 100, goal: 60, arrows: false,
   keys: { up: "w", left: "a", down: "s", right: "d", act: " ", cut: "e", flash: "f", note: "n" } };
 const cfgClone = o => JSON.parse(JSON.stringify(o));
 let CFG = (() => {
@@ -6780,6 +6787,7 @@ function cfgApply() {
   /* escala exponencial: 50 = o de antes (toque de 8 ms); 25 ≈ 3 ms; 75 ≈ 21 ms; 100 ≈ 55 ms. Uma escala linear
      (1–16 ms) não se sentia: em motores lineares (Xiaomi e outros) pulsos curtos viram todos o mesmo "tique". */
   window.HAPT_K = CFG.hapt <= 0 ? 0 : Math.pow(2, (CFG.hapt - 50) / 18);
+  window.HAPT_TAP = CFG_TAP[CFG.tapStyle] || 8;
   REDUCED = SYS_RM || !!CFG.motion;
   root.classList.toggle("rm", !!CFG.motion);
   window.GM_TABANIM = !!CFG.tabAnim;
@@ -6906,8 +6914,13 @@ function cfgPage() {
         cfgRow("Clique nos botões", "O estalinho de cada toque.", cfgSwitch(CFG.clickSnd, "Clique nos botões", v => { cfgSet("clickSnd", v); if (v) SFX.play("click"); })),
         cfgRow("Digitação do texto", "O som das letras surgindo nas lições.", cfgSwitch(CFG.typeSnd, "Digitação do texto", v => { cfgSet("typeSnd", v); if (v) SFX.play("key"); }))),
       cfgCard(CFG_ICO.vib, "Vibração",
-        cfgRow("Intensidade", touch ? "Vale para os toques, acertos, erros e conquistas." : "Só funciona em celulares e tablets; aqui não há vibração.", cfgSlider(CFG.hapt, "Intensidade da vibração", v => v === 0 ? "Desligada" : v <= 30 ? "Fraca" : v <= 65 ? "Média" : "Forte", v => { CFG.hapt = v; cfgApply(); hapt("tap"); }, v => { cfgSet("hapt", v); setTimeout(() => hapt("ok"), 120); }), "cfg-wide"),
-        touch ? h("p", { class: "cfg-note" }, "Ao arrastar, o celular vibra a cada passo com a força escolhida, para você comparar.") : null,
+        cfgRow("Estilo do toque", touch ? "A vibração de cada toque em botão. Toque nas opções para sentir cada uma: as mais curtas ficam mais secas." : "Só funciona em celulares e tablets; aqui não há vibração.",
+          (() => { const s = cfgSeg([["t3", [h("b", null, "Mínimo"), h("small", null, "3 ms")]], ["t5", [h("b", null, "Seco"), h("small", null, "5 ms")]], ["t8", [h("b", null, "Padrão"), h("small", null, "8 ms")]], ["t12", [h("b", null, "Firme"), h("small", null, "12 ms")]], ["dbl", [h("b", null, "Duplo"), h("small", null, "tique-tique")]]],
+            CFG.tapStyle, "Estilo do toque", v => { cfgSet("tapStyle", v); hapt("tap"); }); s.classList.add("cfg-seg-tap"); s.dataset.nohapt = ""; return s; })(), "cfg-wide"),
+        cfgRow("Intensidade dos acertos, erros e conquistas", null, cfgSlider(CFG.hapt, "Intensidade da vibração", v => v === 0 ? "Desligada" : v <= 30 ? "Fraca" : v <= 65 ? "Média" : "Forte",
+          (() => { let last = 0; return v => { CFG.hapt = v; cfgApply(); const n = Date.now(); if (n - last > 280) { last = n; hapt("ok"); } }; })(),
+          v => { cfgSet("hapt", v); setTimeout(() => hapt("ok"), 150); }), "cfg-wide"),
+        touch ? h("p", { class: "cfg-note" }, "Ao arrastar, o celular vibra como num acerto, com a força escolhida. Em zero, toda a vibração fica desligada, inclusive a dos toques.") : null,
         h("div", { class: "row-btns" }, h("button", { class: "btn", type: "button", onclick: () => hapt("win") }, "Testar a vibração")),
         h("p", { class: "cfg-note" }, "No iPhone, o navegador só deixa um toque de intensidade fixa: ali a opção apenas liga (acima de zero) ou desliga.")),
       cfgCard(CFG_ICO.eye, "Aparência",
