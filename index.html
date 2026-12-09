@@ -4194,7 +4194,8 @@ function hapt(kind) {
   if (!HAPT_TOUCH) return;
   const hk = window.HAPT_K == null ? 1 : window.HAPT_K; if (hk <= 0) return;
   let p = HAPT_PAT[kind] || HAPT_PAT.tap;
-  if (hk !== 1) p = Array.isArray(p) ? p.map((v, i) => i % 2 ? v : Math.max(2, Math.round(v * hk))) : Math.max(2, Math.round(p * hk));
+  const hs = v => Math.min(160, Math.max(2, Math.round(v * hk)));
+  if (hk !== 1) p = Array.isArray(p) ? p.map((v, i) => i % 2 ? v : hs(v)) : hs(p);
   if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} }
   else haptIOS(kind === "no" || kind === "win" ? 2 : 1);
 }
@@ -6776,7 +6777,9 @@ function cfgApply() {
   const root = document.documentElement;
   window.SFX_VOL = CFG.vol / 70;
   window.SFX_MUTE = new Set([...(CFG.clickSnd ? [] : ["click"]), ...(CFG.typeSnd ? [] : ["key", "keyhi"])]);
-  window.HAPT_K = CFG.hapt / 50;
+  /* escala exponencial: 50 = o de antes (toque de 8 ms); 25 ≈ 3 ms; 75 ≈ 21 ms; 100 ≈ 55 ms. Uma escala linear
+     (1–16 ms) não se sentia: em motores lineares (Xiaomi e outros) pulsos curtos viram todos o mesmo "tique". */
+  window.HAPT_K = CFG.hapt <= 0 ? 0 : Math.pow(2, (CFG.hapt - 50) / 18);
   REDUCED = SYS_RM || !!CFG.motion;
   root.classList.toggle("rm", !!CFG.motion);
   window.GM_TABANIM = !!CFG.tabAnim;
@@ -6903,7 +6906,8 @@ function cfgPage() {
         cfgRow("Clique nos botões", "O estalinho de cada toque.", cfgSwitch(CFG.clickSnd, "Clique nos botões", v => { cfgSet("clickSnd", v); if (v) SFX.play("click"); })),
         cfgRow("Digitação do texto", "O som das letras surgindo nas lições.", cfgSwitch(CFG.typeSnd, "Digitação do texto", v => { cfgSet("typeSnd", v); if (v) SFX.play("key"); }))),
       cfgCard(CFG_ICO.vib, "Vibração",
-        cfgRow("Intensidade", touch ? "Vale para os toques, acertos, erros e conquistas." : "Só funciona em celulares e tablets; aqui não há vibração.", cfgSlider(CFG.hapt, "Intensidade da vibração", v => v === 0 ? "Desligada" : v <= 30 ? "Fraca" : v <= 65 ? "Média" : "Forte", v => { CFG.hapt = v; cfgApply(); }, v => { cfgSet("hapt", v); hapt("ok"); }), "cfg-wide"),
+        cfgRow("Intensidade", touch ? "Vale para os toques, acertos, erros e conquistas." : "Só funciona em celulares e tablets; aqui não há vibração.", cfgSlider(CFG.hapt, "Intensidade da vibração", v => v === 0 ? "Desligada" : v <= 30 ? "Fraca" : v <= 65 ? "Média" : "Forte", v => { CFG.hapt = v; cfgApply(); hapt("tap"); }, v => { cfgSet("hapt", v); setTimeout(() => hapt("ok"), 120); }), "cfg-wide"),
+        touch ? h("p", { class: "cfg-note" }, "Ao arrastar, o celular vibra a cada passo com a força escolhida, para você comparar.") : null,
         h("div", { class: "row-btns" }, h("button", { class: "btn", type: "button", onclick: () => hapt("win") }, "Testar a vibração")),
         h("p", { class: "cfg-note" }, "No iPhone, o navegador só deixa um toque de intensidade fixa: ali a opção apenas liga (acima de zero) ou desliga.")),
       cfgCard(CFG_ICO.eye, "Aparência",
