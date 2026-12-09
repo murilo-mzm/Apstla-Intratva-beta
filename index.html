@@ -1611,6 +1611,111 @@ html.gm-on #toast { bottom: calc(var(--gm-navh) + 70px + env(safe-area-inset-bot
 @media (max-width: 900px) { .tr-setup.fc-setup { display: flex; flex-direction: column; padding-bottom: 0; } .fc-setup .tr-side { order: -1; } }
 @media print { .fc-modal, .note-fab .nf-fc { display: none; } }
 
+/* ---------- ÍCONES DAS MATÉRIAS (icones.js) ---------- */
+.sico { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; line-height: 0; flex: none; }
+.sico svg { width: 100%; height: 100%; display: block; }
+.gm-dot .sico { width: 27px; height: 27px; }
+.gm-ring .sico { width: 30px; height: 30px; color: var(--sc); }
+.gm-ring.sm .sico { width: 22px; height: 22px; }
+.fchip .sico-w { display: inline-flex; margin-right: 2px; }
+.fchip .sico { width: 18px; height: 18px; color: var(--sc); }
+.fchip.on .sico { color: inherit; }
+
+/* ---------- ÍCONE GRANDE DA MATÉRIA NO PALCO DO INÍCIO (heroi.js) ---------- */
+.gm-hero { --h1: color-mix(in srgb, var(--sc) 16%, #fff); --h2: color-mix(in srgb, var(--sc) 48%, #fff); --hk: color-mix(in srgb, var(--sc) 38%, #0d0f33);
+  position: relative; display: block; width: 136px; height: 136px; line-height: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .28)); animation: duckBob 4.5s ease-in-out infinite; }
+.gm-hero svg { width: 100%; height: 100%; overflow: visible; display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.gm-hero .hk * { fill: var(--hk); stroke: var(--hk); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.gm-hero .hd * { fill: var(--h2); stroke: none; }
+.gm-hero .hf * { fill: var(--h1); stroke: none; }
+.gm-hero .hk .ln { fill: none; stroke-width: 21; }
+.gm-hero .hd .ln, .gm-hero .hf .ln { fill: none; stroke-width: 12; stroke-linecap: round; }
+.gm-hero .hd .ln { stroke: var(--h2); }
+.gm-hero .hf .ln { stroke: var(--h1); }
+.gm-hero .c0 { fill: #fff; } .gm-hero .c1 { fill: var(--h1); } .gm-hero .c2 { fill: var(--h2); } .gm-hero .c3 { fill: var(--sc); } .gm-hero .ck { fill: var(--hk); }
+.gm-hero .s0 { stroke: #fff; } .gm-hero .s1 { stroke: #fff; opacity: .85; } .gm-hero .s2 { stroke: var(--h2); } .gm-hero .s3 { stroke: var(--sc); } .gm-hero .sk { stroke: var(--hk); }
+.gm-hero .spk { opacity: .9; animation: heroTw 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes heroTw { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: .95; transform: scale(1.05); } }
+.gm-hero.jump { animation: heroJump .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes heroJump { 0% { transform: scale(1); } 30% { transform: translateY(-14px) scale(1.08, .94) rotate(-6deg); } 60% { transform: translateY(0) scale(.96, 1.05) rotate(4deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gm-hero, .gm-hero .spk, .gm-hero.jump { animation: none; } }
+
+/* ---------- ATALHOS DO TECLADO (teclado.js) ---------- */
+.kb-sel { outline: 3px solid #ffb300 !important; outline-offset: 3px; box-shadow: 0 0 0 3px #1b1d3a, 0 0 0 9px rgba(255, 179, 0, .3) !important; scroll-margin: 96px 0 130px; animation: kbIn .22s ease-out; }
+html.gm-on .kb-sel { scroll-margin: 20px 0 110px; }
+.kb-bump { animation: kbBump .28s ease-out; }
+@keyframes kbIn { from { outline-offset: 9px; outline-color: rgba(255, 179, 0, 0); } }
+@keyframes kbBump { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.note.kb-saved { animation: kbSaved .6s ease-out; }
+@keyframes kbSaved { 0% { box-shadow: 0 0 0 0 rgba(29, 124, 82, .55); } 100% { box-shadow: 0 0 0 16px rgba(29, 124, 82, 0); } }
+#kb-btn[aria-pressed="false"] { opacity: .6; }
+@media (hover: none) and (pointer: coarse) { #kb-btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .kb-sel, .kb-bump, .note.kb-saved { animation: none; } }
+
+/* ---------- CONFIGURAÇÕES (config.js) ---------- */
+.cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 18px; align-items: start; padding-bottom: 40px; }
+.cfg-card { display: flex; flex-direction: column; gap: 4px; padding: 22px 22px 18px; }
+.cfg-card h2 { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; margin: 0 0 8px; }
+.cfg-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--cover-soft); color: var(--cover); flex: none; }
+.cfg-ic svg { width: 21px; height: 21px; }
+.cfg-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid var(--rule); }
+.cfg-card h2 + .cfg-row { border-top: 0; }
+.cfg-row.cfg-wide { flex-wrap: wrap; }
+.cfg-row.cfg-wide > .cfg-tx { flex: 1 1 100%; }
+.cfg-row.cfg-wide > .cfg-slide, .cfg-row.cfg-wide > .cfg-seg { flex: 1 1 100%; }
+.cfg-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cfg-tx b { font-size: 15.5px; font-weight: 700; }
+.cfg-tx small, .cfg-note, .cfg-fixed, .cfg-sub small { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.cfg-note { margin: 6px 0 0; }
+.cfg-fixed { margin: 8px 0 2px; padding: 9px 12px; border-radius: 10px; background: var(--sunk); }
+.cfg-card .row-btns { margin-top: 6px; }
+
+/* interruptor */
+.cfg-sw { position: relative; flex: none; width: 54px; height: 32px; border-radius: 99px; border: 0; background: var(--rule); cursor: pointer; transition: background .18s; }
+.cfg-sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .18s cubic-bezier(.3, 1.4, .5, 1); }
+.cfg-sw[aria-checked="true"] { background: var(--cover); }
+.cfg-sw[aria-checked="true"]::after { transform: translateX(22px); }
+.cfg-sw:disabled { opacity: .5; cursor: not-allowed; }
+.cfg-sw:focus-visible, .cfg-seg-b:focus-visible, .cfg-key:focus-visible, .cfg-range:focus-visible { outline: 3px solid var(--cover); outline-offset: 2px; }
+
+/* opções lado a lado */
+.cfg-seg { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--sunk); border: 1px solid var(--rule); }
+.cfg-seg-b { flex: 1; min-height: 40px; padding: 6px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s, color .15s; }
+.cfg-seg-b:hover { color: var(--ink); }
+.cfg-seg-b[aria-checked="true"] { background: var(--page); color: var(--cover); box-shadow: 0 1px 4px rgba(20, 22, 60, .16), 0 0 0 1.5px var(--cover) inset; }
+
+/* slider */
+.cfg-slide { display: flex; align-items: center; gap: 14px; }
+.cfg-range { --p: 50%; flex: 1; height: 34px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.cfg-range::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--cover) var(--p), var(--rule) var(--p)); }
+.cfg-range::-moz-range-track { height: 10px; border-radius: 99px; background: var(--rule); }
+.cfg-range::-moz-range-progress { height: 10px; border-radius: 99px; background: var(--cover); }
+.cfg-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid var(--cover); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.cfg-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--cover); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.cfg-val { min-width: 84px; text-align: right; font: 700 14px/1 var(--f-mono); color: var(--cover); }
+
+/* teclas */
+.cfg-sub { display: flex; flex-direction: column; gap: 2px; padding: 12px 0 6px; border-top: 1px solid var(--rule); }
+.cfg-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 8px; }
+.cfg-krow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--sunk); font-size: 14px; font-weight: 600; }
+.cfg-key { min-width: 64px; min-height: 40px; padding: 4px 12px; border-radius: 10px; border: 1.5px solid var(--rule); border-bottom-width: 4px; background: var(--page); color: var(--ink); font: 700 15px/1 var(--f-mono); cursor: pointer; }
+.cfg-key:hover { border-color: var(--cover); }
+.cfg-key.wait { min-width: 150px; border-color: var(--cover); color: var(--cover); font-size: 12.5px; animation: cfgWait 1s ease-in-out infinite; }
+@keyframes cfgWait { 50% { box-shadow: 0 0 0 4px var(--cover-soft); } }
+
+/* prévia do tamanho do texto */
+.cfg-prev { margin: 4px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--sunk); font-size: 16px; line-height: 1.55; }
+
+/* tamanho do texto das lições (zoom só no conteúdo, não na barra de cima da lição) */
+:root.fsz .player > :not(.ptop) { zoom: var(--fsz, 1); }
+
+/* reduzir animações (opção da tela; o pedido do sistema já é atendido pelas regras de cada parte) */
+:root.rm *, :root.rm *::before, :root.rm *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+
+/* tile do Perfil */
+.gm-tile.t-cfg .gm-tile-ic { background: linear-gradient(135deg, #5ad19a, #1f8f5f); }
+
 </style>
 </head>
 <body>
@@ -1637,8 +1742,8 @@ html.gm-on #toast { bottom: calc(var(--gm-navh) + 70px + env(safe-area-inset-bot
 const ALL = window.__CAD__, SUBS = ALL.subjects, ORDER = ALL.order;
 let SID = "", SUB = null, SH = [], LS = {}, IM = {}, byN = {};
 const app = document.getElementById("app");
-const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const GOAL = 60;
+let REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches || !!(() => { try { return JSON.parse(localStorage.getItem("apostila.cfg")) || {}; } catch (e) { return {}; } })().motion;
+let GOAL = +(() => { try { return JSON.parse(localStorage.getItem("apostila.cfg")) || {}; } catch (e) { return {}; } })().goal || 60;
 const LETTERS = "ABCDEFGH";
 
 /* ---------- utilidades ---------- */
@@ -1753,7 +1858,7 @@ function route() {
   cleanup();
   const full = location.hash.slice(1), cut = full.indexOf("/");
   const sid = cut < 0 ? full : full.slice(0, cut), k = cut < 0 ? "" : full.slice(cut + 1);
-  if (!SUBS[sid]) { useSubject(""); renderTop(); if (full === "backup") backupPage(); else if (full === "notas") favPage(); else if (full === "revisao") srReview(); else if (full === "colecao") crdAlbum(); else if (full === "plantao") plantao(); else if (full === "diagnostico") diagnostico(); else if (/^flash(\/|$)/.test(full)) fcPage(full.slice(6)); else if (/^treino(\/|$)/.test(full)) treino(full.slice(7)); else menu(); window.scrollTo(0, 0); notesPage(full || "menu"); return; }
+  if (!SUBS[sid]) { useSubject(""); renderTop(); if (full === "backup") backupPage(); else if (full === "config" && typeof cfgPage === "function") cfgPage(); else if (full === "notas") favPage(); else if (full === "revisao") srReview(); else if (full === "colecao") crdAlbum(); else if (full === "plantao") plantao(); else if (full === "diagnostico") diagnostico(); else if (/^flash(\/|$)/.test(full)) fcPage(full.slice(6)); else if (/^treino(\/|$)/.test(full)) treino(full.slice(7)); else menu(); window.scrollTo(0, 0); notesPage(full || "menu"); return; }
   useSubject(sid); useBank(/^(residencia|rq\/)/.test(k) ? "res" : "of"); renderTop();
   notesPage(full);
   let m;
@@ -2734,7 +2839,7 @@ function paintThemeBtn() {
   themeBtn.innerHTML = d ? ICO.sun : ICO.moon; themeBtn.setAttribute("aria-label", label); themeBtn.title = label;
 }
 function paintThemeColor() { const c = getComputedStyle(document.documentElement).getPropertyValue("--desk").trim(); if (c) document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", c)); }
-try { const t = localStorage.getItem(THEME_KEY); document.documentElement.dataset.theme = t === "dark" ? "dark" : "light"; } catch (e) { document.documentElement.dataset.theme = "light"; }
+try { const t = localStorage.getItem(THEME_KEY); document.documentElement.dataset.theme = t === "dark" || t === "auto" ? t : "light"; } catch (e) { document.documentElement.dataset.theme = "light"; }
 themeBtn.addEventListener("click", () => {
   const t = effTheme() === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = t;
@@ -3543,12 +3648,13 @@ const SFX = (() => {
   };
   const last = {};
   function play(name, delay) {
-    if (!on || !FX[name]) return;
+    if (!on || !FX[name] || (window.SFX_MUTE && window.SFX_MUTE.has(name))) return;
     const a = ctx(); if (!a) return;
     const now = a.currentTime;
     if (last[name] != null && now - last[name] < .03) return; /* evita o mesmo som duas vezes no mesmo instante */
     last[name] = now;
     if (window.__sfxlog) window.__sfxlog.push(name); /* só para depuração */
+    out.gain.value = .55 * (window.SFX_VOL == null ? 1 : window.SFX_VOL);
     try { FX[name](now + .005 + (delay || 0)); } catch (e) {}
   }
   function set(v) { on = !!v; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} }
@@ -3557,7 +3663,7 @@ const SFX = (() => {
 /* clique em qualquer botão ou link */
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("button, a[href], [role=button], summary, select, input[type=checkbox], input[type=radio]");
-  if (!b || b.disabled || b.id === "snd-btn" || e.target.closest(".brand-logo, .hero-duck, .done-duck")) return;
+  if (!b || b.disabled || b.id === "snd-btn" || window.KB_QUIET || e.target.closest(".brand-logo, .hero-duck, .done-duck")) return;
   SFX.play("click");
 }, true);
 /* botão de som no topo */
@@ -3575,7 +3681,7 @@ paintSnd();
 
 /* ---------- leitura passo a passo (texto digitado, um tópico por vez) ---------- */
 const TW_BLOCK = new Set(["P", "UL", "OL", "LI", "FIGURE", "DIV", "TABLE", "H3", "H4", "BLOCKQUOTE", "SECTION"]);
-const TW_CPS = 95; /* caracteres por segundo */
+let TW_CPS = 95; /* caracteres por segundo */
 function twChunks(el) {
   if (el.tagName === "UL" || el.tagName === "OL") return [...el.children];
   const kids = [...el.childNodes];
@@ -4086,7 +4192,9 @@ function haptIOS(times) {
 }
 function hapt(kind) {
   if (!HAPT_TOUCH) return;
-  const p = HAPT_PAT[kind] || HAPT_PAT.tap;
+  const hk = window.HAPT_K == null ? 1 : window.HAPT_K; if (hk <= 0) return;
+  let p = HAPT_PAT[kind] || HAPT_PAT.tap;
+  if (hk !== 1) p = Array.isArray(p) ? p.map((v, i) => i % 2 ? v : Math.max(2, Math.round(v * hk))) : Math.max(2, Math.round(p * hk));
   if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} }
   else haptIOS(kind === "no" || kind === "win" ? 2 : 1);
 }
@@ -5764,6 +5872,8 @@ const GMI = {
 };
 const GM_SHORT = { go: "G/O", ped: "PED", psq: "PSQ", ger: "GER" };
 const gmShort = id => GM_SHORT[id] || id.toUpperCase();
+/* ícone da matéria (icones.js, chave ICONES); sem ele, a sigla */
+const gmMark = id => typeof SUBICO !== "undefined" && SUBICO[id] ? h("span", { class: "sico", html: SUBICO[id] }) : gmShort(id);
 
 /* aba aberta em cada tela (menu, cada matéria): fica na sessão, para voltar ao mesmo lugar */
 const GM_SS = "apostila.gm";
@@ -5780,7 +5890,7 @@ function gmShell(key, tabs, head) {
   const track = h("div", { class: "gm-track" }, panes);
   const btns = tabs.map((t, i) => {
     const b = typeof t.badge === "function" ? t.badge() : 0;
-    return h("button", { class: "gm-tab", id: "gm-t-" + t.id, type: "button", role: "tab", "aria-controls": "gm-p-" + t.id, onclick: () => goTo(i) },
+    return h("button", { class: "gm-tab", id: "gm-t-" + t.id, type: "button", role: "tab", "aria-controls": "gm-p-" + t.id, onclick: () => goTo(i, true, !window.GM_TABANIM) },
       h("span", { class: "gm-ico", html: t.ico }),
       h("span", { class: "gm-lab" }, t.label),
       b ? h("span", { class: "gm-badge", "aria-label": typeof b === "number" ? `${b} novidade${b > 1 ? "s" : ""}` : "novidade" }, typeof b === "number" ? String(Math.min(b, 99)) : "!") : null);
@@ -5792,11 +5902,11 @@ function gmShell(key, tabs, head) {
     btns.forEach((b, i) => { const on = i === cur; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
     panes.forEach((p, i) => p.setAttribute("aria-hidden", String(i !== cur)));
   }
-  function goTo(i, smooth = true) {
+  function goTo(i, smooth = true, now = false) {
     if (i === cur && smooth) { panes[i].scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); return; }
     cur = i; gmSet(key, i); paint();
     byClick = Date.now();
-    track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !REDUCED ? "smooth" : "auto" });
+    track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !now && !REDUCED ? "smooth" : "auto" });
     nav.style.setProperty("--i", i);
   }
   let raf = 0;
@@ -5860,9 +5970,9 @@ function gmStage() {
   const sid = gmTarget(), { S, done, pct, nx, lv } = gmSubStats(sid);
   const el = h("section", { class: "gm-stage subj", "data-s": sid },
     h("div", { class: "gm-pick", role: "radiogroup", "aria-label": "Matéria do botão Jogar" },
-      ORDER.map(id => h("button", { class: "gm-dot subj" + (id === sid ? " on" : ""), "data-s": id, type: "button", role: "radio", "aria-checked": String(id === sid), "aria-label": SUBS[id].name, onclick: () => { if (id === sid) return; gmSetTarget(id); el.replaceWith(gmStage()); } }, gmShort(id)))),
+      ORDER.map(id => h("button", { class: "gm-dot subj" + (id === sid ? " on" : ""), "data-s": id, type: "button", role: "radio", "aria-checked": String(id === sid), "aria-label": SUBS[id].name, title: SUBS[id].name, onclick: () => { if (id === sid) return; gmSetTarget(id); el.replaceWith(gmStage()); } }, gmMark(id)))),
     h("div", { class: "gm-arname" }, h("b", null, S.name), h("small", null, lv)),
-    h("div", { class: "gm-podium" }, h("span", { class: "gm-rays", "aria-hidden": "true" }), h("span", { class: "gm-plat", "aria-hidden": "true" }), duckEl("gm-duck hero-duck")),
+    h("div", { class: "gm-podium" }, h("span", { class: "gm-rays", "aria-hidden": "true" }), h("span", { class: "gm-plat", "aria-hidden": "true" }), subHero(sid) || duckEl("gm-duck hero-duck")),
     h("div", { class: "gm-next" },
       nx ? [h("small", null, `Lição ${nx.n} de ${S.sheets.length}`), h("b", null, title(nx))] : [h("small", null, `${S.sheets.length} de ${S.sheets.length} lições`), h("b", null, "Matéria concluída!")]),
     h("div", { class: "gm-pbar", role: "progressbar", "aria-label": `Lições concluídas em ${S.name}`, "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100 }, h("i", { style: { width: pct + "%" } }), h("span", null, `${done}/${S.sheets.length}`)),
@@ -5891,7 +6001,7 @@ function gmMaterias() {
       const { S, p, pct, nx, lv } = gmSubStats(id);
       return h("article", { class: "gm-subj subj", "data-s": id },
         h("button", { class: "gm-subj-main", type: "button", onclick: () => { gmSet("sub:" + id, 0); goSub(id); } },
-          h("span", { class: "gm-ring", style: { "--p": pct }, "aria-hidden": "true" }, h("b", null, gmShort(id))),
+          h("span", { class: "gm-ring", style: { "--p": pct }, "aria-hidden": "true" }, h("b", null, gmMark(id))),
           h("span", { class: "gm-subj-tx" },
             h("b", null, S.name),
             h("small", null, `${lv} · ${p.xp} XP · ${pct}%`),
@@ -5978,6 +6088,7 @@ function gmPerfil() {
     h("div", { class: "gm-flame" + (streak ? " on" : "") }, h("span", { html: GMI.flame }), h("b", null, String(streak)), h("small", null, streak === 1 ? "dia" : "dias")));
   const rows = [];
   if (typeof CARDS === "function") { const own = Object.keys(sr().cards).length; rows.push(gmTile({ cls: "t-cd", ico: GMI.cards, title: "Coleção de cartas", sub: `${own} de ${CARDS().length} cartas`, on: () => { location.hash = "colecao"; } })); }
+  rows.unshift(gmTile({ cls: "t-cfg", ico: GMI.gear, title: "Configurações", sub: "Som, vibração, tema, texto, metas e atalhos", on: () => { location.hash = "config"; } }));
   rows.push(gmTile({ cls: "t-nt", ico: GMI.note, title: "Notas favoritas", sub: "As notas adesivas que você marcou", on: () => { location.hash = "notas"; } }));
   rows.push(gmTile({ cls: "t-bk", ico: GMI.save, title: "Backup do progresso", sub: lastBackupText(), on: () => { location.hash = "backup"; } }));
   return [gmTitle("Perfil", "XP somado de todas as matérias"), card, h("div", { class: "gm-stats" }, stats), h("div", { class: "gm-tiles g1" }, rows), installSlot(),
@@ -5993,7 +6104,7 @@ function home() {
   const head = h("div", { class: "gm-head subj", "data-s": SID },
     h("button", { class: "gm-back", type: "button", "aria-label": "Voltar às matérias", onclick: () => { gmSet("menu", 1); goMenu(); }, html: GMI.back }),
     h("div", { class: "gm-head-tx" }, h("b", null, SUB.name), h("small", null, `${done}/${SH.length} lições · ${LV[lvl(P.xp)][1]}`)),
-    h("span", { class: "gm-ring sm", style: { "--p": Math.round(done / SH.length * 100) }, "aria-hidden": "true" }, h("b", null, gmShort(SID))));
+    h("span", { class: "gm-ring sm", style: { "--p": Math.round(done / SH.length * 100) }, "aria-hidden": "true" }, h("b", null, gmMark(SID))));
   gmShell("sub:" + SID, [
     { id: "trilha", label: "Trilha", ico: GMI.route, build: () => [gmTrail()], after: pane => { const nn = pane.querySelector(".tl-node.next"); if (nn) pane.scrollTop += nn.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 2 + 40; } },
     { id: "licoes", label: "Lições", ico: GMI.book, build: () => [next, ...pick(".card-head, .sheet.mod")] },
@@ -6065,6 +6176,8 @@ const fcLoad = () => { try { return fcClean(JSON.parse(localStorage.getItem(FC_K
 const fc = () => FC || (FC = fcLoad());
 function fcSave() { const j = fc(); j.t = Date.now(); try { localStorage.setItem(FC_KEY, JSON.stringify(j)); } catch (e) { toast("Não consegui salvar: o espaço do navegador acabou."); } FCALL = null; }
 const fcAddDays = (iso, d) => { const x = new Date(iso + "T12:00:00"); x.setDate(x.getDate() + d); return dk(x); };
+/* a matéria do flashcard vira a "última matéria usada" (a que aparece no Início) */
+const fcTouch = sid => { if (SUBS[sid] && typeof jg === "function") { const j = jg(); if (j.last !== sid) { j.last = sid; jgSave(); } } };
 const fcThemeName = t => String(t || "").replace(/^\d+\.\s*/, "");
 
 /* todos os cartões (da apostila e do jogador), no formato do baralho */
@@ -6187,11 +6300,12 @@ function fcHead(sub) {
 }
 function fcPage(sub) {
   document.getElementById("brand-sub").textContent = "Flashcards";
+  CLEAN.push(() => { if (typeof brandSub === "function") brandSub(); });
   if (sub === "rev") return fcDeck();
   fcRetro();
   const f = fcf();
   const tog = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
-  const chip = (label, on, fn, o = {}) => h("button", { class: "fchip" + (on ? " on" : ""), "aria-pressed": String(!!on), onclick: fn, disabled: o.dis || null }, o.sw ? h("span", { class: "sw", style: { background: o.sw } }) : null, label, o.c != null ? h("span", { class: "cnt" }, fmtN(o.c)) : null);
+  const chip = (label, on, fn, o = {}) => h("button", { class: "fchip" + (on ? " on" : ""), "aria-pressed": String(!!on), onclick: fn, disabled: o.dis || null }, o.s && typeof SUBICO !== "undefined" && SUBICO[o.s] ? h("span", { class: "subj sico-w", "data-s": o.s }, h("span", { class: "sico", html: SUBICO[o.s] })) : null, o.sw ? h("span", { class: "sw", style: { background: o.sw } }) : null, label, o.c != null ? h("span", { class: "cnt" }, fmtN(o.c)) : null);
   const left = h("div", { class: "tr-filters" }), right = h("aside", { class: "tr-side" }), grid = h("div", { class: "fc-grid" });
   let shown = 24;
   const redo = () => { const y = scrollY; route(); scrollTo(0, y); };
@@ -6201,7 +6315,7 @@ function fcPage(sub) {
     const cnt = (list, key) => { const m = {}; list.filter(fcHas).forEach(c => { const k = key(c); m[k] = (m[k] || 0) + 1; }); return m; };
     const cS = cnt(fcFilter(f, "subs"), c => c.sid), cT = cnt(fcFilter(f, "ths"), c => c.sid + "|" + c.th);
     const subRow = h("div", { class: "fchips" }, chip("Todas", !f.subs.length, () => { f.subs = []; f.ths = []; draw(); }),
-      ORDER.map(id => chip(SUBS[id].name, f.subs.includes(id), () => { f.subs = tog(f.subs, id); if (!f.subs.includes(id)) f.ths = f.ths.filter(t => !t.startsWith(id + "|")); draw(); }, { c: cS[id] || 0 })));
+      ORDER.map(id => chip(SUBS[id].name, f.subs.includes(id), () => { f.subs = tog(f.subs, id); if (!f.subs.includes(id)) f.ths = f.ths.filter(t => !t.startsWith(id + "|")); draw(); }, { c: cS[id] || 0, s: id })));
     const showS = f.subs.length ? f.subs : [];
     const thBox = showS.length ? showS.map(id => {
       const ths = [...new Set(SUBS[id].sheets.map(s => s.theme))];
@@ -6265,7 +6379,7 @@ function fcDeck() {
   }
   function mark(c, knew) {
     const j = fc(), prev = j.rv[c.id], box = knew ? Math.min(5, (prev ? prev[0] : 0) + 1) : 0;
-    j.rv[c.id] = [box, fcAddDays(today(), FC_DAYS[box]), Date.now()]; fcSave();
+    j.rv[c.id] = [box, fcAddDays(today(), FC_DAYS[box]), Date.now()]; fcSave(); fcTouch(c.sid);
     if (knew) { ok++; SFX.play("ok"); hapt("ok"); } else { bad.push(c); SFX.play("no"); hapt("no"); }
     k++; draw();
   }
@@ -6376,7 +6490,7 @@ function fcEditor(card, after) {
     const c = { id: card ? card.id : "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), f: cleanHTML(F.ed.innerHTML), b: cleanHTML(V.ed.innerHTML), sid, th, n, t: Date.now() };
     const j = fc(), i = j.own.findIndex(x => x.id === c.id);
     if (i >= 0) j.own[i] = c; else j.own.push(c);
-    fcSave(); close();
+    fcSave(); fcTouch(sid); close();
     SFX.play("star"); hapt("ok");
     toast(card ? "Flashcard atualizado." : "Flashcard criado! Está em Treinar → Flashcards.", "gold");
     if (after) after();
@@ -6397,6 +6511,417 @@ function fcEditor(card, after) {
 const fcAddBtn = h("button", { class: "nf-fc", "aria-label": "Criar flashcard", title: "Criar flashcard (frente e verso)" }, h("span", { html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/><path d="M9.5 11v6M6.5 14h6"/></svg>' }), "Flashcard");
 fcAddBtn.addEventListener("click", () => fcEditor(null, () => { if (/^flash$/.test(location.hash.slice(1))) route(); }));
 nAdd.before(fcAddBtn);
+
+/* ---------- ÍCONES DAS MATÉRIAS (só entra com ICONES = True no refactor_multimateria.py) ----------
+   Traço simples em currentColor: quem usa pinta com a cor da matéria (var(--sc) dentro de .subj[data-s]).
+   G/O: ♀ · Pediatria: pirulito · Psiquiatria: peça de quebra-cabeça · Geriatria: óculos e bengala. */
+const SUBICO = {
+  go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.6" r="5.6"/><path d="M12 14.2v7.6M8.4 18.4h7.2"/></svg>',
+  ped: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.8" r="6.6"/><path d="M11.3 8.8a1.4 1.4 0 0 1 2.8 0a2.8 2.8 0 0 1-5.6 0a4.2 4.2 0 0 1 8.4 0" stroke-width="1.6"/><path d="M12 15.4v7" stroke-width="2.4"/></svg>',
+  psq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h4.3a2.4 2.4 0 1 1 4.4 0H17v4.3a2.4 2.4 0 1 1 0 4.4V20H4z"/></svg>',
+  ger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 22.5V6.4a2.6 2.6 0 0 0-5.2 0v1" stroke-width="2.3"/><rect x="1.4" y="12.6" width="6" height="5.2" rx="2.4"/><rect x="10" y="12.6" width="6" height="5.2" rx="2.4"/><path d="M7.4 14.6q1.3-1.1 2.6 0"/></svg>'
+};
+/* ícone da matéria (ou a sigla, se não houver ícone) */
+const subIco = (id, cls) => SUBICO[id] ? h("span", { class: "sico" + (cls ? " " + cls : ""), html: SUBICO[id] }) : null;
+
+/* ---------- ÍCONE GRANDE DA MATÉRIA NO PALCO DO INÍCIO (só entra com HEROI = True no refactor_multimateria.py) ----------
+   Versão detalhada dos ícones de icones.js, no lugar do pato. Estilo "adesivo 3D": contorno escuro único,
+   lateral mais escura (deslocada 5 px para baixo), face clara, brilhos. Cores vêm da matéria (var(--sc)) no CSS:
+   c0 branco · c1 tom bem claro · c2 tom médio · c3 cor da matéria · ck tom escuro.
+   Cada desenho tem "b" (o volume: vira contorno + lateral + face) e "p" (detalhes por cima). */
+const HERO = {
+  /* ♀ com coração no centro */
+  go: {
+    b: '<path d="M60 12a33 33 0 1 1 0 66a33 33 0 1 1 0-66zm0 14a19 19 0 1 0 0 38a19 19 0 1 0 0-38z" fill-rule="evenodd"/><rect x="52.5" y="74" width="15" height="36" rx="7.5"/><rect x="37" y="86" width="46" height="15" rx="7.5"/>',
+    p: '<path class="s0" d="M35 38a26 26 0 0 1 17-18" stroke-width="5"/><path class="s2" d="M84 52a26 26 0 0 1-15 19" stroke-width="5"/>' +
+       '<path class="c3 sk" d="M60 58c-9-6-13-10-13-15a6.5 6.5 0 0 1 13-1a6.5 6.5 0 0 1 13 1c0 5-4 9-13 15z" stroke-width="3.2"/><circle class="c0" cx="53.5" cy="42" r="2.2"/>' +
+       '<path class="s0" d="M42 93.5h7M57 80v6" stroke-width="3.5"/>'
+  },
+  /* pirulito com espiral e laço */
+  ped: {
+    b: '<circle cx="60" cy="44" r="34"/><rect x="55" y="72" width="10" height="40" rx="5"/>',
+    p: '<path class="s3" d="M54 44a6 6 0 0 1 12 0a12 12 0 0 1-24 0a18 18 0 0 1 36 0a24 24 0 0 1-48 0a30 30 0 0 1 60 0" stroke-width="7"/>' +
+       '<path class="s0" d="M36 26a30 30 0 0 1 14-9" stroke-width="5" opacity=".9"/><circle class="c0" cx="31" cy="35" r="2.6" opacity=".9"/>' +
+       '<path class="s2" d="M62.5 94v14" stroke-width="3"/>' +
+       '<path class="c3 sk" d="M60 86L45 79q-3 7 0 14zM60 86l15-7q3 7 0 14z" stroke-width="3.2"/><circle class="c2 sk" cx="60" cy="86" r="4.5" stroke-width="3.2"/>'
+  },
+  /* peça de quebra-cabeça com uma peça menor encaixando */
+  psq: {
+    b: '<path d="M17 40h20a11 11 0 1 1 21 0h20v20a11 11 0 1 1 0 21v20H17z"/>',
+    p: '<path class="s0" d="M23 95V46h15M57 46h10" stroke-width="4.5" opacity=".9"/><path class="s2" d="M72 87v8H44" stroke-width="4.5"/>' +
+       '<g transform="translate(0 66) rotate(-16 96 34)"><path class="c3 sk" d="M86 24h6a4.5 4.5 0 1 1 9 0h6v8a4.5 4.5 0 1 1 0 9v6H86z" stroke-width="3.2"/><path class="s0" d="M90 43V28" stroke-width="2.6" opacity=".8"/></g>'
+  },
+  /* bengala com óculos na frente */
+  ger: {
+    b: '<path class="ln" d="M86 104V38a15 15 0 0 0-30 0v5"/>',
+    p: '<path class="s0" d="M82 100V40" stroke-width="2.6" opacity=".75"/><path class="s3" d="M86 52v8" stroke-width="10" stroke-linecap="butt"/>' +
+       '<rect class="ck" x="80" y="100" width="12" height="13" rx="4"/>' +
+       '<path class="sk" d="M8 66l-6-6" stroke-width="10"/><path class="s3" d="M8 66l-6-6" stroke-width="4"/>' +
+       '<path class="sk" d="M43 75q7-7 14 0" stroke-width="10"/><path class="s3" d="M43 75q7-7 14 0" stroke-width="4"/>' +
+       '<rect class="sk" x="9" y="64" width="34" height="28" rx="12" stroke-width="12"/><rect class="sk" x="57" y="64" width="34" height="28" rx="12" stroke-width="12"/>' +
+       '<rect class="c0 s3" x="9" y="64" width="34" height="28" rx="12" stroke-width="5" fill-opacity=".72"/><rect class="c0 s3" x="57" y="64" width="34" height="28" rx="12" stroke-width="5" fill-opacity=".72"/>' +
+       '<path class="s1" d="M16 82l10-12M22 86l14-16M64 82l10-12M70 86l14-16" stroke-width="3"/>'
+  }
+};
+const HERO_SPARK = '<path class="c0 spk" d="M104 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM14 100l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/><circle class="c0 spk" cx="16" cy="20" r="2.5"/>';
+function heroSvg(id) {
+  const d = HERO[id]; if (!d) return "";
+  return '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+    '<g class="hk"><g transform="translate(0 5)">' + d.b + '</g>' + d.b + '</g>' +
+    '<g class="hd" transform="translate(0 5)">' + d.b + '</g><g class="hf">' + d.b + '</g>' + d.p + HERO_SPARK + '</svg>';
+}
+/* elemento do palco: toque faz o ícone pular (no lugar do "quack" do pato) */
+function subHero(id) {
+  if (!HERO[id]) return null;
+  const el = h("span", { class: "gm-hero", "data-s": id, html: heroSvg(id), role: "img", "aria-label": SUBS[id] ? SUBS[id].name : "" });
+  el.addEventListener("click", () => {
+    el.classList.remove("jump"); void el.offsetWidth; el.classList.add("jump");
+    if (typeof SFX !== "undefined") SFX.play("click");
+    if (typeof hapt === "function") hapt("tap");
+  });
+  return el;
+}
+
+/* ---------- ATALHOS DO TECLADO (só entra com TECLADO = True no refactor_multimateria.py) ----------
+   1–4: abas da tela (Início, Matérias, Treinar, Perfil; ou as abas da matéria)
+   W A S D: anda entre os botões grandes do conteúdo (alternativas, tiles, matérias, Jogar…)
+   Espaço: aperta o botão marcado; sem nada marcado, faz o papel do toque na tela (avança o texto da lição).
+           Numa alternativa já escolhida, o segundo Espaço confirma a resposta.
+   E: risca a alternativa marcada · F: novo flashcard · N: nova nota · Esc: volta (o "×" do canto)
+   Enter: na nota, termina; no flashcard, passa da frente para o verso e depois cria (Shift+Enter = nova linha).
+   Liga/desliga no botão de teclado do topo (fica em localStorage "apostila.kb", só neste aparelho).
+   As teclas de cada ação podem ser trocadas em Configurações (config.js põe o mapa em window.KB_KEYS). */
+const KB_KEY = "apostila.kb";
+let KB_ON = (() => { try { const v = localStorage.getItem(KB_KEY); return v == null ? true : v === "1"; } catch (e) { return true; } })();
+let KB_SEL = null;
+const KB_DEF = { up: "w", left: "a", down: "s", right: "d", act: " ", cut: "e", flash: "f", note: "n" };
+const kbMap = () => window.KB_KEYS || KB_DEF;
+const kbName = k => k === " " ? "Espaço" : k.length === 1 ? k.toUpperCase() : k;
+const kbHelp = () => { const m = kbMap(), n = kbName; return `1–4 abas · ${n(m.up)}${n(m.left)}${n(m.down)}${n(m.right)} navegar · ${n(m.act)} tocar · ${n(m.cut)} riscar · ${n(m.flash)} flashcard · ${n(m.note)} nota · Esc voltar`; };
+const KB_ICO = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/>${on ? "" : '<path d="M3.5 3.5l17 17" stroke-width="2.4"/>'}</svg>`;
+const kbBtn = h("button", { class: "icon-btn", id: "kb-btn" });
+function kbPaint() {
+  kbBtn.innerHTML = KB_ICO(KB_ON);
+  const label = KB_ON ? `Atalhos do teclado ligados (${kbHelp()}). Clique para desligar.` : "Atalhos do teclado desligados. Clique para ligar.";
+  kbBtn.setAttribute("aria-label", label); kbBtn.title = label; kbBtn.setAttribute("aria-pressed", String(KB_ON));
+  document.documentElement.classList.toggle("kb-on", KB_ON);
+}
+function kbSetOn(v) { KB_ON = !!v; try { localStorage.setItem(KB_KEY, KB_ON ? "1" : "0"); } catch (e) {} kbPaint(); if (!KB_ON) kbSet(null); }
+kbBtn.addEventListener("click", () => {
+  kbSetOn(!KB_ON);
+  SFX.play("toggle");
+  toast(KB_ON ? "Atalhos ligados: " + kbHelp() : "Atalhos do teclado desligados.");
+});
+{ const tb = document.getElementById("theme-btn"); if (tb) tb.after(kbBtn); }
+kbPaint();
+
+/* ----- o que dá para marcar com WASD ----- */
+const KB_CAND = "button, [role=button], a[href], summary, select, input:not([type=hidden]), .opt, .tile, .word, .slot";
+const KB_SKIP = "header.top, .note-fab, .actionbar, #bar-slot, #notes-layer, #notes-pin, .note, .hl-pop, .ptop, .gm-nav, .gm-head, .fc-modal, [aria-hidden=\"true\"], [hidden], .ocut, .xbtn, .fc-act, .link";
+function kbRoot() {
+  const pane = document.querySelector('#app .gm-pane[aria-hidden="false"]');
+  return pane || document.getElementById("app");
+}
+function kbCands() {
+  const root = kbRoot(), out = [];
+  root.querySelectorAll(KB_CAND).forEach(el => {
+    if (el.disabled || el.closest(KB_SKIP)) return;
+    const r = el.getBoundingClientRect();
+    if (r.width < 40 || r.height < 28 || r.right <= 0 || r.left >= innerWidth) return;
+    const up = el.parentElement && el.parentElement.closest(KB_CAND);
+    if (up && root.contains(up) && !up.closest(KB_SKIP)) return;           // fica só o de fora (a alternativa, não o botão de riscar)
+    out.push(el);
+  });
+  return out;
+}
+const kbLive = el => !!(el && el.isConnected && !el.disabled && !el.closest(KB_SKIP) && el.getClientRects().length);
+function kbSet(el) {
+  if (KB_SEL && KB_SEL !== el) KB_SEL.classList.remove("kb-sel");
+  KB_SEL = el;
+  if (!el) return;
+  el.classList.add("kb-sel");
+  el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+}
+function kbStart(c) {
+  const inView = c.filter(el => { const r = el.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight - 60; });
+  const pool = inView.length ? inView : c;
+  return pool.find(el => el.matches(".gm-play")) || pool.find(el => el.matches(".opt")) || pool[0];
+}
+function kbMove(dir) {
+  const c = kbCands(); if (!c.length) return;
+  const cur = kbLive(KB_SEL) && c.includes(KB_SEL) ? KB_SEL : null;
+  if (!cur) { kbSet(kbStart(c)); return; }
+  const a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  let best = null, bs = Infinity;
+  for (const el of c) {
+    if (el === cur) continue;
+    const b = el.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2;
+    const gapX = Math.max(0, b.left - a.right, a.left - b.right), gapY = Math.max(0, b.top - a.bottom, a.top - b.bottom);
+    let s;
+    if (dir === "s") { if (by <= ay + 4) continue; s = gapY + (by - ay) * .1 + gapX * 2 + Math.abs(bx - ax) * .05; }
+    else if (dir === "w") { if (by >= ay - 4) continue; s = gapY + (ay - by) * .1 + gapX * 2 + Math.abs(bx - ax) * .05; }
+    else if (dir === "d") { if (bx <= ax + 4) continue; s = gapX + (bx - ax) * .1 + gapY * 3 + Math.abs(by - ay) * .05; }
+    else { if (bx >= ax - 4) continue; s = gapX + (ax - bx) * .1 + gapY * 3 + Math.abs(by - ay) * .05; }
+    if (s < bs) { bs = s; best = el; }
+  }
+  if (best) kbSet(best); else { cur.classList.remove("kb-bump"); void cur.offsetWidth; cur.classList.add("kb-bump"); }
+}
+const kbQuiet = el => { window.KB_QUIET = true; try { el.click(); } finally { window.KB_QUIET = false; } };
+const kbBar = () => { const b = document.querySelector("#bar-slot .actionbar .btn"); return b && !b.disabled && b.getClientRects().length ? b : null; };
+function kbSpace() {
+  const s = kbLive(KB_SEL) ? KB_SEL : null;
+  if (s) {
+    if (s.matches(".opt") && (s.getAttribute("aria-pressed") === "true" || s.classList.contains("sel"))) { const b = kbBar(); if (b) { b.click(); return; } }
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(s.tagName)) { s.focus(); if (s.showPicker && s.tagName === "SELECT") { try { s.showPicker(); } catch (e) {} } return; }
+    const idx = kbCands().indexOf(s), hash = location.hash;
+    s.click();
+    requestAnimationFrame(() => requestAnimationFrame(() => {        // a tela foi redesenhada: marca o botão que ficou no mesmo lugar
+      if (KB_SEL !== s || s.isConnected || location.hash !== hash || idx < 0) return;
+      const c = kbCands(); if (c.length) kbSet(c[Math.min(idx, c.length - 1)]); else kbSet(null);
+    }));
+    return;
+  }
+  const big = document.querySelector(".fc.big"); if (big) { big.click(); return; }
+  const b = kbBar(); if (b) b.click();
+}
+function kbBack() {
+  const x = document.querySelector("#app .ptop .xbtn"); if (x) { kbQuiet(x); return; }
+  const gb = document.querySelector("#app .gm-head .gm-back"); if (gb) { kbQuiet(gb); return; }
+  const tabs = document.querySelectorAll("#app .gm-nav .gm-tab");
+  if (tabs.length) { if (tabs[0].getAttribute("aria-selected") !== "true") kbQuiet(tabs[0]); return; }
+  const bl = document.querySelector("#app .back-link button, #app .back-link a"); if (bl) { kbQuiet(bl); return; }
+  const f = location.hash.slice(1); if (!f) return;
+  const cut = f.lastIndexOf("/"); location.hash = cut > 0 ? f.slice(0, cut) : "";
+}
+/* Enter nos editores: flashcard (frente → verso → criar) e nota (termina) */
+function kbCaretEnd(ed) { ed.focus(); const r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function kbEditorEnter(t) {
+  const fe = t.closest && t.closest(".fc-modal .fc-ed");
+  if (fe) {
+    const eds = [...document.querySelectorAll(".fc-modal .fc-ed")];
+    if (fe === eds[0] && eds[1]) { kbCaretEnd(eds[1]); SFX.play("click"); return true; }
+    const ok = document.querySelector(".fc-modal .fc-dlg-f .btn.pri");
+    if (ok) { SFX.play("ok"); kbQuiet(ok); }
+    return true;
+  }
+  const ne = t.closest && t.closest(".note .note-ed");
+  if (ne) {
+    const note = ne.closest(".note");
+    ne.blur(); if (typeof deactivateNotes === "function") deactivateNotes();
+    SFX.play("ok"); note.classList.remove("kb-saved"); void note.offsetWidth; note.classList.add("kb-saved");
+    return true;
+  }
+  return false;
+}
+const kbTyping = t => !!t && (t.isContentEditable || /^(TEXTAREA|SELECT)$/.test(t.tagName) || (t.tagName === "INPUT" && !/^(range|checkbox|radio|button|submit|reset)$/.test(t.type)));
+const KB_ARROW = { ArrowUp: "w", ArrowLeft: "a", ArrowDown: "s", ArrowRight: "d" };
+function kbKey(e) {
+  if (!KB_ON || window.KB_CAPTURE || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  const t = e.target, k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  const stop = () => { e.preventDefault(); e.stopPropagation(); };
+  if (kbTyping(t)) {
+    if (k === "Enter" && !e.shiftKey && kbEditorEnter(t)) { stop(); return; }
+    if (k === "Escape" && !t.closest(".fc-modal")) { SFX.play("toggle"); t.blur(); if (t.closest(".note") && typeof deactivateNotes === "function") deactivateNotes(); stop(); }
+    return;                                                             // digitando: os outros atalhos ficam quietos
+  }
+  if (k === "Escape") {
+    SFX.play("toggle");
+    if (document.querySelector(".fc-modal") || document.querySelector(".hl-pop.on, .hl-pop:not([hidden])")) return;   // o diálogo / o menu do grifo fecham sozinhos
+    if (KB_SEL) kbSet(null);
+    stop(); kbBack(); return;
+  }
+  if (document.querySelector(".fc-modal")) return;
+  if (/^[1-9]$/.test(k)) {
+    const tabs = document.querySelectorAll("#app .gm-nav .gm-tab"), i = +k - 1;
+    if (!tabs.length || !tabs[i]) return;                               // nas lições, os números continuam escolhendo a alternativa
+    stop(); SFX.play("click"); kbSet(null); tabs[i].click(); return;
+  }
+  const M = kbMap();
+  const dir = k === M.up ? "w" : k === M.left ? "a" : k === M.down ? "s" : k === M.right ? "d" : window.KB_ARROWS && !(t.type === "range") ? KB_ARROW[k] : null;
+  if (dir) { stop(); SFX.play("click"); kbMove(dir); return; }
+  if (e.repeat) return;
+  if (k === M.act) { stop(); SFX.play("click"); kbSpace(); return; }
+  if (k === M.cut) {
+    const s = kbLive(KB_SEL) ? KB_SEL : null, cut = s && s.querySelector(".ocut");
+    if (!cut) return;
+    stop(); SFX.play("click"); cut.click(); return;
+  }
+  if (k === M.flash) { const b = document.querySelector(".note-fab .nf-fc"); if (b) { stop(); SFX.play("click"); b.click(); } return; }
+  if (k === M.note) { const b = document.querySelector(".note-fab .nf-add"); if (b) { stop(); SFX.play("click"); b.click(); } return; }
+}
+addEventListener("keydown", kbKey, true);
+addEventListener("pointerdown", () => { if (KB_SEL) kbSet(null); }, true);
+addEventListener("hashchange", () => kbSet(null));
+
+/* ---------- CONFIGURAÇÕES (só entra com CONFIG = True no refactor_multimateria.py) ----------
+   Tela #config, aberta pelo Perfil. Fica em localStorage "apostila.cfg" (só neste aparelho, como o tema).
+   O que cada opção mexe (os ganchos são postos pelo refactor com rep()):
+   volume → ganho geral do SFX (window.SFX_VOL; 70 = o volume de antes) · cliques/digitação → window.SFX_MUTE
+   vibração → window.HAPT_K (multiplica a duração dos pulsos; 50 = o de antes; 0 = desligada)
+   reduzir animações → REDUCED + classe "rm" no <html> · animar abas ao tocar → window.GM_TABANIM
+   velocidade do texto → TW_CPS · tamanho do texto → --fsz (zoom no conteúdo da lição) · meta diária → GOAL
+   atalhos → window.KB_KEYS / window.KB_ARROWS (lidos por teclado.js); o liga/desliga é o mesmo do botão do topo. */
+const CFG_KEY = "apostila.cfg";
+const CFG_DEF = { vol: 70, clickSnd: true, typeSnd: true, hapt: 50, motion: false, tabAnim: false, tw: "normal", fs: 100, goal: 60, arrows: false,
+  keys: { up: "w", left: "a", down: "s", right: "d", act: " ", cut: "e", flash: "f", note: "n" } };
+const cfgClone = o => JSON.parse(JSON.stringify(o));
+let CFG = (() => {
+  try { const o = JSON.parse(localStorage.getItem(CFG_KEY)) || {}; return { ...cfgClone(CFG_DEF), ...o, keys: { ...CFG_DEF.keys, ...(o.keys || {}) } }; }
+  catch (e) { return cfgClone(CFG_DEF); }
+})();
+const CFG_TW = { lenta: 55, normal: 95, rapida: 170, inst: 100000 };
+const SYS_RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function cfgSave() { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} }
+function cfgApply() {
+  const root = document.documentElement;
+  window.SFX_VOL = CFG.vol / 70;
+  window.SFX_MUTE = new Set([...(CFG.clickSnd ? [] : ["click"]), ...(CFG.typeSnd ? [] : ["key", "keyhi"])]);
+  window.HAPT_K = CFG.hapt / 50;
+  REDUCED = SYS_RM || !!CFG.motion;
+  root.classList.toggle("rm", !!CFG.motion);
+  window.GM_TABANIM = !!CFG.tabAnim;
+  TW_CPS = CFG_TW[CFG.tw] || 95;
+  root.style.setProperty("--fsz", String(CFG.fs / 100)); root.classList.toggle("fsz", CFG.fs !== 100);
+  GOAL = CFG.goal > 0 ? CFG.goal : 60;
+  window.KB_KEYS = CFG.keys; window.KB_ARROWS = !!CFG.arrows;
+  if (typeof kbPaint === "function") kbPaint();
+}
+cfgApply();
+darkMQ.addEventListener("change", paintThemeColor);
+const cfgSet = (k, v) => { CFG[k] = v; cfgSave(); cfgApply(); };
+
+if (typeof GMI !== "undefined") GMI.gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/><circle cx="12" cy="12" r="6.6"/></svg>';
+
+/* ----- peças da tela ----- */
+function cfgSwitch(on, label, onchange) {
+  const b = h("button", { class: "cfg-sw", type: "button", role: "switch", "aria-checked": String(!!on), "aria-label": label });
+  b.addEventListener("click", () => { const v = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", String(v)); onchange(v); });
+  return b;
+}
+function cfgSeg(opts, cur, label, onchange) {
+  const btns = opts.map(([v, t]) => h("button", { class: "cfg-seg-b", type: "button", role: "radio", "aria-checked": String(v === cur), onclick: () => {
+    btns.forEach((b, i) => b.setAttribute("aria-checked", String(opts[i][0] === v)));
+    onchange(v);
+  } }, t));
+  return h("div", { class: "cfg-seg", role: "radiogroup", "aria-label": label }, btns);
+}
+function cfgSlider(val, label, fmt, oninput, onchange) {
+  const out = h("output", { class: "cfg-val" }, fmt(val));
+  const r = h("input", { type: "range", min: 0, max: 100, step: 5, value: val, "aria-label": label, class: "cfg-range" });
+  const paint = () => { r.style.setProperty("--p", r.value + "%"); out.textContent = fmt(+r.value); r.setAttribute("aria-valuetext", fmt(+r.value)); };
+  r.addEventListener("input", () => { paint(); oninput(+r.value); });
+  r.addEventListener("change", () => onchange && onchange(+r.value));
+  paint();
+  return h("div", { class: "cfg-slide" }, r, out);
+}
+const cfgRow = (title, desc, ctrl, cls) => h("div", { class: "cfg-row" + (cls ? " " + cls : "") }, h("div", { class: "cfg-tx" }, h("b", null, title), desc ? h("small", null, desc) : null), ctrl);
+const cfgCard = (ico, title, ...rows) => h("section", { class: "sheet cfg-card" }, h("h2", null, h("span", { class: "cfg-ic", html: ico }), title), rows);
+const CFG_ICO = {
+  snd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  vib: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9v6M21 9v6M11 18h2"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  read: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/></svg>',
+  move: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4M5 8h3M5 16h3"/><circle cx="15" cy="12" r="5.5"/></svg>',
+  kb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></svg>',
+  goal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  data: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>'
+};
+
+/* ----- atalhos: trocar a tecla de uma ação ----- */
+const CFG_ACTS = [["up", "Subir"], ["left", "Esquerda"], ["down", "Descer"], ["right", "Direita"], ["act", "Tocar / avançar o texto"], ["cut", "Riscar alternativa"], ["flash", "Criar flashcard"], ["note", "Criar nota"]];
+const cfgActName = a => (CFG_ACTS.find(x => x[0] === a) || [a, a])[1];
+let cfgCapOff = null;
+function cfgCapture(act, chip, repaint) {
+  if (cfgCapOff) cfgCapOff();
+  chip.classList.add("wait"); chip.textContent = "Aperte uma tecla…";
+  window.KB_CAPTURE = true;
+  const off = () => { window.KB_CAPTURE = false; cfgCapOff = null; removeEventListener("keydown", on, true); removeEventListener("pointerdown", away, true); removeEventListener("hashchange", off); chip.classList.remove("wait"); repaint(); };
+  const away = e => { if (e.target !== chip) off(); };
+  const on = e => {
+    if (e.key === "Shift" || e.key === "Control" || e.key === "Alt" || e.key === "Meta") return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.key === "Escape") { SFX.play("toggle"); off(); return; }
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k.length !== 1 || /^[0-9]$/.test(k)) { SFX.play("no"); toast(k.length !== 1 ? "Use uma letra, um símbolo ou o Espaço." : "Os números ficam com as abas e as alternativas. Escolha outra tecla."); return; }
+    const other = Object.keys(CFG.keys).find(a => a !== act && CFG.keys[a] === k);
+    if (other) { CFG.keys[other] = CFG.keys[act]; toast(`Trocado: “${cfgActName(other)}” agora usa ${kbName(CFG.keys[other])}.`); }
+    CFG.keys[act] = k; cfgSave(); cfgApply(); SFX.play("check"); off();
+  };
+  cfgCapOff = off;
+  addEventListener("keydown", on, true); addEventListener("pointerdown", away, true); addEventListener("hashchange", off);
+}
+function cfgKeys() {
+  const box = h("div", { class: "cfg-keys" });
+  const paint = () => box.replaceChildren(...CFG_ACTS.map(([a, t]) => {
+    const chip = h("button", { class: "cfg-key", type: "button", "aria-label": `${t}: tecla ${kbName(CFG.keys[a])}. Toque para trocar.` }, kbName(CFG.keys[a]));
+    chip.addEventListener("click", () => cfgCapture(a, chip, paint));
+    return h("div", { class: "cfg-krow" }, h("span", null, t), chip);
+  }));
+  paint();
+  return box;
+}
+
+/* ----- a tela ----- */
+function cfgPage() {
+  document.getElementById("brand-sub").textContent = "Configurações";
+  CLEAN.push(() => { if (cfgCapOff) cfgCapOff(); if (typeof brandSub === "function") brandSub(); });
+  const back = () => { if (typeof gmSet === "function") gmSet("menu", 3); goMenu(); };
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const theme = (() => { try { const t = localStorage.getItem(THEME_KEY); return t === "dark" || t === "auto" ? t : "light"; } catch (e) { return "light"; } })();
+  const sndSw = cfgSwitch(SFX.on, "Efeitos sonoros", v => { SFX.set(v); paintSnd(); if (v) SFX.play("toggle"); });
+  const fsPrev = h("p", { class: "cfg-prev", style: { zoom: CFG.fs / 100 } }, "Exemplo: a ", h("mark", { class: "kp" }, "pré-eclâmpsia"), " é hipertensão após 20 semanas com proteinúria ou lesão de órgão-alvo.");
+  let resetArmed = false;
+  const resetBtn = h("button", { class: "btn ghost", type: "button" }, "Restaurar o padrão");
+  resetBtn.addEventListener("click", () => {
+    if (!resetArmed) { resetArmed = true; resetBtn.textContent = "Toque de novo para confirmar"; resetBtn.className = "btn warn"; setTimeout(() => { resetArmed = false; resetBtn.textContent = "Restaurar o padrão"; resetBtn.className = "btn ghost"; }, 4000); return; }
+    CFG = cfgClone(CFG_DEF); cfgSave(); cfgApply();
+    SFX.set(true); paintSnd();
+    document.documentElement.dataset.theme = "light"; try { localStorage.setItem(THEME_KEY, "light"); } catch (e) {} paintThemeBtn(); paintThemeColor();
+    if (typeof kbSetOn === "function") kbSetOn(true);
+    renderTop(); toast("Configurações restauradas."); route();
+  });
+  const kbTop = typeof kbSetOn === "function"
+    ? cfgCard(CFG_ICO.kb, "Teclado",
+        cfgRow("Atalhos do teclado", "O mesmo botão de teclado do topo. Enquanto você digita, os atalhos ficam quietos.", cfgSwitch(KB_ON, "Atalhos do teclado", v => { kbSetOn(v); SFX.play("toggle"); })),
+        cfgRow("Setas também navegam", "As setas fazem o mesmo que as teclas de direção abaixo.", cfgSwitch(CFG.arrows, "Setas também navegam", v => cfgSet("arrows", v))),
+        h("div", { class: "cfg-sub" }, h("b", null, "Teclas"), h("small", null, "Toque numa tecla e aperte a nova. Se ela já for de outra ação, as duas trocam de lugar. Esc cancela.")),
+        cfgKeys(),
+        h("p", { class: "cfg-fixed" }, "Fixas: 1–4 trocam as abas · Enter salva a nota ou o flashcard (Shift+Enter quebra a linha) · Esc volta."),
+        h("div", { class: "row-btns" }, h("button", { class: "btn ghost", type: "button", onclick: () => { CFG.keys = { ...CFG_DEF.keys }; CFG.arrows = false; cfgSave(); cfgApply(); toast("Teclas padrão de volta."); route(); } }, "Voltar às teclas padrão")),
+        touch ? h("p", { class: "cfg-note" }, "Neste aparelho de toque, os atalhos valem quando um teclado físico estiver conectado.") : null)
+    : null;
+  mount(
+    h("section", { class: "menu-hero cfg-hero" },
+      h("p", { class: "back-link" }, h("button", { class: "link", onclick: back }, "← Perfil")),
+      h("p", { class: "eyebrow" }, "Perfil"),
+      h("h1", null, "Configurações"),
+      h("p", { class: "lede" }, "Ajuste o som, a vibração, a aparência, a leitura e os atalhos. Tudo fica salvo só neste aparelho e vale na hora.")),
+    h("div", { class: "cfg-grid" },
+      cfgCard(CFG_ICO.snd, "Som",
+        cfgRow("Efeitos sonoros", "O mesmo botão de som do topo.", sndSw),
+        cfgRow("Volume", null, cfgSlider(CFG.vol, "Volume", v => v ? v + "%" : "Mudo", v => { CFG.vol = v; cfgApply(); }, v => { cfgSet("vol", v); if (!SFX.on && v) { SFX.set(true); paintSnd(); sndSw.setAttribute("aria-checked", "true"); } SFX.play("ok"); }), "cfg-wide"),
+        cfgRow("Clique nos botões", "O estalinho de cada toque.", cfgSwitch(CFG.clickSnd, "Clique nos botões", v => { cfgSet("clickSnd", v); if (v) SFX.play("click"); })),
+        cfgRow("Digitação do texto", "O som das letras surgindo nas lições.", cfgSwitch(CFG.typeSnd, "Digitação do texto", v => { cfgSet("typeSnd", v); if (v) SFX.play("key"); }))),
+      cfgCard(CFG_ICO.vib, "Vibração",
+        cfgRow("Intensidade", touch ? "Vale para os toques, acertos, erros e conquistas." : "Só funciona em celulares e tablets; aqui não há vibração.", cfgSlider(CFG.hapt, "Intensidade da vibração", v => v === 0 ? "Desligada" : v <= 30 ? "Fraca" : v <= 65 ? "Média" : "Forte", v => { CFG.hapt = v; cfgApply(); }, v => { cfgSet("hapt", v); hapt("ok"); }), "cfg-wide"),
+        h("div", { class: "row-btns" }, h("button", { class: "btn", type: "button", onclick: () => hapt("win") }, "Testar a vibração")),
+        h("p", { class: "cfg-note" }, "No iPhone, o navegador só deixa um toque de intensidade fixa: ali a opção apenas liga (acima de zero) ou desliga.")),
+      cfgCard(CFG_ICO.eye, "Aparência",
+        cfgRow("Tema", "Automático segue o claro/escuro do aparelho.", cfgSeg([["light", "Claro"], ["dark", "Escuro"], ["auto", "Automático"]], theme, "Tema", v => {
+          document.documentElement.dataset.theme = v; try { localStorage.setItem(THEME_KEY, v); } catch (e) {} paintThemeBtn(); paintThemeColor(); }), "cfg-wide"),
+        cfgRow("Tamanho do texto das lições", null, cfgSeg([[90, "Menor"], [100, "Normal"], [115, "Grande"], [130, "Enorme"]], CFG.fs, "Tamanho do texto das lições", v => { cfgSet("fs", v); fsPrev.style.zoom = v / 100; }), "cfg-wide"),
+        fsPrev),
+      cfgCard(CFG_ICO.read, "Leitura e metas",
+        cfgRow("Velocidade do texto", "Como o texto das lições aparece a cada toque.", cfgSeg([["lenta", "Lenta"], ["normal", "Normal"], ["rapida", "Rápida"], ["inst", "De uma vez"]], CFG.tw, "Velocidade do texto", v => cfgSet("tw", v)), "cfg-wide"),
+        cfgRow("Meta diária de XP", "O anel do topo enche quando você chega nela.", cfgSeg([[30, "30"], [60, "60"], [100, "100"], [150, "150"]], CFG.goal, "Meta diária de XP", v => { cfgSet("goal", v); renderTop(); }), "cfg-wide")),
+      cfgCard(CFG_ICO.move, "Movimento",
+        cfgRow("Reduzir animações", SYS_RM ? "O seu aparelho já pede menos movimento (nas configurações de acessibilidade dele), então elas já estão reduzidas." : "Tira os balanços, brilhos, confetes e deslizes.", (() => { const b = cfgSwitch(CFG.motion || SYS_RM, "Reduzir animações", v => cfgSet("motion", v)); if (SYS_RM) b.disabled = true; return b; })()),
+        cfgRow("Deslizar ao tocar nas abas", "Desligado, tocar num ícone da barra de baixo troca a aba na hora. Arrastar para os lados sempre desliza.", cfgSwitch(CFG.tabAnim, "Deslizar ao tocar nas abas", v => cfgSet("tabAnim", v)))),
+      kbTop,
+      cfgCard(CFG_ICO.data, "Dados",
+        cfgRow("Backup do progresso", lastBackupText(), h("button", { class: "btn", type: "button", onclick: () => { location.hash = "backup"; } }, "Abrir")),
+        cfgRow("Restaurar as configurações", "Volta tudo desta tela ao padrão. O progresso não é apagado.", resetBtn))));
+}
 
 /* ---------- início ---------- */
 function start() { route(); jgFeverPaint(); }
