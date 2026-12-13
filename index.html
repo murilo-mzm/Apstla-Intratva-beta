@@ -7103,7 +7103,7 @@ function runIntroBtns(n, fallback) {
    Vínculo do aparelho em localStorage "apostila.online" (fora do save e fora da nuvem do claude.ai).
    Sincronizar = mescla os dois lados com as regras da sincronização do claude.ai (fica o melhor de cada lição,
    questão, prova etc.) e grava o resultado nos dois: nada se perde, nem do aparelho nem do save. */
-const ON_URL = "".replace(/\/+$/, "");
+const ON_URL = "https://apostila-backup.murilomzm.workers.dev".replace(/\/+$/, "");
 const ON_K = "apostila.online", ON_PRE = "apostila.v1.", ON_APP = "apostila-online";
 const onHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 const onB64 = b => { const u = new Uint8Array(b); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
@@ -7207,7 +7207,7 @@ async function onSyncNow(setMsg) {
 /* ----- botão do Perfil (só aparece com um save vinculado) ----- */
 const ON_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H8a5 5 0 1 1 .9-9.92A6 6 0 0 1 20.5 11a4 4 0 0 1-3 8z"/><path d="M10 12.5a2.5 2.5 0 0 1 4.3-1.2l.7.7"/><path d="M15 10v2h-2"/><path d="M14 15.5a2.5 2.5 0 0 1-4.3 1.2l-.7-.7"/><path d="M9 18v-2h2"/></svg>';
 function onTile() {
-  const l = ON_URL && onLink();
+  const l = ON_URL && !window.claude && onLink();
   if (!l) return null;
   const t = gmTile({ cls: "t-on", ico: ON_ICO, title: "Sincronizar", sub: `Save "${l.name}" · ${onAgo(l.t)}`, on: () => onSyncNow(msg => { const s = t.querySelector("small"); if (s) s.textContent = `Save "${l.name}" · ${msg}`; }) });
   return t;
@@ -7216,6 +7216,8 @@ function onTile() {
 /* ----- seção da tela de Backup ----- */
 function onSection() {
   if (!ON_URL) return null;
+  if (window.claude) return h("section", { class: "sheet bk bk-on" }, h("h2", null, "Backup online"),   // o claude.ai bloqueia conexões externas
+    h("p", { class: "muted" }, "Pelo link do claude.ai, o backup online com nome e chave não funciona: o claude.ai não deixa a apostila falar com servidores de fora. Aqui, entrando na sua conta do claude.ai, o progresso já sincroniza sozinho entre aparelhos. Para usar o backup online, abra a apostila pela versão do GitHub ou pelo arquivo baixado."));
   const sec = h("section", { class: "sheet bk bk-on" });
   const status = h("div", { "aria-live": "polite" });
   const say = (kind, msg) => status.replaceChildren(msg ? h("div", { class: "bk-msg " + kind }, msg) : "");
