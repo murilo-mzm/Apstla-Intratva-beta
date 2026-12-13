@@ -1771,6 +1771,161 @@ html.gm-on .kb-sel { scroll-margin: 20px 0 110px; }
 .bk-on .row-btns .btn.warn { white-space: normal; }
 .gm-tile.t-on .gm-tile-ic { background: linear-gradient(135deg, #5aa9f0, #2a62c9); }
 
+/* ---------- Treino para a Faculdade (faculdade.js) ---------- */
+:root[data-sub="tf"] { --cover: #3446C9; --cover-ink: #FFFFFF; --cover-soft: #E3E7FC; }
+@media (prefers-color-scheme: dark) { :root[data-sub="tf"]:not([data-theme="light"]) { --cover: #9FAEFF; --cover-ink: #0C1240; --cover-soft: #1F2650; } }
+:root[data-sub="tf"][data-theme="dark"] { --cover: #9FAEFF; --cover-ink: #0C1240; --cover-soft: #1F2650; }
+/* cor de cada matéria (as mesmas capas das matérias) */
+[data-s="go"] { --ac: #A8295F; } [data-s="ped"] { --ac: #0A7D8B; } [data-s="psq"] { --ac: #6A4AD6; } [data-s="ger"] { --ac: #B4530E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) [data-s="go"] { --ac: #F48FB8; } :root:not([data-theme="light"]) [data-s="ped"] { --ac: #5FE0E3; } :root:not([data-theme="light"]) [data-s="psq"] { --ac: #BCA5FF; } :root:not([data-theme="light"]) [data-s="ger"] { --ac: #FFB067; } }
+:root[data-theme="dark"] [data-s="go"] { --ac: #F48FB8; } :root[data-theme="dark"] [data-s="ped"] { --ac: #5FE0E3; } :root[data-theme="dark"] [data-s="psq"] { --ac: #BCA5FF; } :root[data-theme="dark"] [data-s="ger"] { --ac: #FFB067; }
+.tf-setup .fchip.area.on { color: #FFFFFF; }
+:root[data-theme="dark"] .tf-setup .fchip.area.on { color: #0B1020; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tf-setup .fchip.area.on { color: #0B1020; } }
+.tf-setup .tr-tg[data-s] { border-left: 3px solid var(--ac); padding-left: 12px; }
+.tf-mix { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.tf-mixc { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--f-mono); padding: 3px 9px; border-radius: 999px; color: var(--ac); background: color-mix(in srgb, var(--ac) 12%, transparent); border: 1px solid color-mix(in srgb, var(--ac) 35%, transparent); }
+.tf-mixc .sw, .tf-q .chip.tf-sc .sw { width: 8px; height: 8px; border-radius: 50%; background: var(--ac); display: inline-block; }
+.tf-q .chip.tf-sc { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 40%, var(--rule)); }
+.tf-feat .gm-tile-ic { background: linear-gradient(135deg, #5468FF, #2B37A8); color: #FFFFFF; }
+
+/* ---------- telas de questões (sessao.js) ---------- */
+/* cor da grande área nas questões de residência: o tema da tela inteira (seleção, botão, barras) segue a área */
+:root[data-qa="CM"]:not(#z) { --cover: var(--a-CM); } :root[data-qa="CIR"]:not(#z) { --cover: var(--a-CIR); } :root[data-qa="PED"]:not(#z) { --cover: var(--a-PED); }
+:root[data-qa="GO"]:not(#z) { --cover: var(--a-GO); } :root[data-qa="PREV"]:not(#z) { --cover: var(--a-PREV); }
+:root[data-qa]:not(#z) { --cover-ink: #FFFFFF; --cover-soft: color-mix(in srgb, var(--cover) 13%, var(--page)); }
+@media (prefers-color-scheme: dark) { :root[data-qa]:not([data-theme="light"]):not(#z) { --cover-ink: #0B1020; --cover-soft: color-mix(in srgb, var(--cover) 20%, var(--page)); } }
+:root[data-qa][data-theme="dark"]:not(#z) { --cover-ink: #0B1020; --cover-soft: color-mix(in srgb, var(--cover) 20%, var(--page)); }
+
+/* barra da sessão, número da questão e tags */
+.qx-prog { display: flex; align-items: center; gap: 10px; margin: -2px 0 12px; }
+.qx-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.qx-bar i { display: block; height: 100%; border-radius: inherit; background: var(--cover); transition: width .35s ease; }
+.qx-pct { font: 500 12px var(--f-mono); color: var(--muted); white-space: nowrap; }
+.qx-pct b { color: var(--ink); font-weight: 600; }
+.qx-line { display: flex; gap: 12px; align-items: flex-start; }
+.qx-line > .qstem { flex: 1; min-width: 0; }
+.qx-num { flex: none; position: relative; z-index: 0; width: 38px; height: 38px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; background: var(--cover); color: var(--cover-ink); font: 800 16px/1 var(--f-display); box-shadow: 0 2px 0 color-mix(in srgb, var(--cover) 60%, #000); }
+@media (max-width: 560px) { .qx-num { width: 32px; height: 32px; font-size: 14px; } .qx-line { gap: 10px; } }
+.qtags .qx-tagt { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; border: 1.5px dashed var(--rule); background: var(--page); color: var(--muted); border-radius: 999px; padding: 3px 10px 3px 7px; font: 600 12px var(--f-mono); cursor: pointer; }
+.qtags .tr-fav + .qx-tagt { margin-left: 0; }
+.qtags .qx-tagt .ic { width: 15px; height: 15px; display: inline-flex; } .qtags .qx-tagt .ic svg { width: 100%; height: 100%; }
+.qtags .qx-tagt:hover { color: var(--ink); border-color: var(--cover); }
+.qtags.qx-min > :not(.kind):not(.tr-fav):not(.qx-tagt) { display: none !important; }
+
+/* toque duplo sem atraso nem zoom */
+.qboard .opt { touch-action: manipulation; }
+
+/* "Tenho certeza!" */
+.jg-sure-row { display: flex; justify-content: center; margin: 14px 0 4px; }
+.jg-sure { --ang: 0deg; position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 14px; border-radius: 16px; border: 2px dashed color-mix(in srgb, var(--gold, #d4a017) 55%, var(--rule)); background: var(--page); color: var(--ink); cursor: pointer; text-align: left; transition: transform .15s, box-shadow .2s; }
+.jg-sure .ic { width: 26px; height: 26px; display: inline-flex; color: color-mix(in srgb, var(--gold, #d4a017) 85%, var(--ink)); }
+.jg-sure .ic svg { width: 100%; height: 100%; }
+.jg-sure .tx { display: flex; flex-direction: column; line-height: 1.15; }
+.jg-sure b { font: 800 15.5px var(--f-display); letter-spacing: -.005em; }
+.jg-sure small { font: 500 11.5px var(--f-mono); color: var(--muted); }
+.jg-sure:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 14px -6px rgba(212, 160, 23, .6); }
+.jg-sure[aria-pressed="true"] { border: 2px solid transparent; color: #2B1600; background: linear-gradient(135deg, #FFE680, #FFC233 55%, #FF9F1C) padding-box, conic-gradient(from var(--ang), #FFF7B0, #FF9F1C, #FF4D00, #FFD60A, #FFF7B0) border-box; box-shadow: 0 0 0 4px rgba(255, 183, 3, .22), 0 0 24px rgba(255, 159, 28, .7), 0 0 48px -8px rgba(255, 77, 0, .55); animation: jgSureSpin 1s linear infinite, jgSurePulse .85s ease-in-out infinite; }
+.jg-sure[aria-pressed="true"] small { color: #5A3300; }
+.jg-sure[aria-pressed="true"] .ic { color: #FFFFFF; filter: drop-shadow(0 0 4px #FFF3B0) drop-shadow(0 0 8px #FF7A00); animation: jgBolt .16s steps(2) infinite; }
+.jg-sure[aria-pressed="true"]::before, .jg-sure[aria-pressed="true"]::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #FFF6C2; box-shadow: 0 0 6px 2px #FFB703; pointer-events: none; animation: jgSpark .7s ease-out infinite; }
+.jg-sure[aria-pressed="true"]::before { left: 12%; top: 10%; }
+.jg-sure[aria-pressed="true"]::after { right: 10%; bottom: 14%; animation-delay: .35s; }
+.jg-sure:disabled { cursor: default; }
+.jg-sure.won { border: 2px solid var(--gold, #d4a017); background: color-mix(in srgb, var(--gold, #d4a017) 16%, var(--page)); color: var(--ink); animation: jgWon .5s ease-out; box-shadow: 0 0 18px -4px rgba(212, 160, 23, .7); }
+.jg-sure.won small { color: var(--ink); font-weight: 600; }
+.jg-sure.lost { border: 2px solid var(--bad); background: var(--bad-soft, color-mix(in srgb, var(--bad) 12%, var(--page))); color: var(--bad); animation: jgLost .45s ease-out; box-shadow: none; }
+.jg-sure.lost .ic { color: var(--bad); }
+.jg-sure.lost small { color: var(--bad); font-weight: 600; }
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes jgSureSpin { to { --ang: 360deg; } }
+@keyframes jgSurePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes jgBolt { 0% { transform: translate(-1px, .5px) rotate(-7deg); } 100% { transform: translate(1px, -1px) rotate(7deg); } }
+@keyframes jgSpark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(10px, -14px) scale(.3); } }
+@keyframes jgWon { 0% { transform: scale(.9); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes jgLost { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+/* tensão no botão de confirmar enquanto "Tenho certeza!" está apertado */
+:root.qx-sure #bar-slot .actionbar .btn.pri:not(:disabled) { box-shadow: 0 0 0 3px rgba(255, 183, 3, .35), 0 0 22px rgba(255, 159, 28, .6); animation: jgTension .8s ease-in-out infinite; }
+@keyframes jgTension { 0%, 100% { box-shadow: 0 0 0 3px rgba(255, 183, 3, .3), 0 0 16px rgba(255, 159, 28, .45); } 50% { box-shadow: 0 0 0 5px rgba(255, 183, 3, .45), 0 0 30px rgba(255, 120, 0, .75); } }
+.xpf.neg { color: var(--bad); font-weight: 700; }
+
+/* ---------- "Em chamas" ---------- */
+:root { --f1: #FF8A00; --f2: #FFD23F; --f3: #FF3D00; --fg: linear-gradient(90deg, var(--f3), var(--f1), var(--f2), var(--f1), var(--f3)); }
+:root.ft2 { --f1: #2E8BFF; --f2: #8FE6FF; --f3: #1B3BFF; }
+:root.ft3 { --f1: #A64DFF; --f2: #F2A8FF; --f3: #6200F0; }
+:root.ft4 { --f1: #FF2BD6; --f2: #2BFFF1; --f3: #FFE62B; --fg: linear-gradient(90deg, #FF0040, #FF9A00, #FFF200, #00FF6A, #00E5FF, #3D5BFF, #D400FF, #FF0040); }
+/* só durante as lições e sessões de questões */
+:root:not(:has(#app .player)) #jg-fire-edge, :root:not(:has(#app .player)) #jg-fire-badge { display: none; }
+#jg-fire-edge { position: fixed; inset: 0; z-index: 35; pointer-events: none; box-shadow: inset 0 0 0 2px var(--f1), inset 0 0 22px 3px color-mix(in srgb, var(--f1) 75%, transparent), inset 0 0 70px 12px color-mix(in srgb, var(--f3) 38%, transparent); animation: jgEdge 1.2s ease-in-out infinite alternate; }
+#jg-fire-edge::before, #jg-fire-edge::after { content: ""; position: absolute; left: 0; right: 0; height: 34px; pointer-events: none; background: radial-gradient(14px 26px at 10% 100%, var(--f2), transparent 70%), radial-gradient(18px 34px at 27% 100%, var(--f1), transparent 70%), radial-gradient(12px 22px at 46% 100%, var(--f2), transparent 70%), radial-gradient(18px 30px at 63% 100%, var(--f1), transparent 70%), radial-gradient(14px 28px at 81% 100%, var(--f2), transparent 70%), radial-gradient(16px 32px at 95% 100%, var(--f1), transparent 70%); opacity: .55; animation: jgLick .55s ease-in-out infinite alternate; }
+#jg-fire-edge::before { bottom: 0; transform-origin: 50% 100%; }
+#jg-fire-edge::after { top: 0; transform: scaleY(-1); transform-origin: 50% 50%; opacity: .35; animation-delay: .27s; }
+@keyframes jgEdge { 0% { opacity: .78; } 100% { opacity: 1; } }
+@keyframes jgLick { 0% { transform: scaleY(.75); } 100% { transform: scaleY(1.15); } }
+#jg-fire-edge::after { animation-name: jgLickTop; }
+@keyframes jgLickTop { 0% { transform: scaleY(-.75); } 100% { transform: scaleY(-1.15); } }
+:root.ft4 #jg-fire-edge { animation: jgEdge 1.2s ease-in-out infinite alternate, jgHue 2.4s linear infinite; }
+@keyframes jgHue { to { filter: hue-rotate(360deg); } }
+
+/* círculo da questão */
+:root.jg-fire .qx-num { box-shadow: 0 0 0 2.5px var(--f1), 0 0 12px 3px color-mix(in srgb, var(--f1) 70%, transparent), 0 0 24px 6px color-mix(in srgb, var(--f3) 35%, transparent); animation: jgRing .6s ease-in-out infinite alternate; }
+:root.jg-fire .qx-num::before { content: ""; position: absolute; z-index: -1; left: 2px; right: 2px; bottom: 45%; height: 26px; border-radius: 50% 50% 35% 35%; background: radial-gradient(ellipse at 50% 100%, var(--f2), var(--f1) 45%, transparent 72%); filter: blur(1px); transform-origin: 50% 100%; animation: jgTongue .42s ease-in-out infinite alternate; }
+:root.ft4 .qx-num { animation: jgRing .6s ease-in-out infinite alternate, jgHue 2.4s linear infinite; }
+@keyframes jgRing { 0% { box-shadow: 0 0 0 2px var(--f1), 0 0 10px 2px color-mix(in srgb, var(--f1) 60%, transparent), 0 0 20px 5px color-mix(in srgb, var(--f3) 30%, transparent); } 100% { box-shadow: 0 0 0 3px var(--f2), 0 0 16px 4px color-mix(in srgb, var(--f1) 80%, transparent), 0 0 30px 8px color-mix(in srgb, var(--f3) 40%, transparent); } }
+@keyframes jgTongue { 0% { transform: scale(.85, .8) skewX(-6deg); opacity: .8; } 100% { transform: scale(1.05, 1.2) skewX(6deg); opacity: 1; } }
+
+/* alternativa selecionada */
+:root.jg-fire .qboard .opt.sel { border-color: transparent; background: linear-gradient(var(--cover-soft), var(--cover-soft)) padding-box, var(--fg) border-box; background-size: 100% 100%, 300% 100%; box-shadow: 0 0 14px -2px var(--f1), 0 0 28px -8px var(--f2); animation: jgSlide 1.2s linear infinite; }
+@keyframes jgSlide { from { background-position: 0 0, 0% 0; } to { background-position: 0 0, 150% 0; } }
+
+/* botão de confirmar (o botão da barra de baixo) e o tremor do texto */
+:root.jg-fire #bar-slot .actionbar .btn.pri:not(:disabled) { background: var(--fg); background-size: 300% 100%; border-color: var(--f1); color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 8px rgba(0, 0, 0, .25); box-shadow: 0 0 16px -2px var(--f1), 0 0 30px -6px var(--f2), 0 -4px 14px -6px var(--f2); animation: jgSlideB 1s linear infinite; }
+@keyframes jgSlideB { from { background-position: 0% 0; } to { background-position: 150% 0; } }
+:root.jg-fire #bar-slot .actionbar .btn.pri:not(:disabled) .bl { display: inline-block; animation: jgShake var(--shk-t, .3s) linear infinite; }
+@keyframes jgShake { 0% { transform: translate(0, 0); } 20% { transform: translate(calc(var(--shk) * -1), calc(var(--shk) * .5)) rotate(-.7deg); } 40% { transform: translate(var(--shk), calc(var(--shk) * -.4)); } 60% { transform: translate(calc(var(--shk) * -.6), calc(var(--shk) * -.6)) rotate(.7deg); } 80% { transform: translate(calc(var(--shk) * .7), calc(var(--shk) * .35)); } 100% { transform: translate(0, 0); } }
+
+/* ícone da sequência no canto */
+#jg-fire-badge { position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(var(--barh, 0px) + 12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 4px; pointer-events: none; }
+#jg-fire-badge .fl { position: relative; width: 50px; height: 60px; display: block; }
+#jg-fire-badge svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 8px var(--f1)) drop-shadow(0 0 2px var(--f3)); transform-origin: 50% 92%; animation: jgFlick .42s ease-in-out infinite alternate; }
+#jg-fire-badge .n { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font: 900 18px/1 var(--f-display); color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 6px var(--f3); }
+#jg-fire-badge .m { font: 700 13px var(--f-mono); color: var(--ink); background: var(--page); border: 1.5px solid var(--f1); border-radius: 999px; padding: 2px 8px; box-shadow: 0 0 12px -3px var(--f1); }
+@media (max-width: 560px) {
+  #jg-fire-badge { left: max(4px, env(safe-area-inset-left, 0px)); flex-direction: column; gap: 0; opacity: .94; }
+  #jg-fire-badge .fl { width: 36px; height: 44px; }
+  #jg-fire-badge .n { bottom: 6px; font-size: 14px; }
+  #jg-fire-badge .m { font-size: 10.5px; padding: 1px 5px; margin-top: -3px; }
+}
+:root.ft4 #jg-fire-badge svg { animation: jgFlick .42s ease-in-out infinite alternate, jgHue 2.4s linear infinite; }
+@keyframes jgFlick { 0% { transform: scale(1, 1) skewX(-3deg); } 50% { transform: scale(1.05, .96) skewX(2deg); } 100% { transform: scale(.97, 1.06) skewX(-1deg); } }
+
+/* "X acertos seguidos!" */
+.jg-fire-txt { position: fixed; z-index: 75; left: 50%; top: 32%; transform: translate(-50%, -50%); pointer-events: none; text-align: center; width: max-content; max-width: 92vw; animation: jgTxt 1.55s cubic-bezier(.2, .9, .3, 1) forwards; }
+.jg-fire-txt b { display: block; font: 900 clamp(30px, 7.5vw, 56px)/1.05 var(--f-display); letter-spacing: -.015em; background: linear-gradient(0deg, var(--f3) 0%, var(--f1) 45%, var(--f2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px var(--f1)) drop-shadow(0 2px 0 rgba(0, 0, 0, .45)); animation: jgTxtFlick .22s steps(2) infinite; }
+:root.ft4 .jg-fire-txt b { background-image: linear-gradient(90deg, #FF0040, #FF9A00, #FFF200, #00FF6A, #00E5FF, #3D5BFF, #D400FF); }
+.jg-fire-txt small { display: block; margin-top: 6px; font: 800 13.5px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #FFFFFF; text-shadow: 0 0 8px var(--f1), 0 0 2px var(--f3), 0 1px 2px rgba(0, 0, 0, .7); }
+@keyframes jgTxt { 0% { opacity: 0; transform: translate(-50%, -25%) scale(.55); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(1.14); } 28% { transform: translate(-50%, -50%) scale(1); } 78% { opacity: 1; transform: translate(-50%, -60%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -78%) scale(.96); } }
+@keyframes jgTxtFlick { 0% { filter: drop-shadow(0 0 8px var(--f1)) drop-shadow(0 2px 0 rgba(0, 0, 0, .45)); } 100% { filter: drop-shadow(0 0 16px var(--f2)) drop-shadow(0 2px 0 rgba(0, 0, 0, .45)); } }
+
+/* "Reduzir animações": o fogo fica parado (cores e brilho, sem movimento) */
+:root.qx-rm #jg-fire-edge, :root.qx-rm #jg-fire-edge::before, :root.qx-rm #jg-fire-edge::after, :root.qx-rm .qx-num, :root.qx-rm .qx-num::before, :root.qx-rm .qboard .opt.sel,
+:root.qx-rm #bar-slot .actionbar .btn.pri, :root.qx-rm #bar-slot .actionbar .btn.pri .bl, :root.qx-rm #jg-fire-badge svg, :root.qx-rm .jg-fire-txt b,
+:root.qx-rm .jg-sure, :root.qx-rm .jg-sure .ic, :root.qx-rm .jg-sure::before, :root.qx-rm .jg-sure::after { animation: none !important; }
+:root.qx-rm .jg-sure::before, :root.qx-rm .jg-sure::after { display: none; }
+:root.qx-rm .jg-fire-txt { animation: jgTxtFade 1.5s ease forwards; }
+@keyframes jgTxtFade { 0% { opacity: 0; } 12% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #jg-fire-edge, #jg-fire-edge::before, #jg-fire-edge::after, .qx-num, .qx-num::before, .qboard .opt.sel, #bar-slot .actionbar .btn.pri, #bar-slot .actionbar .btn.pri .bl, #jg-fire-badge svg, .jg-fire-txt b, .jg-sure, .jg-sure .ic { animation: none !important; }
+  .jg-fire-txt { animation: jgTxtFade 1.5s ease forwards; }
+}
+
+/* confirmação de saída e "apagar o progresso" */
+.qx-modal .sheet { max-width: 460px; }
+.qx-modal h3 { margin: 0 0 6px; }
+.qx-wipe-l { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 14px; font-weight: 600; font-size: 14px; }
+.qx-wipe-in { font: 600 16px var(--f-mono); letter-spacing: .08em; padding: 10px 12px; border: 1.5px solid var(--rule); border-radius: 10px; background: var(--page); color: var(--ink); }
+.qx-wipe-in:focus { outline: none; border-color: var(--bad); }
+
 </style>
 </head>
 <body>
@@ -1913,7 +2068,7 @@ function route() {
   cleanup();
   const full = location.hash.slice(1), cut = full.indexOf("/");
   const sid = cut < 0 ? full : full.slice(0, cut), k = cut < 0 ? "" : full.slice(cut + 1);
-  if (!SUBS[sid]) { useSubject(""); renderTop(); if (full === "backup") backupPage(); else if (full === "config" && typeof cfgPage === "function") cfgPage(); else if (full === "notas") favPage(); else if (full === "revisao") srReview(); else if (full === "colecao") crdAlbum(); else if (full === "plantao") plantao(); else if (full === "diagnostico") diagnostico(); else if (/^flash(\/|$)/.test(full)) fcPage(full.slice(6)); else if (/^treino(\/|$)/.test(full)) treino(full.slice(7)); else menu(); window.scrollTo(0, 0); notesPage(full || "menu"); return; }
+  if (!SUBS[sid]) { useSubject(""); renderTop(); if (full === "backup") backupPage(); else if (full === "config" && typeof cfgPage === "function") cfgPage(); else if (full === "notas") favPage(); else if (full === "revisao") srReview(); else if (full === "colecao") crdAlbum(); else if (full === "plantao") plantao(); else if (full === "diagnostico") diagnostico(); else if (/^flash(\/|$)/.test(full)) fcPage(full.slice(6)); else if (/^faculdade(\/|$)/.test(full) && typeof tfPage === "function") tfPage(full.slice(10)); else if (/^treino(\/|$)/.test(full)) treino(full.slice(7)); else menu(); window.scrollTo(0, 0); notesPage(full || "menu"); return; }
   useSubject(sid); useBank(/^(residencia|rq\/)/.test(k) ? "res" : "of"); renderTop();
   notesPage(full);
   let m;
@@ -2274,11 +2429,11 @@ function makeBar() {
   let handler = null;
   btn.addEventListener("click", () => handler && !btn.disabled && handler());
   return {
-    set(label, fn, enabled = true) { btn.textContent = label; handler = fn; btn.disabled = !enabled; },
+    set(label, fn, enabled = true) { btn.replaceChildren(h("span", { class: "bl" }, label)); handler = fn; btn.disabled = !enabled; },
     enable(v) { btn.disabled = !v; },
     feedback(kind, head, html) {
       bar.className = "actionbar" + (kind ? " " + kind : "");
-      hapt(kind); if (kind === "ok") SFX.play(/seguidas/.test(head || "") ? "combo" : "ok"); else if (kind === "no") SFX.play("no");
+      hapt(kind); if (kind === "ok") SFX.play((typeof jgFireSnd === "function" && jgFireSnd()) || (/seguidas/.test(head || "") ? "combo" : "ok")); else if (kind === "no") SFX.play("no");
       fb.replaceChildren(); if (head || html) fb.append(h("b", { class: "h" }, head || ""), html ? h("span", { html }) : null);
     },
     clear() { bar.className = "actionbar"; fb.replaceChildren(); },
@@ -2288,6 +2443,7 @@ function makeBar() {
 }
 function keys(bar, optsGetter) {
   const fn = e => {
+    if (document.querySelector(".tr-modal")) return;
     if (e.target.isContentEditable || (e.target.closest && e.target.closest(".note, .hl-pop"))) return;
     if (e.target.tagName === "INPUT" && e.key !== "Enter") return;
     if (e.key === "Enter") { if (e.target.tagName === "BUTTON") return; e.preventDefault(); bar.click(); return; }
@@ -2299,7 +2455,7 @@ function keys(bar, optsGetter) {
 }
 
 function play(n, opts) {
-  cleanup();
+  cleanup(); qxGuard();
   opts = opts || {};
   if (opts.at == null && !opts.run && !opts.fresh && runAsk(n, opts)) return;
   const RUN = opts.run ? runGet(n) : null;
@@ -2318,7 +2474,7 @@ function play(n, opts) {
   const bar = makeBar();
   let optsRef = null;
   keys(bar, () => optsRef);
-  swipeNav(() => { if (finished) return; if (!bar.btn.disabled) { dir = 1; bar.btn.click(); dir = 0; } else if (pos < far) { dir = 1; jump(pos + 1); } }, () => { if (!finished && pos > 0 && pos <= far) { dir = -1; jump(pos - 1); } });
+  swipeNav(() => { if (finished) return; if (!bar.btn.disabled && qxSwipeOk(bar.btn)) { dir = 1; bar.btn.click(); dir = 0; } else if (pos < far) { dir = 1; jump(pos + 1); } }, () => { if (!finished && pos > 0 && pos <= far) { dir = -1; jump(pos - 1); } });
   swipeTip();
 
   function jump(j) { if (finished || j === pos || j < 0 || j > far) return; dir = dir || (j < pos ? -1 : 1); pos = j; draw(); }
@@ -2329,9 +2485,9 @@ function play(n, opts) {
       return h("i", { class: cls + (can ? " go" : ""), role: can ? "button" : null, tabindex: can ? "0" : null, "aria-label": can ? `Ir para o passo ${j + 1}` : null, title: can ? `Ir para o passo ${j + 1}` : null,
         onclick: can ? () => jump(j) : null, onkeydown: can ? e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); jump(j); } } : null });
     }));
-    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Sair da lição", onclick: () => go("l" + n) }, "×"), segs, h("span", { class: "combo" }, combo >= 3 ? `${combo} seguidas` : ""));
+    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Sair da lição", onclick: () => qxAsk(() => go("l" + n), "lesson") }, "×"), segs, h("span", { class: "combo" }, combo >= 3 ? `${combo} seguidas` : ""));
   }
-  function next() { seen.add(pos); pos++; if (pos > far) far = pos; if (pos >= queue.length) finish(); else { runSave(); draw(); } }
+  function next() { qxActed(); seen.add(pos); pos++; if (pos > far) far = pos; if (pos >= queue.length) finish(); else { runSave(); draw(); } }
   function draw() {
     drawTop(); bar.clear(); optsRef = null;
     const q = queue[pos], step = L.steps[q.i], me = pos, review = seen.has(pos);
@@ -2340,7 +2496,7 @@ function play(n, opts) {
       setOpts(o) { optsRef = o; },
       grade(ok, explainHtml, extraHead) {
         if (review) { bar.feedback(ok ? "ok" : "no", extraHead || (ok ? "Isso!" : "Ainda não"), explainHtml); bar.set("Continuar", next); bar.btn.focus(); return; }
-        seen.add(me); jgHit(ok);
+        seen.add(me); qxActed(); jgHit(ok);
         const firstTry = !q.retry; if (firstTry) srsMark(`L:${SID}:${n}:${q.i}`, ok);
         if (firstTry) S.graded++;
         let gain = 0;
@@ -2374,7 +2530,7 @@ function play(n, opts) {
   let finished = false;
   function finish() {
     if (finished) return;
-    finished = true;
+    finished = true; qxDone();
     bar.clear();
     if (partial) {
       drawTop(); SFX.play("done");
@@ -2612,21 +2768,21 @@ function prova(mi) {
   const m = MODS[mi];
   const pool = shuffle(provaPool(mi, true));
   const qs = pool.slice(0, 10);
-  bossStart(mi, qs.length);
+  bossStart(mi, qs.length); qxGuard();
   if (!qs.length) { mount(h("div", { class: "sheet intro" }, h("h1", null, "Prova bloqueada"), h("p", null, "Conclua lições deste tema para liberar a prova."), h("div", { class: "row-btns" }, h("button", { class: "btn pri", onclick: () => go("") }, "Voltar")))); return; }
   let k = 0, ok = 0;
   const top = h("div", { class: "ptop" }), stage = h("div");
   mount(h("div", { class: "player" }, top, stage));
   const bar = makeBar();
-  let optsRef = null; keys(bar, () => optsRef);
-  function drawTop() { top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Sair da prova", onclick: () => go("") }, "×"), h("div", { class: "segs" }, qs.map((q, j) => h("i", { class: j < k ? "on" : j === k ? "cur" : "" }))), h("span", { class: "combo" }, `${ok} acertos`)); bossPaint(top, mi); }
+  let optsRef = null; keys(bar, () => optsRef); qxSwipe(bar);
+  function drawTop() { top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Sair da prova", onclick: () => qxAsk(() => go(""), "prova") }, "×"), h("div", { class: "segs" }, qs.map((q, j) => h("i", { class: j < k ? "on" : j === k ? "cur" : "" }))), h("span", { class: "combo" }, `${ok} acertos`)); bossPaint(top, mi); }
   function draw() {
     if (k >= qs.length) return end();
     drawTop(); bar.clear(); optsRef = null;
     const q = qs[k];
     const api = {
       bar, retry: false, setOpts(o) { optsRef = o; },
-      grade(good, html) { jgHit(good); if (good) { ok++; addXP(6, bar.btn); } bossHit(good); bar.feedback(good ? "ok" : "no", good ? "Isso!" : "Não foi", html + ` <span class="muted">(Lição ${q.n}: ${title(byN[q.n])})</span>`); drawTop(); bar.set(k + 1 < qs.length && !bossOver() ? "Próxima" : "Ver resultado", () => { k++; if (bossOver()) k = qs.length; draw(); }); bar.btn.focus(); },
+      grade(good, html) { qxActed(); jgHit(good); if (good) { ok++; addXP(6, bar.btn); } bossHit(good); bar.feedback(good ? "ok" : "no", good ? "Isso!" : "Não foi", html + ` <span class="muted">(Lição ${q.n}: ${title(byN[q.n])})</span>`); drawTop(); bar.set(k + 1 < qs.length && !bossOver() ? "Próxima" : "Ver resultado", () => { k++; if (bossOver()) k = qs.length; draw(); }); bar.btn.focus(); },
       info() {}, cont() {}
     };
     const node = renderStep(q.st, api, q.n, 0);
@@ -2636,7 +2792,7 @@ function prova(mi) {
   let ended = false;
   function end() {
     if (ended) return;
-    ended = true;
+    ended = true; qxDone();
     bar.clear(); drawTop(); bar.set("Voltar à apostila", () => go(""));
     const pct = Math.round(ok / qs.length * 100);
     const prev = P.mods[mi] || 0; P.mods[mi] = Math.max(prev, pct); save();
@@ -2778,18 +2934,19 @@ function pickRound(pool, n) {
   return shuffle(pool).slice(0, n);
 }
 function qPlay(list, back) {
-  cleanup();
+  cleanup(); qxGuard();
   let k = 0;
   const res = [];
   const top = h("div", { class: "ptop" }), stage = h("div");
   mount(h("div", { class: "player" }, top, stage));
   const bar = makeBar();
-  let optsRef = null; keys(bar, () => optsRef);
+  let optsRef = null; keys(bar, () => optsRef); qxSwipe(bar);
   function drawTop() {
-    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Encerrar a rodada", onclick: () => res.length ? qEnd(list, res, back) : go(back ? back.hash : qHome()) }, "×"),
+    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Encerrar a rodada", onclick: () => qxAsk(() => res.length ? qEnd(list, res, back) : go(back ? back.hash : qHome()), "round") }, "×"),
       list.length <= 40 ? h("div", { class: "segs", "aria-label": `Questão ${k + 1} de ${list.length}` }, list.map((q, j) => h("i", { class: j < res.length ? (res[j].ok ? "on" : "no") : j === k ? "cur" : "" })))
         : h("div", { class: "qprog" }, h("span", { class: "bar" }, h("i", { style: { width: (res.length / list.length * 100) + "%" } })), h("span", { class: "mono" }, `${Math.min(k + 1, list.length)}/${list.length}`)),
       h("span", { class: "combo" }, `${res.filter(r => r.ok).length}/${res.length}`));
+    qxProgSet(res.length, list.length);
   }
   function draw() {
     if (k >= list.length) return qEnd(list, res, back);
@@ -2807,8 +2964,8 @@ function qPlay(list, back) {
       const st = P.q[q.id] = Object.assign({ n: 0, ok: 0, last: null }, P.q[q.id]);
       st.n++; if (ok) st.ok++; st.last = ok ? 1 : 0;
       touchDay(); save();
-      if (ok) addXP(6, bar.btn);
-      res.push({ q, ok }); srsMark(`Q:${SID}:${q.id}`, ok); jgHit(ok);
+      qxActed(); jgHit(ok); if (ok) addXP(6, bar.btn);
+      res.push({ q, ok }); srsMark(`Q:${SID}:${q.id}`, ok);
       const right = q.ans.map(a => q.opts[a]).join(" <i>ou</i> ");
       expBox.replaceChildren(h("div", { class: "exp-card" + (ok ? " ok" : " no") },
         h("b", { class: "h" }, ok ? "Correta" : "Resposta correta:"), ok ? null : h("p", { class: "ans", html: right }),
@@ -2834,6 +2991,7 @@ function qPlay(list, back) {
       q.img && QIM[q.img] ? h("img", { class: "qimg", src: QIM[q.img], alt: "Figura da questão" }) : null,
       q.fig && !q.img ? h("p", { class: "fig-note" }, "A figura citada no enunciado não veio no PDF original. Veja a nota após responder.") : null,
       qTip(), opts, expBox));
+    qxDecor(stage.firstChild, { k, n: list.length, done: res.length, area: isRes() && q._a ? q._a[0] : null });
     bar.set("Escolha uma alternativa", null, false);
     notesPage(`${SID}/${isRes() ? "rq" : "q"}/${q.id}`);
     window.scrollTo(0, 0);
@@ -3708,6 +3866,13 @@ const SFX = (() => {
     key(t) { tone(540 + Math.random() * 70, t, .032, { type: "square", vol: .028 }); },
     keyhi(t) { tone(880 + Math.random() * 60, t, .04, { type: "square", vol: .034 }); tone(1760, t, .03, { type: "triangle", vol: .03 }); },
     kp(t) { tone(1568, t, .2, { vol: .07 }); tone(2093, t + .05, .26, { vol: .06 }); },
+    fire1(t) { tone(784, t, .12, { type: "triangle", vol: .21 }); tone(1175, t + .07, .16, { type: "triangle", vol: .21 }); tone(1568, t + .14, .34, { type: "triangle", vol: .2 }); noise(t, .38, { f: 900, to: 3800, q: .7, vol: .07, att: .02 }); },
+    fire2(t) { arp(t, [880, 1109, 1319, 1760], .055, .26, { type: "triangle", vol: .19 }); tone(1760, t + .22, .45, { type: "sawtooth", vol: .045 }); tone(2637, t + .26, .42, { vol: .07 }); noise(t, .48, { f: 1200, to: 5200, q: .8, vol: .08, att: .02 }); },
+    fire3(t) { tone(110, t, .5, { vol: .26, to: 55 }); arp(t, [523, 659, 784, 1047, 1319], .05, .3, { type: "square", vol: .055 }); arp(t + .02, [523, 659, 784, 1047, 1319], .05, .32, { type: "triangle", vol: .16 }); tone(1568, t + .27, .6, { type: "sawtooth", vol: .05 }); noise(t, .62, { f: 600, to: 6000, q: .6, vol: .1, att: .03 }); },
+    fire4(t) { tone(82, t, .75, { vol: .32, to: 41 }); noise(t, .85, { f: 400, to: 8000, q: .5, vol: .11, att: .04 }); arp(t, [523, 784, 1047, 1319, 1568, 2093], .045, .3, { type: "square", vol: .055 }); arp(t + .01, [523, 784, 1047, 1319, 1568, 2093], .045, .34, { type: "triangle", vol: .15 }); [1047, 1319, 1568].forEach(f => tone(f, t + .3, .85, { type: "sawtooth", vol: .035 })); arp(t + .34, [2637, 3136, 3520, 4186], .04, .22, { vol: .05 }); },
+    charge(t) { tone(220, t, .32, { type: "sawtooth", vol: .05, to: 880 }); noise(t, .3, { f: 600, to: 4000, q: 2, vol: .06, att: .05 }); tone(1760, t + .3, .14, { type: "triangle", vol: .12 }); },
+    lose(t) { tone(392, t, .14, { type: "square", vol: .06, to: 330 }); tone(262, t + .12, .34, { type: "square", vol: .06, to: 165 }); noise(t + .05, .25, { f: 300, q: .7, vol: .08 }); },
+    fizz(t) { noise(t, .5, { f: 3000, to: 300, q: .6, vol: .08, att: .01 }); tone(220, t, .3, { vol: .06, to: 110 }); },
     reveal(t) { noise(t, .22, { f: 500, to: 3200, q: 1, vol: .07, att: .04 }); tone(523, t + .05, .16, { type: "triangle", vol: .1, to: 1046 }); }
   };
   const last = {};
@@ -3961,6 +4126,7 @@ const SYNC = (() => {
       if (k === SR_KEY) return JSON.stringify(srMerge(srClean(JSON.parse(L)) || srDef(), srClean(JSON.parse(R)) || srDef()));
       if (k === J3_KEY) return JSON.stringify(j3Merge(j3Clean(JSON.parse(L)) || j3Def(), j3Clean(JSON.parse(R)) || j3Def()));
       if (k === FC_KEY) return JSON.stringify(fcMerge(fcClean(JSON.parse(L)) || fcDef(), fcClean(JSON.parse(R)) || fcDef()));
+      if (typeof TF_KEY !== "undefined" && k === TF_KEY) return JSON.stringify(tfMerge(tfClean(JSON.parse(L)) || tfDef(), tfClean(JSON.parse(R)) || tfDef()));
       if (k === TR_KEY) return JSON.stringify(trMerge(trClean(JSON.parse(L)) || trDef(), trClean(JSON.parse(R)) || trDef()));
       const a = cleanP(JSON.parse(L)), b = cleanP(JSON.parse(R));
       if (!a) return R; if (!b) return L;
@@ -4558,7 +4724,7 @@ function trStart(pool, n) {
 }
 function trPlay(list, cfg) {
   cleanup();
-  TRLIVE = true; CLEAN.push(() => { TRLIVE = false; });
+  TRLIVE = true; CLEAN.push(() => { TRLIVE = false; }); qxGuard();
   const exam = cfg.mode === "exam";
   const S = list.map(q => ({ q, ord: shuffle(q.opts.map((o, i) => i)), pick: null, ok: null, ms: 0, done: false, to: false }));
   let k = 0, t0 = performance.now(), qStart = performance.now(), ended = false;
@@ -4568,7 +4734,7 @@ function trPlay(list, cfg) {
   const clock = h("span", { class: "tr-clock mono", "aria-live": "off" });
   mount(h("div", { class: "player tr-player" }, top, pal, stage));
   const bar = makeBar();
-  let optsRef = null; keys(bar, () => optsRef);
+  let optsRef = null; keys(bar, () => optsRef); qxSwipe(bar);
   const tick = setInterval(() => { if (!ended) drawClock(); }, 250);
   CLEAN.push(() => clearInterval(tick));
   // tempo da questão só corre com a aba visível
@@ -4590,18 +4756,18 @@ function trPlay(list, cfg) {
   }
   function drawTop() {
     const answered = S.filter(s => s.pick != null || s.to).length, right = S.filter(s => s.done && s.ok).length;
-    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Encerrar a sessão", onclick: () => { if (!answered) { ended = true; location.hash = "treino"; return; } trConfirmEnd(finish); } }, "×"),
+    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Encerrar a sessão", onclick: () => { if (!answered) { ended = true; if (location.hash.slice(1) === "treino") route(); else location.hash = "treino"; return; } trConfirmEnd(finish); } }, "×"),
       S.length <= 40 ? h("div", { class: "segs", "aria-label": `Questão ${k + 1} de ${S.length}` }, S.map((s, j) => h("i", { class: exam ? (s.pick != null ? "on ans" : j === k ? "cur" : "") : (s.done ? (s.ok ? "on" : "no") : j === k ? "cur" : "") })))
         : h("div", { class: "qprog" }, h("span", { class: "bar" }, h("i", { style: { width: (answered / S.length * 100) + "%" } })), h("span", { class: "mono" }, `${k + 1}/${S.length}`)),
       clock, exam ? h("span", { class: "combo" }, `${answered}/${S.length}`) : h("span", { class: "combo" }, `${right}/${S.filter(s => s.done).length}`));
-    drawClock();
+    drawClock(); qxProgSet(answered, S.length);
     if (free) pal.replaceChildren(...S.map((s, j) => h("button", { class: (s.pick != null ? "ans" : "") + (j === k ? " cur" : "") + (isFav(s.q.id) ? " fav" : ""), "aria-label": `Ir para a questão ${j + 1}`, onclick: () => { goTo(j); } }, String(j + 1))));
   }
   function goTo(j) { if (j === k) return; S[k].ms += elapsedQ(); k = j; qStart = performance.now(); draw(); }
   function timeout() {
     const s = S[k]; if (s.done || s.to) return;
     s.to = true; s.ms = qLimit;
-    if (!exam) { s.ok = false; s.done = true; trRecord(s.q, false, s.ms); reveal(null); bar.feedback("no", "Tempo esgotado", "A correta está em verde; o comentário está logo acima."); bar.set(k + 1 < S.length ? "Próxima questão" : "Ver resultado", next); drawTop(); }
+    if (!exam) { s.ok = false; s.done = true; qxActed(); trRecord(s.q, false, s.ms); reveal(null); bar.feedback("no", "Tempo esgotado", "A correta está em verde; o comentário está logo acima."); bar.set(k + 1 < S.length ? "Próxima questão" : "Ver resultado", next); drawTop(); }
     else { if (s.pick == null) s.ok = false; toast("Tempo da questão esgotado."); next(); }
   }
   let reveal = () => {};
@@ -4615,7 +4781,7 @@ function trPlay(list, cfg) {
       hl: `tr:${q.id}`, sel: exam ? s.pick : null, cut: s.cut,
       onCut: c => { s.cut = c; },
       onSel: oi => {
-        if (exam) { s.pick = oi; s.ok = oi == null ? null : q.ans.includes(oi); examBar(); drawTop(); return; }
+        if (exam) { s.pick = oi; s.ok = oi == null ? null : q.ans.includes(oi); if (oi != null) qxActed(); examBar(); drawTop(); return; }
         if (oi == null) bar.set("Escolha uma alternativa", null, false); else bar.set("Confirmar resposta", () => pick(board.sel));
       }
     });
@@ -4635,7 +4801,7 @@ function trPlay(list, cfg) {
     };
     function pick(oi) {
       if (s.done || exam || oi == null) return;
-      s.pick = oi; s.ok = q.ans.includes(oi); s.ms = elapsedQ(); s.done = true;
+      s.pick = oi; s.ok = q.ans.includes(oi); s.ms = elapsedQ(); s.done = true; qxActed();
       trRecord(q, s.ok, s.ms);
       reveal(oi);
       bar.feedback(s.ok ? "ok" : "no", s.ok ? "Isso!" : "Não foi dessa vez", s.ok ? "Leia o comentário logo acima." : "A correta está em verde; o comentário está logo acima.");
@@ -4653,6 +4819,7 @@ function trPlay(list, cfg) {
       q.fig ? h("p", { class: "fig-note" }, "A figura citada no enunciado não veio no PDF original. Veja a nota após responder.") : null,
       qTip(exam), opts, expBox,
       exam ? h("div", { class: "row-btns tr-nav" }, free ? h("button", { class: "btn ghost", disabled: k === 0 || null, onclick: () => goTo(k - 1) }, "← Anterior") : null, h("button", { class: "btn ghost", disabled: k + 1 >= S.length || null, onclick: () => free ? goTo(k + 1) : next() }, "Pular →")) : null));
+    qxDecor(stage.firstChild, { k, n: S.length, done: S.filter(x => x.pick != null || x.to).length, area: q._a && q._a[0] });
     if (s.done && !exam) { reveal(s.pick); bar.set(k + 1 < S.length ? "Próxima questão" : "Ver resultado", next); }
     else if (exam) examBar();
     else bar.set("Escolha uma alternativa", null, false);
@@ -4664,7 +4831,8 @@ function trPlay(list, cfg) {
     if (ended) return; ended = true;
     if (exam) {
       S[k].ms += S[k].to ? 0 : elapsedQ();
-      S.forEach(s => { if (s.pick != null) { s.done = true; trRecord(s.q, s.ok, s.ms); } else if (s.to) trRecord(s.q, false, s.ms || qLimit); });
+      window.JG_BULK = true;
+      try { S.forEach(s => { if (s.pick != null) { s.done = true; trRecord(s.q, s.ok, s.ms); } else if (s.to) trRecord(s.q, false, s.ms || qLimit); }); } finally { window.JG_BULK = false; }
     }
     const done = S.filter(s => s.done), ok = done.filter(s => s.ok).length, ms = done.reduce((a, s) => a + s.ms, 0);
     const T = trGet(); T.hist.push({ t: Date.now(), n: done.length, ok, ms, tot: S.length, mode: cfg.mode, time: cfg.time }); T.hist = T.hist.slice(-40); trSave();
@@ -4884,7 +5052,7 @@ function mcBoard(s, api, onConfirm, pickCls) {
   const idle = () => api.bar.set("Escolha uma opção", null, false);
   const board = qBoard({ opts: s.o, ans: [s.c] }, ord, {
     pickCls, bet: !pickCls,
-    onSel: oi => oi == null ? idle() : api.bar.set("Confirmar resposta", () => { const v = board.sel; if (v == null) return; if (!(pickCls === "picked" && jgSuspense(s, v, api, board))) { board.lock(v); onConfirm(v); } })
+    onSel: oi => oi == null ? idle() : api.bar.set("Confirmar resposta", () => { const v = board.sel; if (v == null) return; qxActed(); if (!(pickCls === "picked" && jgSuspense(s, v, api, board))) { board.lock(v); onConfirm(v); } })
   });
   api.setOpts(board.rows);
   idle();
@@ -5081,7 +5249,7 @@ const ICO_SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 let JG_RAW = false, JG_PEND = null, JG_MUL = 1, JG_FEVER = 0, JG_RUN = 0;
 const jgFever = () => Date.now() < JG_FEVER;
 const jgBoost = () => Date.now() < (jg().boost || 0);
-function jgXP(n) {
+function jgXP_v1(n) {
   JG_MUL = 1;
   if (JG_RAW) return n;
   let m = 1;
@@ -5104,7 +5272,7 @@ function jgAddXP(sid, n) {   /* XP de recompensa (sem multiplicador), na matéri
 
 /* ----- aposta de confiança ----- */
 const BETS = [["s", "Tenho certeza", 2], ["a", "Acho que sim", 1], ["c", "Chute", 0.5]];
-function jgBoardEl(el, o) {
+function jgBoardEl_v1(el, o) {
   if (!o.bet) return el;
   let bet = "a";
   const row = h("div", { class: "jg-bet", hidden: true, role: "radiogroup", "aria-label": "Quanta certeza você tem?" },
@@ -5117,7 +5285,7 @@ function jgBoardEl(el, o) {
   o._bet = () => bet; o._betRow = row;
   return h("div", { class: "jg-board" }, el, row);
 }
-function jgBetLock(o, picked, q) {
+function jgBetLock_v1(o, picked, q) {
   if (!o.bet || !o._bet) return;
   const k = o._bet(), m = BETS.find(b => b[0] === k)[2], ok = q.ans.includes(picked);
   o._betRow.querySelectorAll("button").forEach(b => b.disabled = true);
@@ -5132,7 +5300,7 @@ function jgBetLock(o, picked, q) {
 
 /* ----- acertos em sequência: combo em brasa (5 seguidas = XP em dobro por 60 s) ----- */
 let JG_FT = 0;
-function jgHit(ok, src) {
+function jgHit_v1(ok, src) {
   if (src !== "tr") {
     JG_RUN = ok ? JG_RUN + 1 : 0;
     if (ok && JG_RUN >= 5 && !jgFever()) {
@@ -5146,7 +5314,7 @@ function jgHit(ok, src) {
   if (src === "tr") jgEv("tr", 1);
   jgEv("q", 1);
 }
-function jgFeverPaint() {
+function jgFeverPaint_v1() {
   clearTimeout(JG_FT);
   let pill = document.getElementById("jg-fever");
   const on = jgFever();
@@ -5436,25 +5604,26 @@ function srCard() {
 
 /* ----- o feed ----- */
 function srReview() {
-  cleanup();
+  cleanup(); qxGuard();
   if (typeof TRLIVE !== "undefined") { TRLIVE = true; CLEAN.push(() => { TRLIVE = false; }); }
   const s = sr(), day = srToday();
   const top = h("div", { class: "ptop" }), stage = h("div", { class: "sr-stage" });
   mount(h("div", { class: "player sr-player" }, top, stage));
   const bar = makeBar();
-  let optsRef = null; keys(bar, () => optsRef);
+  let optsRef = null; keys(bar, () => optsRef); qxSwipe(bar);
   let ty = null;
   const ts = e => { ty = e.touches && e.touches[0] ? e.touches[0].clientY : null; };
   const te = e => { if (ty == null) return; const dy = (e.changedTouches[0].clientY - ty); ty = null; if (dy < -70 && !bar.btn.disabled && /Próximo|Ver o resultado/.test(bar.btn.textContent)) bar.click(); };
   document.addEventListener("touchstart", ts, { passive: true }); document.addEventListener("touchend", te);
   CLEAN.push(() => { document.removeEventListener("touchstart", ts); document.removeEventListener("touchend", te); });
   function drawTop() {
-    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Sair da revisão", onclick: () => { useSubject(""); location.hash = ""; } }, "×"),
+    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Sair da revisão", onclick: () => qxAsk(() => { useSubject(""); location.hash = ""; }, "review") }, "×"),
       h("div", { class: "qprog" }, h("span", { class: "bar" }, h("i", { style: { width: (day.keys.length ? day.k / day.keys.length * 100 : 100) + "%" } })), h("span", { class: "mono" }, `${Math.min(day.k + 1, day.keys.length)}/${day.keys.length}`)),
       h("span", { class: "combo" }, `${day.ok} certos`));
   }
   function next() { day.k++; srSave(); draw(); }
   function finished(card, ok, html) {
+    qxActed();
     if (ok) day.ok++;
     srSave();
     if (typeof jgEv === "function") jgEv("srs", 1);
@@ -5503,7 +5672,7 @@ function srReview() {
     window.scrollTo(0, 0);
   }
   function end() {
-    useSubject(""); renderTop();
+    qxDone(); useSubject(""); renderTop();
     bar.clear(); bar.set("Voltar ao menu", () => { location.hash = ""; });
     const pct = day.keys.length ? Math.round(day.ok / day.keys.length * 100) : 0;
     SFX.play(pct >= 80 ? "win" : "done"); if (pct >= 80 && day.keys.length >= 5) burst(); if (day.keys.length >= 20) if (typeof onAuto === "function") onAuto();
@@ -6091,6 +6260,7 @@ function gmArena() {
         h("button", { class: "gm-play sm", type: "button", onclick: () => { location.hash = "flash"; } }, h("span", { class: "gm-play-ic", html: GMI.play }), "Revisar"),
         h("button", { class: "gm-ghost", type: "button", onclick: () => fcEditor(null, () => route()) }, "Criar flashcard"))));
   }
+  if (typeof tfFeat === "function") { const f = tfFeat(); if (f) out.push(f); }
   if (typeof TB !== "undefined" && TB.length) {
     const g = trAgg(), solved = Object.keys(trGet().q).filter(id => TBI[id] != null).length, p = pctOf(g);
     out.push(h("section", { class: "gm-feat" },
@@ -6745,6 +6915,7 @@ function kbSpace() {
   const b = kbBar(); if (b) b.click();
 }
 function kbBack() {
+  { const m = document.querySelector(".tr-modal"); if (m) { m.remove(); return; } }
   const x = document.querySelector("#app .ptop .xbtn"); if (x) { kbQuiet(x); return; }
   const gb = document.querySelector("#app .gm-head .gm-back"); if (gb) { kbQuiet(gb); return; }
   const tabs = document.querySelectorAll("#app .gm-nav .gm-tab");
@@ -6790,7 +6961,7 @@ function kbKey(e) {
     if (KB_SEL) kbSet(null);
     stop(); kbBack(); return;
   }
-  if (document.querySelector(".fc-modal")) return;
+  if (document.querySelector(".fc-modal, .tr-modal")) return;
   if (/^[1-9]$/.test(k)) {
     const tabs = document.querySelectorAll("#app .gm-nav .gm-tab"), i = +k - 1;
     if (!tabs.length || !tabs[i]) return;                               // nas lições, os números continuam escolhendo a alternativa
@@ -6986,6 +7157,7 @@ function cfgPage() {
       cfgCard(CFG_ICO.read, "Leitura e metas",
         cfgRow("Velocidade do texto", "Como o texto das lições aparece a cada toque.", cfgSeg([["lenta", "Lenta"], ["normal", "Normal"], ["rapida", "Rápida"], ["inst", "De uma vez"]], CFG.tw, "Velocidade do texto", v => cfgSet("tw", v)), "cfg-wide"),
         cfgRow("Meta diária de XP", "O marcador do topo enche quando você chega nela.", cfgSeg([[30, "30"], [60, "60"], [100, "100"], [150, "150"]], CFG.goal, "Meta diária de XP", v => { cfgSet("goal", v); renderTop(); }), "cfg-wide")),
+      typeof qxCfgCard === "function" ? qxCfgCard() : null,
       cfgCard(CFG_ICO.move, "Movimento",
         cfgRow("Reduzir animações", SYS_RM ? "O seu aparelho já pede menos movimento (nas configurações de acessibilidade dele), então elas já estão reduzidas." : "Tira os balanços, brilhos, confetes e deslizes.", (() => { const b = cfgSwitch(CFG.motion || SYS_RM, "Reduzir animações", v => cfgSet("motion", v)); if (SYS_RM) b.disabled = true; return b; })()),
         cfgRow("Deslizar ao tocar nas abas", "Desligado, tocar num ícone da barra de baixo troca a aba na hora. Arrastar para os lados sempre desliza.", cfgSwitch(CFG.tabAnim, "Deslizar ao tocar nas abas", v => cfgSet("tabAnim", v)))),
@@ -6993,7 +7165,8 @@ function cfgPage() {
       cfgCard(CFG_ICO.data, "Dados",
         cfgRow("Backup do progresso", lastBackupText(), h("button", { class: "btn", type: "button", onclick: () => { location.hash = "backup"; } }, "Abrir")),
         typeof onCfgRow === "function" ? onCfgRow() : null,
-        cfgRow("Restaurar as configurações", "Volta tudo desta tela ao padrão. O progresso não é apagado.", resetBtn))));
+        cfgRow("Restaurar as configurações", "Volta tudo desta tela ao padrão. O progresso não é apagado.", resetBtn),
+        typeof qxWipeRow === "function" ? qxWipeRow() : null)));
 }
 
 function jgCheckCard(sent, ans, dis, anchor) {
@@ -7371,6 +7544,823 @@ function onSection() {
   }
   paint();
   return sec;
+}
+
+/* ---------- TREINO PARA A FACULDADE (só entra com FACULDADE = True no refactor_multimateria.py) ----------
+   Sessões só com as questões oficiais das matérias (SUB.qs), várias matérias ao mesmo tempo. A tela segue a do
+   Treino para a Residência, trocando grande área → especialidade → tema por matéria → tema → assunto (lição).
+   Cada resposta conta no progresso da própria matéria (P.q, XP e Revisão do dia), como na tela de questões dela:
+   durante a sessão, a matéria da questão vira a matéria aberta (useSubject), como faz a Revisão do dia.
+   Filtros, marcadas e histórico: localStorage "apostila.v1.facul" (sincroniza; junção em tfMerge). */
+const TF_KEY = keyOf("facul");
+const TFB = [], TFI = {}, TFMOD = {}, TFLES = {}, TFSH = {}, TFDOCS = {};
+ORDER.forEach(sid => {
+  const S = SUBS[sid]; if (!S || !S.qs || !S.qs.length) return;
+  const mods = [], mi = {}, les = {};
+  S.sheets.forEach(s => { let i = mods.indexOf(s.theme); if (i < 0) { mods.push(s.theme); i = mods.length - 1; } mi[s.n] = i + 1; (les[i + 1] = les[i + 1] || []).push(s.n); TFSH[sid + ":" + s.n] = s; });
+  TFMOD[sid] = mi; TFLES[sid] = les;
+  TFDOCS[sid] = [...new Set([...S.qs.map(q => q.doc), ...S.qs.flatMap(q => (q.also || []).map(a => a.doc))])];
+  S.qs.forEach((q, i) => { const k = sid + ":" + q.id; TFI[k] = TFB.length; TFB.push({ k, sid, q, i }); });
+});
+const TFSUBS = ORDER.filter(sid => TFMOD[sid]);
+const tfOrd = sid => TFSUBS.indexOf(sid);
+
+/* ----- guardado ----- */
+const tfDef = () => ({ v: 1, t: 0, pr: null, fav: {}, hist: [] });
+function tfClean(raw) {
+  const obj = v => !!v && typeof v === "object" && !Array.isArray(v), num = v => typeof v === "number" && isFinite(v) && v >= 0;
+  if (!obj(raw)) return null;
+  const t = tfDef();
+  if (num(raw.t)) t.t = raw.t;
+  if (obj(raw.pr)) t.pr = raw.pr;
+  if (obj(raw.fav)) for (const [k, v] of Object.entries(raw.fav)) if (typeof v === "number" && isFinite(v)) t.fav[k] = v;
+  if (Array.isArray(raw.hist)) t.hist = raw.hist.filter(x => obj(x) && num(x.t) && num(x.n) && num(x.ok)).slice(-40);
+  return t;
+}
+function tfMerge(a, b) {
+  const r = tfDef();
+  r.t = Math.max(a.t || 0, b.t || 0);
+  r.pr = (a.t || 0) >= (b.t || 0) ? (a.pr || b.pr) : (b.pr || a.pr);
+  for (const k of new Set([...Object.keys(a.fav), ...Object.keys(b.fav)])) { const x = a.fav[k] || 0, y = b.fav[k] || 0; r.fav[k] = Math.abs(y) > Math.abs(x) ? y : x; }
+  const seen = new Set();
+  r.hist = [...a.hist, ...b.hist].filter(x => { if (seen.has(x.t)) return false; seen.add(x.t); return true; }).sort((x, y) => x.t - y.t).slice(-40);
+  return r;
+}
+function tfGet() { try { return tfClean(JSON.parse(localStorage.getItem(TF_KEY))) || tfDef(); } catch (e) { return tfDef(); } }
+function tfPut(T) { T.t = Date.now(); try { localStorage.setItem(TF_KEY, JSON.stringify(T)); } catch (e) { toast("Sem espaço neste navegador para salvar o treino."); } }
+const tfIsFav = (T, k) => (T.fav[k] || 0) > 0;
+const TPR0 = () => ({ subs: [], themes: [], les: [], docs: [], st: "all", nofig: false, n: 20, time: "free", tq: 180, tt: 3600, mode: "study", order: "rand" });
+const tfPr = T => (T.pr = Object.assign(TPR0(), T.pr || {}));
+
+/* ----- progresso das matérias (as respostas moram em P.q de cada uma) ----- */
+function tfPS() { const o = {}; TFSUBS.forEach(id => { o[id] = SUB && SID === id ? P : loadP(id); }); return o; }
+const tfSt = (PS, it) => PS[it.sid].q[it.q.id] || { n: 0, ok: 0, last: null };
+function tfStOk(PS, T, it, f) {
+  const s = tfSt(PS, it);
+  return f === "all" ? true : f === "new" ? !s.n : f === "done" ? s.n > 0 : f === "right" ? s.last === 1 : f === "wrong" ? s.last === 0 : f === "everwrong" ? s.n > s.ok : f === "fav" ? tfIsFav(T, it.k) : true;
+}
+function tfAgg(PS) {
+  const sub = {}, th = {};
+  const add = (m, k, s) => { const x = m[k] || (m[k] = { n: 0, ok: 0, q: 0 }); x.n += s.n; x.ok += s.ok; x.q++; };
+  let n = 0, ok = 0, nq = 0;
+  TFB.forEach(it => { const s = PS[it.sid].q[it.q.id]; if (!s || !s.n) return; n += s.n; ok += s.ok; nq++; add(sub, it.sid, s); add(th, it.sid + ":" + it.q.theme, s); });
+  return { n, ok, nq, sub, th };
+}
+const tfThName = t => { const [sid, i] = t.split(":"); return SUBS[sid].qthemes[+i] || "Sem tema"; };
+const tfLesName = l => { const s = TFSH[l]; return s ? `${s.n}. ${title(s)}` : l; };
+const tfLesTheme = l => { const [sid, n] = l.split(":"); return sid + ":" + (TFMOD[sid][n] || 0); };
+const tfDocName = d => d.slice(d.indexOf("|") + 1);
+const tfInDoc = (it, d) => { const c = d.indexOf("|"), sid = d.slice(0, c), doc = d.slice(c + 1); return it.sid === sid && (it.q.doc === doc || (it.q.also || []).some(a => a.doc === doc)); };
+const tfNoFig = q => q.fig && !q.img;
+
+/* matéria → tema → assunto: o nível mais fino escolhido é o que vale (como no Treino para a Residência) */
+function tfTax(pr) {
+  if (!pr.subs.length && !pr.themes.length && !pr.les.length) return null;
+  const les = new Set(pr.les), th = new Set(), subs = new Set();
+  pr.themes.forEach(t => { if (!pr.les.some(l => tfLesTheme(l) === t)) th.add(t); });
+  pr.subs.forEach(sid => { if (!pr.themes.some(t => t.split(":")[0] === sid) && !pr.les.some(l => l.split(":")[0] === sid)) subs.add(sid); });
+  return it => subs.has(it.sid) || th.has(it.sid + ":" + it.q.theme) || (it.q.les || []).some(n => les.has(it.sid + ":" + n));
+}
+function tfFilter(pr, PS, T, skip) {
+  const tax = skip === "tax" ? null : tfTax(pr);
+  const docs = skip === "doc" ? [] : pr.docs;
+  return TFB.filter(it => (!tax || tax(it)) && (!docs.length || docs.some(d => tfInDoc(it, d))) && (skip === "st" || tfStOk(PS, T, it, pr.st)) && (!pr.nofig || !tfNoFig(it.q)));
+}
+
+/* ----- página ----- */
+function tfBrand() { document.documentElement.dataset.sub = "tf"; document.getElementById("brand-sub").textContent = "Treino para a Faculdade"; }
+function tfPage(sub) {
+  tfBrand();
+  CLEAN.push(() => { if (document.documentElement.dataset.sub === "tf") delete document.documentElement.dataset.sub; });
+  const tab = sub === "stats" ? "stats" : sub === "hist" ? "hist" : "setup";
+  const PS = tfPS(), T = tfGet(), g = tfAgg(PS), p = pctOf(g);
+  const tabs = h("nav", { class: "tr-tabs", role: "tablist", "aria-label": "Seções do treino" },
+    [["setup", "Montar sessão", "faculdade"], ["stats", "Estatísticas", "faculdade/stats"], ["hist", "Histórico", "faculdade/hist"]].map(([k, l, hash]) =>
+      h("button", { role: "tab", "aria-selected": String(tab === k), class: tab === k ? "on" : "", onclick: () => { if (location.hash.slice(1) !== hash) location.hash = hash; } }, l)));
+  const hero = h("section", { class: "tr-hero tf-hero" },
+    h("p", { class: "back-link" }, h("button", { class: "link", onclick: goMenu }, "← Todas as matérias")),
+    h("p", { class: "eyebrow" }, "Treino para a Faculdade"),
+    h("h1", null, "Questões oficiais de várias matérias, juntas."),
+    h("div", { class: "tr-hkpis" },
+      h("div", null, h("b", null, fmtN(TFB.length)), "questões oficiais"),
+      h("div", null, h("b", null, fmtN(g.nq)), "já resolvidas"),
+      h("div", null, h("b", { class: "pc " + pctCls(p) }, p == null ? "—" : p + "%"), "de acerto"),
+      h("div", null, h("b", null, String(TFSUBS.length)), "matérias")),
+    tabs);
+  const body = tab === "stats" ? tfStats(PS, T, g) : tab === "hist" ? tfHist(T) : tfSetup(PS, T);
+  mount(hero, body);
+}
+const TF_OPEN = {}, TF_SOPEN = {}, TF_DOPEN = {};
+
+/* ----- montar sessão ----- */
+function tfSetup(PS, T) {
+  const pr = tfPr(T);
+  const wrap = h("div", { class: "tr-setup tf-setup" });
+  const left = h("div", { class: "tr-filters" }), right = h("aside", { class: "tr-side" });
+  const dock = h("div", { class: "actionbar tr-dock" });
+  let lesQ = "";
+  const save = () => tfPut(T);
+  const tog = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+  const chip = (label, on, fn, o = {}) => h("button", { class: "fchip" + (on ? " on" : "") + (o.cls ? " " + o.cls : ""), "aria-pressed": String(!!on), onclick: fn, disabled: o.dis || null, "data-s": o.s || null }, o.sw ? h("span", { class: "sw" }) : null, label, o.c != null ? h("span", { class: "cnt" }, fmtN(o.c)) : null);
+  function sec(id, ttl, summary, content, startOpen) {
+    const d = h("details", { class: "tr-sec", open: startOpen || null, "data-k": id }, h("summary", null, h("span", { class: "t" }, ttl), h("span", { class: "s" }, summary)), h("div", { class: "in" }, content));
+    d.addEventListener("toggle", () => { TF_OPEN[id] = d.open; });
+    if (TF_OPEN[id] != null) d.open = TF_OPEN[id];
+    return d;
+  }
+  function draw() {
+    const pool = tfFilter(pr, PS, T);
+    const base = tfFilter(pr, PS, T, "tax");
+    const cS = {}, cT = {}, cL = {};
+    base.forEach(it => { cS[it.sid] = (cS[it.sid] || 0) + 1; const t = it.sid + ":" + it.q.theme; cT[t] = (cT[t] || 0) + 1; (it.q.les || []).forEach(n => { const l = it.sid + ":" + n; cL[l] = (cL[l] || 0) + 1; }); });
+    // matéria → tema → assunto
+    const selN = pr.subs.length + pr.themes.length + pr.les.length;
+    const taxSum = !selN ? "Todas as matérias" : [pr.subs.length ? `${pr.subs.length} matéria${pr.subs.length > 1 ? "s" : ""}` : "", pr.themes.length ? `${pr.themes.length} tema${pr.themes.length > 1 ? "s" : ""}` : "", pr.les.length ? `${pr.les.length} assunto${pr.les.length > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ");
+    const subRow = h("div", { class: "fchips" },
+      chip("Todas", !selN, () => { pr.subs = []; pr.themes = []; pr.les = []; draw(); }),
+      TFSUBS.map(sid => chip(SUBS[sid].name, pr.subs.includes(sid), () => {
+        pr.subs = tog(pr.subs, sid);
+        if (!pr.subs.includes(sid)) { pr.themes = pr.themes.filter(t => t.split(":")[0] !== sid); pr.les = pr.les.filter(l => l.split(":")[0] !== sid); }
+        draw();
+      }, { c: cS[sid] || 0, s: sid, sw: true, cls: "area" })));
+    const showS = pr.subs.length ? pr.subs : TFSUBS;
+    const thBox = h("div", { class: "tr-esp" }, showS.map(sid => {
+      const ths = SUBS[sid].qthemes.map((n, i) => i).filter(i => i > 0).map(i => sid + ":" + i);
+      const nSel = ths.filter(t => pr.themes.includes(t)).length;
+      const d = h("details", { class: "tr-eg", "data-s": sid, open: (TF_SOPEN[sid] != null ? TF_SOPEN[sid] : pr.subs.includes(sid) || nSel > 0) || null },
+        h("summary", { class: "tr-egh" }, SUBS[sid].name, h("small", null, nSel ? `${nSel} de ${ths.length} escolhido${nSel > 1 ? "s" : ""}` : `${ths.length} temas`)),
+        h("div", { class: "fchips" }, ths.map(t => chip(tfThName(t), pr.themes.includes(t), () => { pr.themes = tog(pr.themes, t); if (!pr.themes.includes(t)) pr.les = pr.les.filter(l => tfLesTheme(l) !== t); draw(); }, { c: cT[t] || 0, dis: !cT[t] && !pr.themes.includes(t) }))));
+      d.addEventListener("toggle", () => { TF_SOPEN[sid] = d.open; });
+      return d;
+    }));
+    const lSearch = h("input", { type: "search", class: "tr-search", placeholder: "Buscar assunto (ex.: pré-eclâmpsia, bronquiolite, delirium)", value: lesQ, "aria-label": "Buscar assunto" });
+    const lList = h("div", { class: "tr-temas" });
+    const nrm = x => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    function drawLes() {
+      const qn = nrm(lesQ.trim());
+      const thList = qn ? TFSUBS.flatMap(sid => Object.keys(TFLES[sid]).map(i => sid + ":" + i)) : pr.themes;
+      const groups = thList.map(t => {
+        const [sid, i] = t.split(":");
+        const ls = (TFLES[sid][i] || []).map(n => sid + ":" + n).filter(l => cL[l] || pr.les.includes(l)).filter(l => !qn || nrm(tfLesName(l)).includes(qn) || nrm(tfThName(t)).includes(qn));
+        return ls.length ? h("div", { class: "tr-tg", "data-s": sid }, h("p", { class: "tr-egh" }, tfThName(t), h("small", null, SUBS[sid].name)),
+          h("div", { class: "fchips" }, ls.map(l => chip(tfLesName(l), pr.les.includes(l), () => { pr.les = tog(pr.les, l); draw(); }, { c: cL[l] || 0, dis: !cL[l] && !pr.les.includes(l) })))) : null;
+      }).filter(Boolean);
+      const chosen = pr.les.filter(l => !thList.includes(tfLesTheme(l)));
+      lList.replaceChildren(...[
+        chosen.length ? h("div", { class: "tr-tg" }, h("p", { class: "tr-egh" }, "Assuntos escolhidos"), h("div", { class: "fchips" }, chosen.map(l => chip(tfLesName(l), true, () => { pr.les = tog(pr.les, l); draw(); }, { c: cL[l] || 0 })))) : null,
+        ...(groups.length ? groups : [h("p", { class: "muted tr-hint" }, qn ? "Nenhum assunto com esse nome." : "Escolha um ou mais temas acima para ver os assuntos (as lições) deles, ou busque um assunto pelo nome.")])].filter(Boolean));
+    }
+    lSearch.addEventListener("input", () => { lesQ = lSearch.value; drawLes(); });
+    drawLes();
+    const taxSec = sec("tax", "Matéria, tema e assunto", taxSum, [
+      subRow,
+      h("p", { class: "tr-lbl" }, "Temas", h("small", null, pr.subs.length ? " das matérias escolhidas" : " de todas as matérias")), thBox,
+      h("p", { class: "tr-lbl" }, "Assuntos (lições)", h("small", null, " (o nível mais específico que você escolher é o que vale)")), lSearch, lList], true);
+    // documento de origem
+    const cD = {}; tfFilter(pr, PS, T, "doc").forEach(it => [it.q.doc, ...(it.q.also || []).map(a => a.doc)].forEach(d => { const k = it.sid + "|" + d; cD[k] = (cD[k] || 0) + 1; }));
+    const docBox = h("div", { class: "tr-esp" }, TFSUBS.map(sid => {
+      const ds = TFDOCS[sid].map(d => sid + "|" + d), nSel = ds.filter(d => pr.docs.includes(d)).length;
+      const d = h("details", { class: "tr-eg", "data-s": sid, open: (TF_DOPEN[sid] != null ? TF_DOPEN[sid] : nSel > 0) || null },
+        h("summary", { class: "tr-egh" }, SUBS[sid].name, h("small", null, nSel ? `${nSel} de ${ds.length} escolhido${nSel > 1 ? "s" : ""}` : `${ds.length} documentos`)),
+        h("div", { class: "fchips" }, ds.map(k => chip(tfDocName(k), pr.docs.includes(k), () => { pr.docs = tog(pr.docs, k); draw(); }, { c: cD[k] || 0, dis: !cD[k] && !pr.docs.includes(k) }))));
+      d.addEventListener("toggle", () => { TF_DOPEN[sid] = d.open; });
+      return d;
+    }));
+    const docSec = sec("doc", "Documento de origem", pr.docs.length ? `${pr.docs.length} escolhido${pr.docs.length > 1 ? "s" : ""}` : "Todos", [
+      h("div", { class: "fchips" }, chip("Todos", !pr.docs.length, () => { pr.docs = []; draw(); })), docBox]);
+    // situação
+    const sbase = tfFilter(pr, PS, T, "st");
+    const stSec = sec("st", "Situação das questões", ST_OPTS.find(x => x[0] === pr.st)[1], [
+      h("div", { class: "fchips" }, ST_OPTS.map(([k, l]) => chip(l, pr.st === k, () => { pr.st = k; draw(); }, { c: sbase.filter(it => tfStOk(PS, T, it, k)).length }))),
+      h("label", { class: "tr-check" }, h("input", { type: "checkbox", checked: pr.nofig || null, onchange: e => { pr.nofig = e.target.checked; draw(); } }), h("span", null, "Deixar de fora as questões cuja figura não veio no documento original", h("small", null, ` (${fmtN(TFB.filter(it => tfNoFig(it.q)).length)} no banco)`)))]);
+    left.replaceChildren(taxSec, docSec, stSec);
+    // a sessão
+    const n = pr.n === "all" ? pool.length : Math.min(pr.n, pool.length);
+    const nIn = h("input", { type: "number", min: "1", max: String(pool.length || 1), inputmode: "numeric", placeholder: "nº", class: "tr-num", "aria-label": "Outro número de questões", value: typeof pr.n === "number" && ![10, 20, 30, 50, 100].includes(pr.n) ? pr.n : "",
+      onchange: e => { const v = parseInt(e.target.value, 10); if (v > 0) { pr.n = v; draw(); } } });
+    const totS = pr.time === "q" ? n * pr.tq : pr.time === "tot" ? pr.tt : null;
+    const minIn = (val, set, lab) => h("input", { type: "number", min: "1", max: "600", class: "tr-num", "aria-label": lab, placeholder: "min", value: val, onchange: e => { const v = parseFloat(String(e.target.value).replace(",", ".")); if (v > 0) { set(v); draw(); } } });
+    const timeOpts = pr.time === "q" ? h("div", { class: "fchips" }, [60, 90, 120, 180, 240, 300].map(s => chip(fmtClock(s), pr.tq === s, () => { pr.tq = s; draw(); })), h("label", { class: "nin" }, "outro (min):", minIn([60, 90, 120, 180, 240, 300].includes(pr.tq) ? "" : pr.tq / 60, v => { pr.tq = Math.round(v * 60); }, "Minutos por questão")))
+      : pr.time === "tot" ? h("div", { class: "fchips" }, [[1800, "30 min"], [3600, "1 h"], [7200, "2 h"], [14400, "4 h"], [n * 180, `${n}×3 min`]].map(([s, l]) => chip(l, pr.tt === s, () => { pr.tt = s; draw(); })), h("label", { class: "nin" }, "outro (min):", minIn("", v => { pr.tt = Math.round(v * 60); }, "Minutos no total"))) : null;
+    const go = () => { save(); tfStart(pool, n, pr); };
+    const subsIn = [...new Set(pool.map(it => it.sid))];
+    right.replaceChildren(h("div", { class: "sheet tr-sess" },
+      h("p", { class: "eyebrow" }, "Sua sessão"),
+      h("p", { class: "tr-pool" }, h("b", null, fmtN(pool.length)), ` quest${pool.length === 1 ? "ão" : "ões"} com esses filtros`),
+      subsIn.length ? h("div", { class: "tf-mix" }, subsIn.map(sid => h("span", { class: "tf-mixc", "data-s": sid }, h("span", { class: "sw" }), `${SUBS[sid].name} · ${fmtN(pool.filter(it => it.sid === sid).length)}`))) : null,
+      h("p", { class: "tr-lbl" }, "Quantas questões"),
+      h("div", { class: "fchips" }, [10, 20, 30, 50, 100].map(v => chip(String(v), pr.n === v, () => { pr.n = v; draw(); })), chip("Todas", pr.n === "all", () => { pr.n = "all"; draw(); }), h("label", { class: "nin" }, "outro:", nIn)),
+      h("p", { class: "tr-lbl" }, "Cronômetro"),
+      h("div", { class: "seg3" }, [["free", "Livre"], ["q", "Por questão"], ["tot", "Tempo total"]].map(([k, l]) => h("button", { class: pr.time === k ? "on" : "", "aria-pressed": String(pr.time === k), onclick: () => { pr.time = k; draw(); } }, l))),
+      timeOpts,
+      h("p", { class: "tr-lbl" }, "Correção"),
+      h("div", { class: "seg3 s2" }, [["study", "A cada questão"], ["exam", "No fim (simulado)"]].map(([k, l]) => h("button", { class: pr.mode === k ? "on" : "", "aria-pressed": String(pr.mode === k), onclick: () => { pr.mode = k; draw(); } }, l))),
+      h("p", { class: "tr-lbl" }, "Ordem"),
+      h("div", { class: "seg3 s2" }, [["rand", "Aleatória"], ["seq", "Por matéria e documento"]].map(([k, l]) => h("button", { class: pr.order === k ? "on" : "", "aria-pressed": String(pr.order === k), onclick: () => { pr.order = k; draw(); } }, l))),
+      h("p", { class: "tr-sum muted" }, [n ? `${n} questões` : "Sem questões", pr.mode === "exam" ? "simulado" : "correção imediata", totS ? `${fmtDur(totS * 1000)} de prova` : "sem limite de tempo"].join(" · ")),
+      h("button", { class: "btn pri tr-go", disabled: !n || null, onclick: go }, n ? `Começar · ${n} quest${n > 1 ? "ões" : "ão"}` : "Nenhuma questão"),
+      h("button", { class: "link tr-reset", onclick: () => { Object.assign(pr, TPR0(), { n: pr.n, time: pr.time, tq: pr.tq, tt: pr.tt, mode: pr.mode, order: pr.order }); lesQ = ""; draw(); } }, "Limpar os filtros")));
+    dock.replaceChildren(h("div", { class: "wrap" }, h("span", { class: "tr-dk" }, h("b", null, fmtN(pool.length)), " questões"), h("button", { class: "btn pri", disabled: !n || null, onclick: go }, n ? `Começar · ${n}` : "Nenhuma")));
+    save();
+  }
+  wrap.append(left, right);
+  draw();
+  document.getElementById("bar-slot").replaceChildren(dock);
+  return wrap;
+}
+
+/* ----- jogador (o mesmo do Treino para a Residência, gravando na matéria de cada questão) ----- */
+function tfStart(pool, n, pr) {
+  const list = pr.order === "seq" ? pool.slice().sort((a, b) => tfOrd(a.sid) - tfOrd(b.sid) || a.i - b.i).slice(0, n) : shuffle(pool).slice(0, n);
+  tfPlay(list, { mode: pr.mode, time: pr.time, tq: pr.tq, tt: pr.tt });
+}
+function tfUse(sid) { if (SID !== sid) { useSubject(sid); useBank("of"); } }
+function tfPlay(list, cfg) {
+  cleanup();
+  if (typeof qxGuard === "function") qxGuard();
+  TRLIVE = true; CLEAN.push(() => { TRLIVE = false; });
+  const exam = cfg.mode === "exam";
+  const S = list.map(it => ({ it, q: it.q, ord: it.q.fixed ? it.q.opts.map((o, i) => i) : shuffle(it.q.opts.map((o, i) => i)), pick: null, ok: null, ms: 0, done: false, to: false }));
+  let k = 0, t0 = performance.now(), qStart = performance.now(), ended = false;
+  const totLimit = cfg.time === "tot" ? cfg.tt * 1000 : null, qLimit = cfg.time === "q" ? cfg.tq * 1000 : null;
+  const free = exam && !qLimit;   /* no simulado com tempo por questão não dá para voltar */
+  const top = h("div", { class: "ptop tr-ptop" }), stage = h("div"), pal = h("div", { class: "tr-pal", hidden: !free || null });
+  const clock = h("span", { class: "tr-clock mono", "aria-live": "off" });
+  mount(h("div", { class: "player tr-player tf-player" }, top, pal, stage));
+  const bar = makeBar();
+  let optsRef = null; keys(bar, () => optsRef);
+  if (typeof qxSwipe === "function") qxSwipe(bar);
+  const tick = setInterval(() => { if (!ended) drawClock(); }, 250);
+  CLEAN.push(() => clearInterval(tick));
+  let hiddenAt = 0;
+  const vis = () => { if (document.hidden) hiddenAt = performance.now(); else if (hiddenAt) { const d = performance.now() - hiddenAt; qStart += d; if (!totLimit) t0 += d; hiddenAt = 0; } };
+  document.addEventListener("visibilitychange", vis); CLEAN.push(() => document.removeEventListener("visibilitychange", vis));
+  const elapsedQ = () => Math.min(performance.now() - qStart, 15 * 60 * 1000);
+  const answeredN = () => S.filter(s => s.pick != null || s.to).length;
+  function drawClock() {
+    const now = performance.now();
+    if (totLimit) {
+      const left = (totLimit - (now - t0)) / 1000;
+      clock.textContent = "⏱ " + fmtClock(left); clock.classList.toggle("warn", left < 300); clock.classList.toggle("bad", left < 60);
+      if (left <= 0) { toast("Tempo da prova esgotado."); return finish(); }
+    } else if (qLimit && !S[k].done) {
+      const left = (qLimit - (now - qStart)) / 1000;
+      clock.textContent = "⏱ " + fmtClock(left); clock.classList.toggle("warn", left < 30); clock.classList.toggle("bad", left < 10);
+      if (left <= 0) timeout();
+    } else clock.textContent = "⏱ " + fmtClock((now - t0) / 1000);
+  }
+  function drawTop() {
+    const answered = answeredN(), right = S.filter(s => s.done && s.ok).length;
+    top.replaceChildren(h("button", { class: "xbtn", "aria-label": "Encerrar a sessão", onclick: () => { if (!answered) { ended = true; if (location.hash.slice(1) === "faculdade") route(); else location.hash = "faculdade"; return; } trConfirmEnd(finish); } }, "×"),
+      S.length <= 40 ? h("div", { class: "segs", "aria-label": `Questão ${k + 1} de ${S.length}` }, S.map((s, j) => h("i", { class: exam ? (s.pick != null ? "on ans" : j === k ? "cur" : "") : (s.done ? (s.ok ? "on" : "no") : j === k ? "cur" : "") })))
+        : h("div", { class: "qprog" }, h("span", { class: "bar" }, h("i", { style: { width: (answered / S.length * 100) + "%" } })), h("span", { class: "mono" }, `${k + 1}/${S.length}`)),
+      clock, exam ? h("span", { class: "combo" }, `${answered}/${S.length}`) : h("span", { class: "combo" }, `${right}/${S.filter(s => s.done).length}`));
+    drawClock();
+    if (free) { const T = tfGet(); pal.replaceChildren(...S.map((s, j) => h("button", { class: (s.pick != null ? "ans" : "") + (j === k ? " cur" : "") + (tfIsFav(T, s.it.k) ? " fav" : ""), "aria-label": `Ir para a questão ${j + 1}`, onclick: () => { goTo(j); } }, String(j + 1)))); }
+    if (typeof qxProgSet === "function") qxProgSet(answered, S.length);
+  }
+  function goTo(j) { if (j === k) return; S[k].ms += elapsedQ(); k = j; qStart = performance.now(); draw(); }
+  /* grava a resposta na matéria da questão, como na tela de questões dela */
+  function record(s, ok) {
+    tfUse(s.it.sid);
+    const q = s.q, st = P.q[q.id] = Object.assign({ n: 0, ok: 0, last: null }, P.q[q.id]);
+    st.n++; if (ok) st.ok++; st.last = ok ? 1 : 0;
+    touchDay(); save();
+    srsMark(`Q:${SID}:${q.id}`, ok);
+  }
+  let reveal = () => {};
+  function timeout() {
+    const s = S[k]; if (s.done || s.to) return;
+    s.to = true; s.ms = qLimit;
+    if (!exam) { s.ok = false; s.done = true; if (typeof qxActed === "function") qxActed(); reveal(null, true); bar.feedback("no", "Tempo esgotado", "A correta está em verde; o comentário está logo acima."); bar.set(k + 1 < S.length ? "Próxima questão" : "Ver resultado", next); drawTop(); }
+    else { if (s.pick == null) s.ok = false; toast("Tempo da questão esgotado."); next(); }
+  }
+  function next() { if (k + 1 >= S.length) return finish(); if (exam) S[k].ms += S[k].to ? 0 : elapsedQ(); k++; qStart = performance.now(); draw(); }
+  function draw() {
+    const s = S[k], it = s.it, q = s.q;
+    tfUse(it.sid); renderTop();
+    document.getElementById("brand-sub").textContent = "Treino para a Faculdade";
+    const st = qst(q.id);
+    bar.clear(); optsRef = null;
+    const expBox = h("div");
+    const examBar = () => bar.set(s.pick != null ? (k + 1 < S.length ? "Próxima questão" : "Entregar a prova") : (k + 1 < S.length ? "Responda ou pule" : "Entregar a prova"), () => k + 1 < S.length ? next() : trConfirmEnd(finish, true), s.pick != null || k + 1 >= S.length);
+    const board = qBoard(q, s.ord, {
+      bet: !exam, hl: `${it.sid}:q:${q.id}`, sel: exam ? s.pick : null, cut: s.cut,
+      onCut: c => { s.cut = c; },
+      onSel: oi => {
+        if (exam) { s.pick = oi; s.ok = oi == null ? null : q.ans.includes(oi); if (oi != null && typeof qxActed === "function") qxActed(); examBar(); drawTop(); return; }
+        if (oi == null) bar.set("Escolha uma alternativa", null, false); else bar.set("Confirmar resposta", () => pick(board.sel));
+      }
+    });
+    optsRef = board.rows;
+    const T0 = tfGet();
+    const favB = h("button", { class: "tr-fav" + (tfIsFav(T0, it.k) ? " on" : ""), "aria-pressed": String(tfIsFav(T0, it.k)), title: "Marcar para revisar", onclick: () => {
+      const T = tfGet(), on = !tfIsFav(T, it.k); T.fav[it.k] = on ? Date.now() : -Date.now(); tfPut(T);
+      favB.classList.toggle("on", on); favB.setAttribute("aria-pressed", String(on)); favB.lastChild.textContent = on ? " Marcada" : " Marcar"; drawTop();
+    } }, h("span", { class: "st", html: ICO.star }), tfIsFav(T0, it.k) ? " Marcada" : " Marcar");
+    function explain() {
+      const right = q.ans.map(a => q.opts[a]).join(" <i>ou</i> ");
+      const nst = qst(q.id);
+      expBox.replaceChildren(h("div", { class: "exp-card" + (s.ok ? " ok" : " no") },
+        h("b", { class: "h" }, s.ok ? "Correta" : s.to ? "Tempo esgotado. Resposta correta:" : "Resposta correta:"), s.ok ? null : h("p", { class: "ans", html: right }),
+        h("p", { html: q.exp }),
+        q.upd ? h("div", { class: "upd-note" }, h("b", null, "Atualização"), h("span", { html: " " + q.upd })) : null,
+        q.fig ? h("div", { class: "fig-note" }, h("b", null, "Figura"), h("span", { html: " " + q.fig })) : null,
+        h("p", { class: "qhist mono" }, `Você levou ${fmtDur(s.ms)} nesta questão. Já respondeu ${nst.n}× e acertou ${nst.ok}×.`)));
+      setTimeout(() => expBox.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" }), 50);
+    }
+    /* fresh: a resposta acabou de acontecer (grava antes de mostrar o comentário) */
+    reveal = (oi, fresh) => { board.lock(oi); if (fresh) { record(s, s.ok); jgHit(s.ok); } explain(); };
+    function pick(oi) {
+      if (s.done || exam || oi == null) return;
+      s.pick = oi; s.ok = q.ans.includes(oi); s.ms = elapsedQ(); s.done = true;
+      if (typeof qxActed === "function") qxActed();
+      board.lock(oi);                       // a aposta ("Tenho certeza!") é resolvida aqui
+      record(s, s.ok); jgHit(s.ok); if (s.ok) addXP(6, bar.btn);
+      explain();
+      bar.feedback(s.ok ? "ok" : "no", s.ok ? "Isso!" : "Não foi dessa vez", s.ok ? "Leia o comentário logo acima." : "A correta está em verde; o comentário está logo acima.");
+      bar.set(k + 1 < S.length ? "Próxima questão" : "Ver resultado", next);
+      drawTop(); bar.btn.focus();
+    }
+    const card = h("div", { class: "step qcard2 tr-q tf-q" },
+      h("div", { class: "qtags" },
+        h("span", { class: "kind check" }, qLabel(q)),
+        h("span", { class: "chip tf-sc", "data-s": it.sid }, h("span", { class: "sw" }), SUBS[it.sid].name),
+        q.theme ? h("span", { class: "chip" }, h("span", { class: "sw", style: { background: QTCOLOR[q.theme] } }), QTHEMES[q.theme]) : null,
+        q.dsub ? h("span", { class: "chip" }, q.dsub) : null,
+        q.also ? h("span", { class: "chip" }, "também em " + q.also.map(a => `${a.label || a.doc} (Q${a.num})`).join(", ")) : null,
+        q.upd ? h("span", { class: "chip updchip" }, "Atualizada") : null,
+        st.n ? h("span", { class: "chip" }, `acertou ${st.ok} de ${st.n}`) : h("span", { class: "chip" }, "inédita"),
+        favB),
+      hlAttach(h("div", { class: "qstem", html: q.stem }), `${it.sid}:q:${q.id}:s`),
+      q.img && QIM[q.img] ? h("img", { class: "qimg", src: QIM[q.img], alt: "Figura da questão" }) : null,
+      tfNoFig(q) ? h("p", { class: "fig-note" }, "A figura citada no enunciado não veio no documento original. Veja a nota após responder.") : null,
+      qTip(exam), board.el, expBox,
+      exam ? h("div", { class: "row-btns tr-nav" }, free ? h("button", { class: "btn ghost", disabled: k === 0 || null, onclick: () => goTo(k - 1) }, "← Anterior") : null, h("button", { class: "btn ghost", disabled: k + 1 >= S.length || null, onclick: () => free ? goTo(k + 1) : next() }, "Pular →")) : null);
+    stage.replaceChildren(card);
+    if (typeof qxDecor === "function") qxDecor(card, { k, n: S.length, done: answeredN() });
+    if (s.done && !exam) { reveal(s.pick); bar.set(k + 1 < S.length ? "Próxima questão" : "Ver resultado", next); }
+    else if (exam) examBar();
+    else bar.set("Escolha uma alternativa", null, false);
+    drawTop();
+    notesPage(`${it.sid}/q/${q.id}`);
+    window.scrollTo(0, 0);
+  }
+  function finish() {
+    if (ended) return; ended = true;
+    if (exam) {
+      S[k].ms += S[k].to ? 0 : elapsedQ();
+      const gain = {};
+      window.JG_BULK = true;
+      try {
+        S.forEach(s => {
+          if (s.pick != null) { s.done = true; record(s, s.ok); jgHit(s.ok); if (s.ok) gain[s.it.sid] = (gain[s.it.sid] || 0) + 6; }
+          else if (s.to) record(s, false);
+        });
+      } finally { window.JG_BULK = false; }
+      Object.entries(gain).forEach(([sid, n]) => { tfUse(sid); addXP(n); });
+    }
+    const done = S.filter(s => s.done), ok = done.filter(s => s.ok).length, ms = done.reduce((a, s) => a + s.ms, 0);
+    const T = tfGet(); T.hist.push({ t: Date.now(), n: done.length, ok, ms, tot: S.length, mode: cfg.mode, time: cfg.time, subs: [...new Set(S.map(s => s.it.sid))] }); T.hist = T.hist.slice(-40); tfPut(T);
+    tfEnd(S, cfg);
+  }
+  draw();
+}
+function tfEnd(S, cfg) {
+  cleanup();
+  useSubject(""); renderTop(); tfBrand();
+  CLEAN.push(() => { if (document.documentElement.dataset.sub === "tf") delete document.documentElement.dataset.sub; });
+  notesPage("faculdade");
+  const done = S.filter(s => s.done), ok = done.filter(s => s.ok).length, pct = done.length ? Math.round(ok / done.length * 100) : 0;
+  const ms = done.reduce((a, s) => a + s.ms, 0), wrong = done.filter(s => !s.ok).map(s => s.it), blank = S.length - done.length;
+  if (done.length) SFX.play(pct >= 80 ? "win" : "done");
+  if (pct >= 80 && done.length >= 5) burst();
+  if (done.length >= 20 && typeof onAuto === "function") onAuto();
+  const byS = {}; done.forEach(s => { const x = byS[s.it.sid] || (byS[s.it.sid] = { n: 0, ok: 0 }); x.n++; if (s.ok) x.ok++; });
+  const review = h("div", { class: "tr-review" }, S.map((s, j) => {
+    const q = s.q, it = s.it, im = q.img && SUBS[it.sid].qimgs ? SUBS[it.sid].qimgs[q.img] : null;
+    const d = h("details", { class: "tr-rv " + (s.done ? (s.ok ? "ok" : "no") : "blank") },
+      h("summary", null, h("span", { class: "ic" }, s.done ? (s.ok ? "✓" : "×") : "–"), h("span", { class: "qrt" }, h("b", null, `${j + 1}. ${SUBS[it.sid].name} · ${qLabel(q, true)}`), " ", h("span", { class: "muted" }, SUBS[it.sid].qthemes[q.theme] || "")), h("span", { class: "mono tm" }, s.done ? fmtDur(s.ms) : "em branco")));
+    d.addEventListener("toggle", () => {
+      if (!d.open || d.dataset.f) return; d.dataset.f = 1;
+      d.append(h("div", { class: "rv-in" }, h("div", { class: "qstem", html: q.stem }), im ? h("img", { class: "qimg", src: im, alt: "Figura da questão" }) : null,
+        h("div", { class: "opts" }, s.ord.map((oi, jj) => h("div", { class: "opt" + (q.ans.includes(oi) ? " right" : oi === s.pick ? " wrong" : "") }, h("span", { class: "k" }, LETTERS[jj]), h("span", { html: q.opts[oi] })))),
+        h("div", { class: "exp-card " + (s.ok ? "ok" : "no") }, h("p", { html: q.exp }), q.fig ? h("div", { class: "fig-note" }, h("b", null, "Figura"), h("span", { html: " " + q.fig })) : null)));
+    });
+    return d;
+  }));
+  mount(h("div", { class: "player tr-endp" }, h("div", { class: "sheet done-card step" }, duckEl("done-duck"),
+    h("p", { class: "eyebrow" }, cfg.mode === "exam" ? "Simulado entregue · Treino para a Faculdade" : "Treino para a Faculdade"),
+    h("h1", null, !done.length ? "Nenhuma questão respondida." : pct >= 80 ? "Sessão excelente." : pct >= 60 ? "Boa sessão." : "Sessão concluída. Revise as erradas."),
+    h("div", { class: "tally" },
+      h("div", null, h("b", null, `${ok}/${done.length}`), "acertos"),
+      h("div", null, h("b", { class: "pc " + pctCls(done.length ? pct : null) }, `${pct}%`), "de aproveitamento"),
+      h("div", null, h("b", null, done.length ? fmtDur(ms / done.length) : "—"), "por questão"),
+      h("div", null, h("b", null, fmtDur(ms)), "no total")),
+    blank ? h("p", { class: "muted" }, `${blank} quest${blank > 1 ? "ões ficaram" : "ão ficou"} em branco e não ${blank > 1 ? "entraram" : "entrou"} no progresso.`) : null,
+    Object.keys(byS).length > 1 ? h("div", { class: "tr-mini-bars" }, TFSUBS.filter(sid => byS[sid]).map(sid => { const x = byS[sid], p = Math.round(x.ok / x.n * 100); return h("div", { class: "tr-mb", "data-s": sid }, h("span", { class: "l" }, SUBS[sid].name), h("span", { class: "bar" }, h("i", { style: { width: p + "%" } })), h("span", { class: "mono v" }, `${x.ok}/${x.n}`)); })) : null,
+    h("div", { class: "row-btns", style: { justifyContent: "center" } },
+      wrong.length ? h("button", { class: "btn pri", onclick: () => tfPlay(shuffle(wrong), { mode: "study", time: "free" }) }, wrong.length === 1 ? "Refazer a errada" : `Refazer as ${wrong.length} erradas`) : null,
+      h("button", { class: wrong.length ? "btn" : "btn pri", onclick: () => { location.hash === "#faculdade" ? route() : (location.hash = "faculdade"); } }, "Nova sessão"),
+      h("button", { class: "btn ghost", onclick: () => { location.hash = "faculdade/stats"; } }, "Estatísticas"))),
+    h("section", { class: "sheet tr-rvbox" }, h("h3", { class: "fh", style: { marginTop: 0 } }, cfg.mode === "exam" ? "Correção do simulado" : "Questões da sessão"), h("p", { class: "muted" }, "Toque numa questão para ver o enunciado, a sua resposta, a correta e o comentário."), review)));
+  window.scrollTo(0, 0);
+}
+
+/* ----- estatísticas (o acerto é o mesmo das telas de questões de cada matéria) ----- */
+const TFV = { lvl: "sub", sid: null, sort: "n" };
+function tfStats(PS, T, g) {
+  const p = pctOf(g);
+  const out = h("div", { class: "tr-stats" });
+  const kpi = h("section", { class: "sheet tr-kpi" },
+    h("div", { class: "tr-big" }, h("span", { class: "eyebrow" }, "Porcentagem de acerto"), h("b", { class: "pc " + pctCls(p) }, p == null ? "—" : p + "%"),
+      h("span", { class: "muted" }, g.n ? `${fmtN(g.ok)} acertos em ${fmtN(g.n)} resposta${g.n > 1 ? "s" : ""} (${fmtN(g.nq)} quest${g.nq > 1 ? "ões diferentes" : "ão"})` : "Nenhuma questão oficial respondida ainda.")),
+    h("div", { class: "tr-kgrid" },
+      h("div", null, h("b", null, fmtN(g.n)), "respostas"),
+      h("div", null, h("b", null, `${fmtN(g.nq)}/${fmtN(TFB.length)}`), "questões oficiais já resolvidas"),
+      h("div", null, h("b", null, fmtN(TFB.filter(it => tfIsFav(T, it.k)).length)), "marcadas para revisar"),
+      h("div", null, h("b", null, fmtN(T.hist.length)), "sessões no histórico")),
+    h("div", { class: "tr-since" }, h("span", { class: "muted" }, "Contam as questões oficiais respondidas aqui e nas telas de questões de cada matéria.")));
+  const table = h("div", { class: "tr-tab" }), ctl = h("div", { class: "tr-ctl" });
+  function rows() {
+    let items;
+    if (TFV.lvl === "sub") items = TFSUBS.map(sid => ({ k: sid, name: SUBS[sid].name, x: g.sub[sid], tot: TFB.filter(it => it.sid === sid).length, s: sid, drill: () => { TFV.lvl = "th"; TFV.sid = sid; draw(); } }));
+    else items = (TFV.sid ? [TFV.sid] : TFSUBS).flatMap(sid => SUBS[sid].qthemes.map((n, i) => i).filter(i => i > 0).map(i => sid + ":" + i))
+      .map(t => ({ k: t, name: tfThName(t), sub: TFV.sid ? null : SUBS[t.split(":")[0]].name, x: g.th[t], tot: TFB.filter(it => it.sid + ":" + it.q.theme === t).length, s: t.split(":")[0], th: t }))
+      .filter(r => r.tot);
+    const sorters = { n: (a, b) => (b.x ? b.x.n : 0) - (a.x ? a.x.n : 0) || a.name.localeCompare(b.name, "pt-BR"), low: (a, b) => (pctOf(a.x) ?? 999) - (pctOf(b.x) ?? 999) || (b.x ? b.x.n : 0) - (a.x ? a.x.n : 0), high: (a, b) => (pctOf(b.x) ?? -1) - (pctOf(a.x) ?? -1) || (b.x ? b.x.n : 0) - (a.x ? a.x.n : 0), name: (a, b) => a.name.localeCompare(b.name, "pt-BR") };
+    if (TFV.lvl !== "sub" || TFV.sort !== "n") items.sort(sorters[TFV.sort]);
+    return items;
+  }
+  function train(r) {
+    const pr = tfPr(T); Object.assign(pr, { subs: [], themes: [], les: [], docs: [], st: "all" });
+    if (r.th) pr.themes = [r.th]; else pr.subs = [r.k];
+    tfPut(T); TF_OPEN.tax = true; location.hash = "faculdade";
+  }
+  function draw() {
+    const crumbs = [h("button", { class: "link", onclick: () => { TFV.lvl = "sub"; TFV.sid = null; draw(); } }, "Todas as matérias")];
+    if (TFV.sid && TFV.lvl === "th") crumbs.push(" › ", h("span", null, SUBS[TFV.sid].name));
+    ctl.replaceChildren(
+      h("div", { class: "seg3 s2" }, [["sub", "Matéria"], ["th", "Tema"]].map(([k, l]) => h("button", { class: TFV.lvl === k ? "on" : "", "aria-pressed": String(TFV.lvl === k), onclick: () => { TFV.lvl = k; if (k === "sub") TFV.sid = null; draw(); } }, l))),
+      h("label", { class: "tr-sort" }, "Ordenar por ", h("select", { onchange: e => { TFV.sort = e.target.value; draw(); } }, [["n", "mais respondidas"], ["low", "menor acerto"], ["high", "maior acerto"], ["name", "nome"]].map(([v, l]) => h("option", { value: v, selected: TFV.sort === v || null }, l)))),
+      h("p", { class: "tr-crumbs" }, crumbs));
+    table.replaceChildren(...rows().map(r => {
+      const pc = pctOf(r.x);
+      return h("div", { class: "tr-row", "data-s": r.s },
+        h("div", { class: "nm" }, h("span", { class: "sw" }), h("span", null, r.name, r.sub ? h("small", null, r.sub) : null)),
+        h("div", { class: "br" }, h("span", { class: "bar" }, h("i", { class: pctCls(pc), style: { width: (pc || 0) + "%" } }))),
+        h("div", { class: "vl mono" }, h("b", { class: "pc " + pctCls(pc) }, pc == null ? "—" : pc + "%"), h("small", null, r.x ? `${fmtN(r.x.ok)}/${fmtN(r.x.n)} · ${fmtN(r.x.q)} de ${fmtN(r.tot)} questões` : `0/${fmtN(r.tot)} questões`)),
+        h("div", { class: "ac" }, r.drill ? h("button", { class: "btn ghost sm", onclick: r.drill, "aria-label": `Abrir ${r.name}` }, "Abrir ›") : null, h("button", { class: "btn sm", onclick: () => train(r), "aria-label": `Treinar ${r.name}` }, "Treinar")));
+    }));
+  }
+  draw();
+  const tl = Object.entries(g.th).filter(([, x]) => x.n >= 3).map(([t, x]) => ({ t, x, p: pctOf(x) }));
+  const weak = tl.slice().sort((a, b) => a.p - b.p || b.x.n - a.x.n).slice(0, 6), strong = tl.slice().sort((a, b) => b.p - a.p || b.x.n - a.x.n).slice(0, 6);
+  const lst = arr => h("ol", { class: "tr-wl" }, arr.map(({ t, x, p }) => h("li", null, h("span", { class: "nm" }, tfThName(t), h("small", null, SUBS[t.split(":")[0]].name)), h("b", { class: "pc " + pctCls(p) }, p + "%"), h("span", { class: "mono muted" }, `${x.ok}/${x.n}`),
+    h("button", { class: "btn sm", onclick: () => train({ th: t }) }, "Treinar"))));
+  out.append(kpi,
+    h("section", { class: "sheet tr-break" }, h("h3", { class: "fh", style: { marginTop: 0 } }, "Acerto por matéria e tema"), h("p", { class: "muted", style: { margin: "0 0 12px" } }, "A barra mostra a porcentagem de acerto; ao lado, acertos/respostas e quantas questões do tema você já resolveu."), ctl, table),
+    h("div", { class: "tr-ws" },
+      h("section", { class: "sheet" }, h("h3", { class: "fh", style: { marginTop: 0 } }, "Onde você mais erra"), weak.length ? lst(weak) : h("p", { class: "muted" }, "Responda pelo menos 3 questões de um tema para ele aparecer aqui.")),
+      h("section", { class: "sheet" }, h("h3", { class: "fh", style: { marginTop: 0 } }, "Onde você vai melhor"), strong.length ? lst(strong) : h("p", { class: "muted" }, "Ainda sem temas com 3 ou mais respostas."))));
+  return out;
+}
+
+/* ----- histórico ----- */
+function tfHist(T) {
+  const L = T.hist.slice().reverse();
+  if (!L.length) return h("section", { class: "sheet" }, h("p", { class: "muted", style: { margin: 0 } }, "Nenhuma sessão ainda. As sessões que você concluir aparecem aqui, com acertos, tempo e matérias."));
+  return h("section", { class: "sheet tr-hist" }, h("h3", { class: "fh", style: { marginTop: 0 } }, `Últimas ${L.length} sessões`),
+    h("div", { class: "tr-hl" }, L.map(x => { const p = x.n ? Math.round(x.ok / x.n * 100) : 0; return h("div", { class: "tr-hr" },
+      h("span", { class: "d" }, fmtFull(new Date(x.t).toISOString())),
+      h("span", { class: "m muted" }, [x.mode === "exam" ? "Simulado" : "Estudo", (x.subs || []).filter(sid => SUBS[sid]).map(sid => SUBS[sid].name).join(", ") || null].filter(Boolean).join(" · ")),
+      h("span", { class: "bar" }, h("i", { class: pctCls(p), style: { width: p + "%" } })),
+      h("span", { class: "v mono" }, h("b", { class: "pc " + pctCls(p) }, p + "%"), ` ${x.ok}/${x.n}${x.tot > x.n ? ` de ${x.tot}` : ""} · ${x.n ? fmtDur(x.ms / x.n) : "—"}/q`)); })));
+}
+
+/* ----- cartão na aba Treinar ----- */
+function tfFeat() {
+  if (!TFB.length) return null;
+  const PS = tfPS(), g = tfAgg(PS), p = pctOf(g);
+  return h("section", { class: "gm-feat tf-feat" },
+    h("div", { class: "gm-feat-top" },
+      h("span", { class: "gm-tile-ic", html: GMI.books || GMI.book }),
+      h("div", null, h("b", null, "Treino para a Faculdade"), h("small", null, `${fmtN(TFB.length)} questões oficiais de ${TFSUBS.length} matérias, juntas`))),
+    h("div", { class: "gm-kpis" },
+      h("div", null, h("b", null, fmtN(g.nq)), "resolvidas"),
+      h("div", null, h("b", null, p == null ? "—" : p + "%"), "acerto"),
+      h("div", null, h("b", null, String(TFSUBS.length)), "matérias")),
+    h("div", { class: "gm-feat-act" },
+      h("button", { class: "gm-play sm", type: "button", onclick: () => { location.hash = "faculdade"; } }, h("span", { class: "gm-play-ic", html: GMI.play }), "Treinar"),
+      h("button", { class: "gm-ghost", type: "button", onclick: () => { location.hash = "faculdade/stats"; } }, "Estatísticas")));
+}
+
+/* ---------- TELAS DE QUESTÕES E SEQUÊNCIA "EM CHAMAS" (só entra com SESSAO = True no refactor_multimateria.py) ----------
+   · número da questão num círculo + barra de % da sessão + cor da grande área (residência) ou da matéria (oficiais)
+   · tags recolhíveis (fica só a da prova/documento de origem) · toque duplo confirma · deslizar para a esquerda avança
+     (só depois de responder) · caixa de confirmação ao sair (X, Esc e Voltar do celular) depois de alguma interação
+   · "Tenho certeza!" no lugar da antiga "Quanta certeza?" · "Em chamas": multiplicador por acertos seguidos com fogo
+   · apagar o progresso deste navegador (Configurações → Dados, só sem save online vinculado)
+   Opções nas Configurações (cartão "Questões"), guardadas em apostila.cfg: dbl, sure, fire (ligadas por padrão) e tagsMin.
+   Os ganchos no app (renomear jgXP/jgHit/jgBoardEl/jgBetLock antigos, pontos de chamada) são postos por sessao_refactor.py. */
+const qxOn = k => !(typeof CFG !== "undefined" && CFG && CFG[k] === false);
+const qxTagsMin = () => typeof CFG !== "undefined" && !!(CFG && CFG.tagsMin);
+function qxCfg(k, v) { if (typeof cfgSet === "function") cfgSet(k, v); }
+const qxBar = () => { const b = document.querySelector("#bar-slot .actionbar .btn"); return b && !b.disabled && b.getClientRects().length ? b : null; };
+const qxModalOpen = () => document.querySelector(".tr-modal");
+
+/* ----- número, barra da sessão, cor e tags ----- */
+let QX_DIR = 0, QX_TINT = false;
+function qxTint(area) {
+  const r = document.documentElement;
+  if (area) r.dataset.qa = area; else delete r.dataset.qa;
+  if (!QX_TINT) { QX_TINT = true; CLEAN.push(() => { delete document.documentElement.dataset.qa; QX_TINT = false; }); }
+}
+function qxDecor(card, o) {
+  if (!card) return;
+  qxTint(o.area || null);
+  const pct = o.n ? Math.round(o.done / o.n * 100) : 0;
+  card.prepend(h("div", { class: "qx-prog", role: "progressbar", "aria-label": "Quanto da sessão já foi feito", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) },
+    h("span", { class: "qx-bar" }, h("i", { style: { width: pct + "%" } })), h("span", { class: "qx-pct mono" }, h("b", null, pct + "%"), " da sessão")));
+  const stem = card.querySelector(":scope > .qstem");
+  if (stem) { const line = h("div", { class: "qx-line" }); stem.before(line); line.append(h("span", { class: "qx-num", title: `Questão ${o.k + 1} de ${o.n}`, "aria-label": `Questão ${o.k + 1} de ${o.n}` }, String(o.k + 1)), stem); }
+  const tags = card.querySelector(":scope > .qtags");
+  if (tags) qxTags(tags);
+  if (QX_DIR) { card.classList.add(QX_DIR > 0 ? "sl-l" : "sl-r"); QX_DIR = 0; }
+}
+function qxProgSet(done, n) {
+  const p = document.querySelector("#app .qx-prog"); if (!p) return;
+  const pct = n ? Math.round(done / n * 100) : 0;
+  p.querySelector(".qx-bar i").style.width = pct + "%"; p.querySelector(".qx-pct b").textContent = pct + "%"; p.setAttribute("aria-valuenow", String(pct));
+}
+const QX_ICO_TAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l8 8a1.4 1.4 0 0 1 0 2l-7.1 7.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8.2" cy="8.2" r="1.5"/></svg>';
+function qxTags(tags) {
+  const extra = [...tags.children].filter(c => !c.matches(".kind, .tr-fav"));
+  if (!extra.length) return;
+  const btn = h("button", { type: "button", class: "qx-tagt" });
+  const paint = () => {
+    const min = qxTagsMin();
+    tags.classList.toggle("qx-min", min);
+    btn.setAttribute("aria-expanded", String(!min));
+    btn.title = min ? "Mostrar todas as tags (podem dar pistas da resposta)" : "Recolher as tags: fica só a da prova de origem";
+    btn.replaceChildren(h("span", { class: "ic", html: QX_ICO_TAG }), min ? `+${extra.length}` : "Recolher");
+  };
+  btn.addEventListener("click", () => { qxCfg("tagsMin", !qxTagsMin()); paint(); });
+  tags.append(btn); paint();
+}
+
+/* ----- toque duplo numa alternativa = confirmar (como a barra de espaço) ----- */
+let QX_TAP = null;
+document.addEventListener("mousedown", e => {   // o clique duplo não seleciona a palavra (nem abre o menu de grifo)
+  if (e.detail > 1 && qxOn("dbl") && e.target.closest && e.target.closest(".qboard .opt:not([aria-disabled='true'])") && !e.target.closest(".ocut")) e.preventDefault();
+}, true);
+document.addEventListener("click", e => {
+  const row = e.target.closest && e.target.closest(".qboard .opt");
+  if (!row || e.target.closest(".ocut") || row.getAttribute("aria-disabled") === "true" || !qxOn("dbl")) { QX_TAP = null; return; }
+  const now = performance.now();
+  if (QX_TAP && QX_TAP.el === row && now - QX_TAP.t < 450) {
+    QX_TAP = null;
+    if (!row.classList.contains("sel") || qxModalOpen()) return;
+    const b = qxBar(); if (b && !/^(Escolha|Responda)/.test(b.textContent.trim())) b.click();
+  } else QX_TAP = { el: row, t: now };
+});
+
+/* ----- deslizar para a esquerda = próxima (só depois de responder) ----- */
+const qxSwipeOk = b => !/^(Confirmar|Verificar|Escolha|Responda|Entregar)/.test((b.textContent || "").trim());
+function qxSwipe(bar) {
+  const skip = ".note, .note-fab, .hl-pop, .vx-scroll, .tr-pal, .qtags, input, textarea, select, [contenteditable], canvas, header.top, .tr-modal";
+  let sx = 0, sy = 0, st = 0, ok = false;
+  const ts = e => {
+    if (e.touches.length !== 1) { ok = false; return; }
+    const t = e.touches[0];
+    ok = !(e.target.closest && e.target.closest(skip)) && t.clientX > 18 && t.clientX < innerWidth - 18;
+    sx = t.clientX; sy = t.clientY; st = Date.now();
+  };
+  const te = e => {
+    if (!ok) return; ok = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Date.now() - st > 900 || dx > -60 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    const sel = getSelection(); if (sel && !sel.isCollapsed && String(sel).trim()) return;
+    if (bar.btn.disabled || qxModalOpen() || !qxSwipeOk(bar.btn)) return;
+    QX_DIR = 1; bar.btn.click(); if (QX_DIR) QX_DIR = 0;
+  };
+  const tc = () => { ok = false; };
+  document.addEventListener("touchstart", ts, { passive: true });
+  document.addEventListener("touchend", te, { passive: true });
+  document.addEventListener("touchcancel", tc, { passive: true });
+  CLEAN.push(() => { document.removeEventListener("touchstart", ts); document.removeEventListener("touchend", te); document.removeEventListener("touchcancel", tc); });
+}
+
+/* ----- confirmação ao sair de uma lição/sessão já começada (X, Esc e o Voltar do celular) -----
+   Na primeira interação (passo passado ou questão respondida), uma entrada extra no histórico segura o Voltar:
+   ele passa a tocar o X da tela, que pergunta antes de sair. Ao terminar ou sair, a entrada extra é desfeita. */
+let QXG = null;
+function qxGuard() {
+  qxUnguard();
+  const G = QXG = { acted: false, armed: false, id: "qx" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), pop: null };
+  G.pop = () => {
+    if (QXG !== G || !G.armed) return;
+    try { history.pushState({ qxg: G.id }, ""); } catch (e) {}
+    const m = qxModalOpen(); if (m) { m.remove(); return; }          // Voltar de novo com a caixa aberta: fecha e fica
+    const x = document.querySelector("#app .ptop .xbtn"); if (x) x.click();
+  };
+  addEventListener("popstate", G.pop);
+  CLEAN.push(() => qxUnguard(G));
+}
+function qxActed() {
+  const G = QXG; if (!G || G.acted) return;
+  G.acted = true;
+  if (!G.armed) { G.armed = true; try { history.pushState({ qxg: G.id }, ""); } catch (e) { G.armed = false; } }
+}
+function qxUnguard(G) {
+  G = G || QXG; if (!G) return;
+  if (QXG === G) QXG = null;
+  removeEventListener("popstate", G.pop);
+  if (G.armed && history.state && history.state.qxg === G.id) { try { history.back(); } catch (e) {} }
+}
+const qxDone = () => qxUnguard();
+const QX_TXT = {
+  lesson: ["Sair da lição?", "O ponto em que você parou fica salvo: dá para continuar depois.", "Continuar a lição", "Sair"],
+  prova: ["Sair da prova?", "A prova do tema não fica salva: ao sair, esta tentativa se perde.", "Continuar a prova", "Sair"],
+  round: ["Encerrar a rodada?", "As questões já respondidas ficam salvas. Você vai ver o resultado da rodada.", "Continuar", "Encerrar"],
+  review: ["Sair da revisão?", "O que você já revisou hoje fica salvo.", "Continuar a revisão", "Sair"]
+};
+function qxAsk(exit, kind) {
+  if (!QXG || !QXG.acted) return exit();
+  qxModal(QX_TXT[kind] || QX_TXT.round, exit);
+}
+function qxModal([ttl, body, stay, leave], onLeave) {
+  const old = qxModalOpen(); if (old) { old.remove(); return; }
+  const box = h("div", { class: "tr-modal qx-modal", role: "dialog", "aria-modal": "true", "aria-label": ttl },
+    h("div", { class: "sheet" }, h("h3", null, ttl), h("p", { class: "muted" }, body),
+      h("div", { class: "row-btns" },
+        h("button", { class: "btn pri", type: "button", onclick: () => box.remove() }, stay),
+        h("button", { class: "btn ghost", type: "button", onclick: () => { box.remove(); onLeave(); } }, leave))));
+  box.addEventListener("click", e => { if (e.target === box) box.remove(); });
+  document.body.append(box); box.querySelector(".btn.pri").focus();
+  CLEAN.push(() => box.remove());
+}
+
+/* ----- "Tenho certeza!": acertando, XP ×3; errando, perde o mesmo valor ----- */
+const ICO_BOLT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.8 4.4 13.4h6.2l-1.4 8.8 9.4-12h-6.3z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+function jgStake(base) { return Math.max(1, Math.round(base * 3 * (jgBoost() ? 2 : 1) * jgFireMul(JG_RUN + 1))); }
+function jgLoseXP(n, anchor) {
+  if (!SUB || !(n > 0)) return 0;
+  const take = Math.min(n, P.xp);
+  if (take > 0) { P.xp -= take; const d = today(); P.days[d] = Math.max(0, (P.days[d] || 0) - take); save(); renderTop(true); }
+  const r = (anchor && anchor.getBoundingClientRect ? anchor : document.getElementById("lvl")).getBoundingClientRect();
+  const f = h("div", { class: "xpf neg", style: { left: (r.left + r.width / 2 - 26) + "px", top: (r.top - 6) + "px" } }, `−${take} XP`);
+  document.body.append(f); setTimeout(() => f.remove(), 1300);
+  return take;
+}
+function jgBoardEl(el, o) {
+  if (!o.bet || !qxOn("sure")) return el;
+  const btn = h("button", { type: "button", class: "jg-sure", "aria-pressed": "false", hidden: true },
+    h("span", { class: "ic", html: ICO_BOLT }), h("span", { class: "tx" }, h("b", null, "Tenho certeza!"), h("small", null, "XP ×3 se acertar · perde o mesmo se errar")));
+  btn.addEventListener("click", () => {
+    if (btn.disabled) return;
+    const on = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", String(on));
+    document.documentElement.classList.toggle("qx-sure", on);
+    SFX.play(on ? "charge" : "toggle"); if (on) hapt("tap");
+  });
+  const prevSel = o.onSel;
+  o.onSel = sel => { btn.hidden = sel == null && btn.getAttribute("aria-pressed") !== "true"; if (prevSel) prevSel(sel); };
+  o._sure = btn;
+  CLEAN.push(() => document.documentElement.classList.remove("qx-sure"));
+  return h("div", { class: "jg-board" }, el, h("div", { class: "jg-sure-row" }, btn));
+}
+function jgBetLock(o, picked, q) {
+  if (picked != null) qxActed();             // qualquer alternativa confirmada conta como interação (saída pede confirmação)
+  if (!o.bet || !o._sure || o._sureDone) return;
+  o._sureDone = true;
+  const btn = o._sure, sure = btn.getAttribute("aria-pressed") === "true", ok = q.ans.includes(picked);
+  btn.disabled = true; document.documentElement.classList.remove("qx-sure");
+  if (!sure) { btn.hidden = true; return; }
+  const j = jg(); j.cal.s++; if (ok) j.cal.sok++; jgSave();
+  const small = btn.querySelector("small");
+  if (ok) {
+    JG_PEND = { m: 3 }; setTimeout(() => { JG_PEND = null; }, 0);
+    btn.classList.add("won"); small.textContent = "Certeza confirmada: XP ×3";
+  } else {
+    const lost = jgLoseXP(jgStake(o.xp || 6), btn);
+    btn.classList.add("lost"); small.textContent = lost ? `Errou com certeza: −${lost} XP` : "Errou com certeza";
+    SFX.play("lose", .2);
+    setTimeout(() => toast(lost ? `Tinha certeza, mas errou: −${lost} XP. Leia o comentário com calma.` : "Tinha certeza, mas errou. Leia o comentário com calma."), 500);
+  }
+}
+
+/* ----- "Em chamas": de 5 acertos seguidos em diante, XP ×1,5 e +0,1 a cada acerto; errar apaga ----- */
+let JG_HITNOW = false;
+const jgFireTier = n => !qxOn("fire") || n < 5 ? 0 : n < 10 ? 1 : n < 15 ? 2 : n < 20 ? 3 : 4;
+const jgFireMul = (n = JG_RUN) => !qxOn("fire") || n < 5 ? 1 : Math.round((1.5 + (n - 5) * 0.1) * 10) / 10;
+const jgMulTxt = m => m.toFixed(1).replace(".", ",");
+const JG_TIER = ["", "Em chamas!", "Fogo azul!", "Fogo roxo!", "Fogo neon!"];
+function jgXP(n) {
+  JG_MUL = 1;
+  if (JG_RAW) return n;
+  let m = 1;
+  if (JG_PEND && JG_PEND.m !== 1) m *= JG_PEND.m;
+  if (JG_HITNOW) m *= jgFireMul();          // o multiplicador vale para o XP do acerto
+  if (jgBoost()) m *= 2;
+  JG_MUL = Math.round(m * 100) / 100;
+  const out = Math.max(1, Math.round(n * m));
+  jgEv("xp", out);
+  return out;
+}
+function jgHit(ok, src) {
+  if (!window.JG_BULK) {                    // a correção do simulado no fim não conta sequência
+    const was = JG_RUN;
+    JG_RUN = ok ? JG_RUN + 1 : 0;
+    if (ok) { JG_HITNOW = true; Promise.resolve().then(() => { JG_HITNOW = false; }); jgEv("run", JG_RUN); }
+    jgFireHit(ok, was);
+  }
+  if (ok) jgEv("hit", 1);
+  if (src === "tr") jgEv("tr", 1);
+  jgEv("q", 1);
+}
+const jgFireSnd = () => JG_HITNOW && jgFireTier(JG_RUN) ? "fire" + jgFireTier(JG_RUN) : null;
+function jgFireHit(ok, was) {
+  if (!qxOn("fire")) { jgFirePaint(); return; }
+  if (!ok) {
+    if (was >= 5) { SFX.play("fizz", .25); setTimeout(() => toast(`Fogo apagado: a sequência de ${was} acertos acabou.`), 300); }
+    jgFirePaint(); return;
+  }
+  const t = jgFireTier(JG_RUN);
+  jgFirePaint();
+  if (!t) return;
+  jgFireText(JG_RUN, t, jgFireTier(was) !== t);
+  hapt(t >= 3 ? "win" : "ok");
+}
+const ICO_FLAME = '<svg viewBox="0 0 48 58" aria-hidden="true"><defs><linearGradient id="jg-fgr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--f3)"/><stop offset=".55" style="stop-color:var(--f1)"/><stop offset="1" style="stop-color:var(--f2)"/></linearGradient></defs>'
+  + '<path fill="url(#jg-fgr)" d="M24 1.5c2.2 8.4 15 14.2 15 30a15 15 0 0 1-30 0c0-7.6 3.4-12 6.4-15 .6 4.3 2.7 7 5.4 8C19.8 15.6 19.4 8 24 1.5z"/>'
+  + '<path style="fill:var(--f2)" opacity=".9" d="M24 28.5c1.2 4.3 7.6 6.6 7.6 13.9a7.6 7.6 0 0 1-15.2 0c0-3.8 2.1-6 3.3-7.1.4 2.1 1.3 3.3 2.6 3.8-.3-3.6-.4-7 1.7-10.6z"/></svg>';
+function jgFirePaint() {
+  const r = document.documentElement, n = JG_RUN, t = jgFireTier(n);
+  r.classList.toggle("jg-fire", t > 0);
+  [1, 2, 3, 4].forEach(i => r.classList.toggle("ft" + i, t === i));
+  r.classList.toggle("qx-rm", !!REDUCED);
+  r.style.setProperty("--shk", t ? Math.min(3.2, .6 + (n - 5) * .14).toFixed(2) + "px" : "0px");
+  r.style.setProperty("--shk-t", t ? Math.max(.12, .34 - (n - 5) * .012).toFixed(3) + "s" : ".3s");
+  let edge = document.getElementById("jg-fire-edge"), badge = document.getElementById("jg-fire-badge");
+  if (!t) { if (edge) edge.remove(); if (badge) badge.remove(); return; }
+  if (!edge) { edge = h("div", { id: "jg-fire-edge", "aria-hidden": "true" }); document.body.append(edge); }
+  if (!badge) { badge = h("div", { id: "jg-fire-badge", role: "status" }); document.body.append(badge); }
+  const m = jgFireMul(n);
+  badge.setAttribute("aria-label", `Em chamas: ${n} acertos seguidos, XP vezes ${jgMulTxt(m)}`);
+  badge.innerHTML = `<span class="fl">${ICO_FLAME}<b class="n">${n}</b></span><span class="m">×${jgMulTxt(m)}</span>`;
+}
+function jgFireText(n, t, up) {
+  if (!document.querySelector("#app .player")) return;
+  document.querySelectorAll(".jg-fire-txt").forEach(x => x.remove());
+  const el = h("div", { class: "jg-fire-txt", "aria-hidden": "true" }, h("b", null, `${n} acertos seguidos!`), h("small", null, up ? `${JG_TIER[t]} XP ×${jgMulTxt(jgFireMul(n))}` : `XP ×${jgMulTxt(jgFireMul(n))}`));
+  document.body.append(el); setTimeout(() => el.remove(), 1600);
+}
+function jgFeverPaint() { jgFirePaint(); }
+
+/* ----- Configurações: cartão "Questões" e "Apagar o progresso deste navegador" ----- */
+const QX_ICO_Q = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.4M12 17.2h.01"/></svg>';
+function qxCfgCard() {
+  if (typeof cfgCard !== "function") return null;
+  return cfgCard(QX_ICO_Q, "Questões",
+    cfgRow("Tocar duas vezes confirma", "Dois toques (ou um clique duplo) numa alternativa confirmam a resposta, como a barra de espaço. Vale nas questões e nos exercícios de múltipla escolha.",
+      cfgSwitch(qxOn("dbl"), "Tocar duas vezes confirma", v => qxCfg("dbl", v))),
+    cfgRow("Botão \"Tenho certeza!\"", "Aperte antes de confirmar: se acertar, ganha o triplo de XP; se errar, perde o mesmo valor. Aparece nas questões das matérias, nos exercícios das lições e no Treino para a Faculdade (fica de fora dos simulados e do Treino para a Residência, que não dão XP).",
+      cfgSwitch(qxOn("sure"), "Botão Tenho certeza", v => qxCfg("sure", v))),
+    cfgRow("Em chamas", "A partir de 5 acertos seguidos, o XP dos acertos é multiplicado (×1,5 e mais 0,1 a cada acerto) e a tela pega fogo: laranja, azul (10), roxo (15) e neon (20). Errar apaga o fogo. Com \"Reduzir animações\", o fogo fica parado.",
+      cfgSwitch(qxOn("fire"), "Em chamas", v => { qxCfg("fire", v); jgFirePaint(); })),
+    cfgRow("Tags das questões", "Recolhidas, só fica a da prova ou do documento de origem: as outras (tema, assunto) podem entregar a resposta.",
+      cfgSeg([[false, "Todas"], [true, "Só a origem"]], qxTagsMin(), "Tags das questões", v => qxCfg("tagsMin", v))));
+}
+function qxWipeRow() {
+  if (typeof onLink === "function" && onLink()) return null;   // com um save online vinculado, a opção não aparece
+  return cfgRow("Apagar o progresso deste navegador", "Apaga lições, XP, questões, Treino, flashcards, revisão, grifos e notas guardados aqui. As configurações ficam. Não dá para desfazer.",
+    h("button", { class: "btn warn", type: "button", onclick: qxWipeAsk }, "Apagar…"));
+}
+function qxWipeAsk() {
+  const inp = h("input", { type: "text", class: "qx-wipe-in", placeholder: "APAGAR", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Digite APAGAR para confirmar" });
+  const go = h("button", { class: "btn warn", type: "button", disabled: true }, "Apagar tudo");
+  const box = h("div", { class: "tr-modal qx-modal", role: "dialog", "aria-modal": "true", "aria-label": "Apagar o progresso deste navegador" },
+    h("div", { class: "sheet" },
+      h("h3", null, "Apagar todo o progresso deste navegador?"),
+      h("p", { class: "muted" }, "Lições, estrelas, XP, ofensiva, questões respondidas, Treino, flashcards, Revisão do dia, grifos e notas adesivas. Depois de apagar, só um backup exportado antes traz tudo de volta."),
+      h("p", null, h("button", { class: "link", type: "button", onclick: () => { box.remove(); location.hash = "backup"; } }, "Exportar um backup antes")),
+      h("label", { class: "qx-wipe-l" }, "Para confirmar, digite APAGAR:", inp),
+      h("div", { class: "row-btns" }, h("button", { class: "btn pri", type: "button", onclick: () => box.remove() }, "Cancelar"), go)));
+  inp.addEventListener("input", () => { go.disabled = inp.value.trim().toUpperCase() !== "APAGAR"; });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter" && !go.disabled) go.click(); });
+  go.addEventListener("click", qxWipe);
+  box.addEventListener("click", e => { if (e.target === box) box.remove(); });
+  document.body.append(box); inp.focus();
+  CLEAN.push(() => box.remove());
+}
+function qxWipe() {
+  const kill = [];
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && (k.startsWith("apostila.v1.") || k === "apostila.run" || k === "apostila.meta" || k === "apostila.sync")) kill.push(k); }
+  kill.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  ["apostila.gm", "apostila.fcf"].forEach(k => { try { sessionStorage.removeItem(k); } catch (e) {} });
+  try { sessionStorage.setItem("apostila.onmsg", "Progresso apagado deste navegador."); } catch (e) {}
+  location.hash = ""; location.reload();
 }
 
 /* ---------- início ---------- */
